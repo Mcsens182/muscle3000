@@ -410,6 +410,25 @@ html.hud .yr-card{border-radius:var(--h-r,6px)}
 .yr-bars em{font-style:normal;font-size:10px;color:var(--m3-muted);font-weight:700}
 .yr-empty{color:var(--m3-muted);font-size:14px}
 </style>
+<style id="sh-v86">
+/* 01.12.2026 : carte de partage */
+#sh{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
+#sh .sh-in{width:min(480px,100vw);max-height:100%;box-sizing:border-box;background:var(--m3-card,#fff);color:var(--m3-ink,#111);border-radius:26px 26px 0 0;padding:14px 18px calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px;overflow:auto}
+#sh .sh-top{display:flex;justify-content:space-between;align-items:center}#sh .sh-top b{font-size:17px;font-weight:800}
+#sh .sh-top button{min-width:44px;min-height:44px;border:0!important;background:transparent!important;font-size:18px;color:inherit!important;padding:0!important;box-shadow:none!important}
+#sh canvas{display:block;align-self:center;height:min(48vh,440px);width:auto;aspect-ratio:9/16;border-radius:16px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+#sh .sh-ctl{display:flex;flex-direction:column;gap:8px}
+#sh .sh-seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;border-radius:14px;background:color-mix(in srgb,var(--m3-ink,#111) 7%,transparent)}
+#sh .sh-seg button{min-height:40px;border:0!important;border-radius:10px!important;background:transparent!important;color:inherit!important;font-size:13px;font-weight:700;padding:0 6px!important;box-shadow:none!important}
+#sh .sh-seg button.on{background:var(--m3-ink,#111)!important;color:var(--m3-card,#fff)!important;box-shadow:0 1px 4px rgba(0,0,0,.15)!important}
+#sh .sh-sw{display:flex;gap:10px;justify-content:center}
+#sh .sh-sw button{width:44px;height:44px;border-radius:22px!important;border:2px solid transparent!important;background:transparent!important;padding:4px!important;box-shadow:none!important}
+#sh .sh-sw button.on{border-color:var(--m3-ink,#111)!important}#sh .sh-sw i{display:block;width:100%;height:100%;border-radius:50%}
+#sh .sh-go{min-height:52px;border:0!important;border-radius:16px!important;background:var(--m3-ink,#111)!important;color:var(--m3-card,#fff)!important;font-weight:800;font-size:14px;letter-spacing:.06em}
+html.hud #sh .sh-go{background:var(--h-fill)!important;color:var(--h-on)!important}
+html.club #sh .sh-go{background:var(--c-or)!important;color:#FFF6E4!important}
+.dn-btns .ai-copy{margin-top:6px}
+</style>
 </head><body>
 
 <style>
@@ -2830,7 +2849,7 @@ function vDone(){
     h += '<button class="dn-go" data-a="' + (pd ? 'keeporig' : 'donehome') + '">' + L('Enregistrer la séance', 'Save the session') + '</button>';
     if(pd) h += '<div class="dn-row">' + (pd.fresh ? '' : '<button class="dn-sec" data-a="applytpl">' + DN_IC_UPD + '<span>' + L('Mettre à jour le modèle', 'Update the template') + '</span></button>') + '<button class="dn-sec" data-a="saveas">' + DN_IC_NEW + '<span>' + (pd.fresh ? L('Garder comme modèle', 'Keep as template') : L('Nouveau modèle', 'New template')) + '</span></button></div>';
   }
-  if(!form) h += aiCopyBtn(r.id);
+  if(!form) h += shBtn(r.id) + aiCopyBtn(r.id);
   h += '</div></div>';
   return h;
 }
@@ -3455,11 +3474,12 @@ function vHist(){
    the shape button) stay out on purpose: they are meant to be found. */
 var CHANGELOG = [
   {v:'1.19', d:'01.12.26', t:'Tutoriel guidé, bilan de l\'année',
-   summary:['Un tour guidé montre l\'appli en direct, écran par écran : la zone expliquée reste nette, avec un contour de ta couleur, le reste passe en flou.','Il s\'ouvre une fois après le premier lancement, et tu peux le refaire quand tu veux dans Profil › Revoir le tutoriel.','Le Coach quitte l\'appli : la barre du bas passe à quatre onglets, plus courte et centrée.','Nouveau dans le Journal : le bilan de ton année. Et un bouton « Copier pour une IA » sur chaque séance.'],
+   summary:['Un tour guidé montre l\'appli en direct, écran par écran : la zone expliquée reste nette, avec un contour de ta couleur, le reste passe en flou.','Il s\'ouvre une fois après le premier lancement, et tu peux le refaire quand tu veux dans Profil › Revoir le tutoriel.','Le Coach quitte l\'appli : la barre du bas passe à quatre onglets, plus courte et centrée.','Nouveau dans le Journal : le bilan de ton année. Et sur chaque séance, deux boutons : « Partager en story » et « Copier pour une IA ».'],
    sections:[
     {t:'Le tutoriel', items:['Seize étapes : prochaine séance, séance en cours (séries, échauffement, repos, clavier, chrono), Programme, Journal, séries par muscle et réglages.','« Passer » à tout moment, ← pour revenir en arrière.','Rien n\'est enregistré pendant le tour : la séance de démonstration et les séries validées disparaissent à la fin, tes données restent intactes.']},
     {t:'Barre du bas', items:['Aujourd\'hui, Programme, Journal et Profil. L\'onglet Coach et son écran sont retirés, la bibliothèque d\'exercices reste dans Programme › Exercices.']},
     {t:'Bilan de l\'année', items:['En haut du Journal : séances, heures, tonnage, séries, répétitions et records de l\'année.','Tes trois exercices les plus faits, ta série la plus lourde, ta plus grosse progression, ton mois le plus actif, ton jour préféré et tes semaines d\'affilée.','Les séances par mois en un graphique. Les séances de démonstration ne comptent pas.']},
+    {t:'Partager en story', items:['Sur l\'écran de fin et sur chaque séance du Journal : une image prête pour une story Instagram, au style épuré.','Au choix : le record de la séance en grand, ou la séance complète avec ses exercices. Fond sombre, clair ou couleur, dans l\'un des quatre coloris du HUD.','Le haut et le bas de l\'image restent libres : rien n\'est caché par l\'habillage d\'Instagram.']},
     {t:'Copier pour une IA', items:['Sur l\'écran de fin et sur chaque séance du Journal, un bouton copie la séance en texte : exercices, séries, cibles, repos, notes et les trois fois d\'avant pour chaque exercice.','Colle-le dans ChatGPT, Claude ou une autre IA : la demande d\'analyse est déjà écrite à la fin.']}
    ]},
   {v:'1.18', d:'26.11.26', t:'Cible de reps et alternatives',
@@ -3557,11 +3577,12 @@ var CHANGELOG = [
    ]}
 ];
 CHANGELOG.filter(function(c){ return c.v === '1.19'; })[0].en = {t:'Guided tour, year in review',
-  summary:['A guided tour shows the app live, screen by screen: the part being explained stays sharp with an outline in your colour, the rest is blurred.','It opens once after the first launch, and you can replay it any time from Profile › Replay the tour.','The Coach leaves the app: the bottom bar now has four tabs, shorter and centred.','New in the Log: your year in review. And a “Copy for an AI” button on every session.'],
+  summary:['A guided tour shows the app live, screen by screen: the part being explained stays sharp with an outline in your colour, the rest is blurred.','It opens once after the first launch, and you can replay it any time from Profile › Replay the tour.','The Coach leaves the app: the bottom bar now has four tabs, shorter and centred.','New in the Log: your year in review. And on every session, two buttons: “Share as a story” and “Copy for an AI”.'],
   sections:[
     {t:'The tour', items:['Sixteen steps: next session, live session (sets, warm-up, rest, keypad, timer), Program, Log, sets per muscle and settings.','“Skip” at any time, ← to go back.','Nothing is saved during the tour: the demo session and logged sets vanish at the end, your data stays untouched.']},
     {t:'Bottom bar', items:['Today, Program, Log and Profile. The Coach tab and its screen are gone; the exercise library stays in Program › Exercises.']},
     {t:'Year in review', items:['At the top of the Log: sessions, hours, tonnage, sets, reps and records of the year.','Your three most-done exercises, heaviest set, biggest gain, busiest month, favourite day and weeks in a row.','Sessions per month in one chart. Demo sessions don\'t count.']},
+    {t:'Share as a story', items:['On the finish screen and on every session in the Log: an image ready for an Instagram story, in a clean style.','Your pick: the session record in big, or the full session with its exercises. Dark, light or colour background, in one of the four HUD colours.','The top and bottom of the image stay clear: nothing gets hidden by Instagram.']},
     {t:'Copy for an AI', items:['On the finish screen and on every session in the Log, a button copies the session as text: exercises, sets, targets, rests, notes and the three previous times for each exercise.','Paste it into ChatGPT, Claude or another AI: the request for an analysis is already written at the end.']}
   ]};
 CHANGELOG.filter(function(c){ return c.v === '1.18'; })[0].en = {t:'Rep targets and alternatives',
@@ -5379,7 +5400,7 @@ function vHist(){
   h+='<section class="m3-stats-strip"><div><b>'+S.history.length+'</b><small>'+L('SÉANCES','SESSIONS')+'</small></div><div><b>'+fmtT(S.history.reduce(function(a,x){return a+sessVol(x);},0))+'</b><small>VOLUME</small></div><div><b>'+S.history.reduce(function(a,x){return a+(x.prs||[]).length;},0)+'</b><small>RECORDS</small></div></section>';
   h+='<section class="m3-block"><div class="m3-section-head"><span>'+L('TES SÉANCES','YOUR SESSIONS')+'</span></div>';
   S.history.slice().reverse().forEach(function(s){var open=ui.openHist===s.id; h+='<div class="m3-history-card"><button data-a="hist" data-id="'+esc(s.id)+'"><span><b>'+esc(trText(s.name))+'</b><small>'+progPrefix(s)+fmtDate(s.date)+' · '+mmss(s.dur)+'</small></span><strong>'+fmtT(sessVol(s))+'</strong></button>';
-    if(open){s.exercises.forEach(function(e){h+='<div class="m3-history-ex"><span>'+esc(exDisp(e.name))+'</span><b>'+e.sets.filter(function(x){return !x.warm;}).map(function(x){return fmtS(e.name,x.w,x.r);}).join(' · ')+'</b></div>';}); h+=aiCopyBtn(s.id);}
+    if(open){s.exercises.forEach(function(e){h+='<div class="m3-history-ex"><span>'+esc(exDisp(e.name))+'</span><b>'+e.sets.filter(function(x){return !x.warm;}).map(function(x){return fmtS(e.name,x.w,x.r);}).join(' · ')+'</b></div>';}); h+=shBtn(s.id)+aiCopyBtn(s.id);}
     h+='</div>';});
   h+='</section>'+m3RecSection(); return h+nav('hist');
 }
@@ -7192,7 +7213,7 @@ function m6HistSheet(){
     var sets = e.sets.filter(function(t){ return !t.warm && t.r != null; }), nw = e.sets.filter(function(t){ return t.warm; }).length;
     h += '<div class="m3s-row m6-static m7-row">' + m7Th(e.name) + '<span>' + esc(exDisp(e.name)) + '<small>' + (nw ? nw + ' W · ' : '') + (sets.length ? sets.map(function(t){ return fmtS(e.name, t.w, t.r); }).join(' · ') : '—') + '</small></span></div>';
   });
-  h += '</div>' + aiCopyBtn(x.id);
+  h += '</div>' + shBtn(x.id) + aiCopyBtn(x.id);
   var tw = x.pid ? prog(x.pid) : null, tp = x.pid ? wkProg(x.pid) : null;
   if(!S.active){
     h += '<p class="m6-hint">' + (tw ? L('Mêmes exercices, mêmes séries, charges proposées à partir de cette séance. Le modèle « ', 'Same exercises, same sets, weights suggested from this session. The “') + esc(trText(tw.name)) + L(' » ne change pas.', '” template does not change.') : L('Mêmes exercices, mêmes séries, charges proposées à partir de cette séance.', 'Same exercises, same sets, weights suggested from this session.')) + '</p>';
@@ -8368,6 +8389,165 @@ document.addEventListener('click', function(ev){
   var el = ev.target.closest && ev.target.closest('[data-a="yropen"]'); if(!el) return;
   ev.stopImmediatePropagation(); ev.preventDefault();
   ui.yr = +el.getAttribute('data-y'); ui.screen = 'year'; window.scrollTo(0, 0); render();
+}, true);
+
+/* ================= 01.12.2026 : CARTE DE PARTAGE « APPLE » (SW v86) =================
+   Image story 1080×1920 dessinée sur un canvas, style épuré façon Apple, couleurs du HUD.
+   Choix : contenu (record de la séance / séance complète), fond (sombre / clair / couleur), coloris (Acide, Cyan, Braise, Néon).
+   Haut (≈240 px) et bas (≈290 px) laissés libres : Instagram y pose son habillage. */
+var SH_FONT = '-apple-system, "SF Pro Display", "Helvetica Neue", Inter, system-ui, sans-serif';
+var SH = null;
+function shBtn(id){
+  return '<button class="ai-copy sh-btn" data-a="shopen" data-id="' + esc(id) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8"/><path d="M6 11H5a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 5 21h14a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 19 11h-1"/></svg><span>' + L('Partager en story', 'Share as a story') + '<small>' + L('Une image prête pour Instagram', 'An image ready for Instagram') + '</small></span></button>';
+}
+function shColors(){
+  var k = SH.col, t = M3_THEMES[k] || M3_THEMES.foret, a = t.hud.accent, d = t.hud.deep;
+  if(SH.bg === 'light') return {bg:'#F5F5F7', ink:'#0A0C0B', muted:'#6E6E73', tile:'#FFFFFF', hi:d, ring:d, track:'rgba(0,0,0,.08)'};
+  if(SH.bg === 'color') return {bg:a, ink:'#0A0C0B', muted:'rgba(10,12,11,.62)', tile:'rgba(10,12,11,.08)', hi:'#0A0C0B', ring:'#0A0C0B', track:'rgba(10,12,11,.14)'};
+  return {bg:'#000000', ink:'#F5F5F7', muted:'#8E8E93', tile:'rgba(255,255,255,.08)', hi:a, ring:a, track:'rgba(255,255,255,.12)'};
+}
+function shRR(x, c, X, Y, W, H, r){ x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + W, Y, X + W, Y + H, r); x.arcTo(X + W, Y + H, X, Y + H, r); x.arcTo(X, Y + H, X, Y, r); x.arcTo(X, Y, X + W, Y, r); x.closePath(); x.fillStyle = c; x.fill(); }
+function shFit(x, t, maxW){ if(x.measureText(t).width <= maxW) return t; while(t.length > 1 && x.measureText(t + '…').width > maxW) t = t.slice(0, -1); return t + '…'; }
+function shTxt(x, t, X, Y, size, weight, color, align, maxW){ x.font = weight + ' ' + size + 'px ' + SH_FONT; x.fillStyle = color; x.textAlign = align || 'left'; x.textBaseline = 'alphabetic'; x.fillText(maxW ? shFit(x, t, maxW) : t, X, Y); }
+function shTxtFit(x, t, X, Y, size, weight, color, maxW, min){ x.font = weight + ' ' + size + 'px ' + SH_FONT; while(size > min && x.measureText(t).width > maxW){ size -= 4; x.font = weight + ' ' + size + 'px ' + SH_FONT; } shTxt(x, t, X, Y, size, weight, color, 'left', maxW); }
+function shBest(rec){
+  /* le record du jour s'il y en a un, sinon la meilleure série de la séance */
+  var pick = null, isPR = false;
+  rec.exercises.forEach(function(e){
+    var pr = (rec.prs || []).indexOf(e.name) >= 0;
+    e.sets.forEach(function(s){ if(s.warm || s.r == null) return; var v = score(e.name, s.w, s.r); if(!pick || (pr && !isPR) || ((pr === isPR) && v > pick.v)){ pick = {name:e.name, s:s, v:v}; isPR = pr; } });
+  });
+  return pick ? {name:pick.name, s:pick.s, pr:isPR} : null;
+}
+function shSetBig(name, s){ return exType(name) === 'w' ? kg(s.w) + ' kg × ' + s.r : fmtS(name, s.w, s.r); }
+function shDraw(cv){
+  var end = shDrawAt(cv, 0), dy = Math.max(0, Math.round((1630 - end) / 2));
+  if(dy > 8) shDrawAt(cv, dy);
+}
+function shDrawAt(cv, dy){
+  var rec = S.history.filter(function(h){ return h.id === SH.id; })[0]; if(!rec) return;
+  var x = cv.getContext('2d'), C = shColors(), W = 1080, H = 1920, P = 72, en = isEN();
+  var work = 0; rec.exercises.forEach(function(e){ e.sets.forEach(function(s){ if(!s.warm) work++; }); });
+  x.clearRect(0, 0, W, H); x.fillStyle = C.bg; x.fillRect(0, 0, W, H);
+  var d = new Date(rec.date), day = d.toLocaleDateString(en ? 'en-GB' : 'fr-FR', {weekday:'long', day:'numeric', month:'short'});
+  day = day.charAt(0).toUpperCase() + day.slice(1);
+  var y = 290;
+  /* en-tête */
+  x.beginPath(); x.arc(P + 12, y - 12, 12, 0, Math.PI * 2); x.fillStyle = C.hi; x.fill();
+  shTxt(x, 'Muscle 3000', P + 38, y, 36, 600, C.muted);
+  shTxt(x, day, W - P, y, 36, 600, C.muted, 'right');
+  var name = trText(rec.name), pn = rec.pname || (rec.pid && wkProg(rec.pid) ? trText(wkProg(rec.pid).name) : '');
+  var best = shBest(rec), hero = SH.mode === 'record' && best;
+  y += dy;
+  if(hero){
+    /* --- record de la séance --- */
+    y += 210;
+    shTxt(x, best.pr ? L('Nouveau record', 'New record') : L('Meilleure série du jour', 'Best set of the day'), P, y, 48, 600, C.hi);
+    y += 120; shTxtFit(x, exDisp(best.name), P, y, 92, 700, C.ink, W - 2 * P, 60);
+    y += 250; shTxtFit(x, shSetBig(best.name, best.s), P, y, 210, 800, C.ink, W - 2 * P, 110);
+    y += 90;
+    var prev = bestBefore(best.name, rec.date);
+    if(prev) shTxt(x, L('Avant : ', 'Before: ') + shSetBig(best.name, prev), P, y, 44, 500, C.muted);
+    /* anneau + séance */
+    y += 120;
+    shRR(x, C.tile, P, y, W - 2 * P, 300, 54);
+    var cx = P + 150, cy = y + 150;
+    x.lineWidth = 30; x.lineCap = 'round'; x.strokeStyle = C.track; x.beginPath(); x.arc(cx, cy, 96, 0, Math.PI * 2); x.stroke();
+    x.strokeStyle = C.ring; x.beginPath(); x.arc(cx, cy, 96, -Math.PI / 2, Math.PI * 1.5); x.stroke();
+    shTxt(x, name, P + 300, y + 120, 64, 700, C.ink, 'left', W - 2 * P - 340);
+    shTxt(x, Math.max(1, Math.round(rec.dur / 60)) + ' min · ' + fmtT(sessVol(rec)) + ' · ' + work + L(' séries', ' sets'), P + 300, y + 195, 40, 500, C.muted, 'left', W - 2 * P - 340);
+    y += 300;
+  } else {
+    /* --- séance complète --- */
+    y += 110;
+    var cx2 = P + 150, cy2 = y + 150;
+    x.lineWidth = 32; x.lineCap = 'round'; x.strokeStyle = C.track; x.beginPath(); x.arc(cx2, cy2, 132, 0, Math.PI * 2); x.stroke();
+    x.strokeStyle = C.ring; x.beginPath(); x.arc(cx2, cy2, 132, -Math.PI / 2, Math.PI * 1.5); x.stroke();
+    shTxtFit(x, name, P + 340, y + 110, 100, 700, C.ink, W - 2 * P - 340, 64);
+    if(pn) shTxt(x, (en ? 'Program ' : 'Programme ') + pn, P + 340, y + 175, 42, 500, C.muted, 'left', W - 2 * P - 340);
+    shTxt(x, work + L(' séries', ' sets'), P + 340, y + 240, 42, 600, C.hi);
+    y += 345;
+    var tiles = [[L('Durée', 'Time'), Math.max(1, Math.round(rec.dur / 60)) + ' min'], [L('Soulevé', 'Lifted'), fmtT(sessVol(rec))], [L('Exercices', 'Exercises'), String(rec.exercises.length)]];
+    var tw = (W - 2 * P - 2 * 30) / 3;
+    tiles.forEach(function(t, i){ var X = P + i * (tw + 30); shRR(x, C.tile, X, y, tw, 190, 48); shTxt(x, t[0], X + 40, y + 70, 36, 500, C.muted); shTxt(x, t[1], X + 40, y + 148, 66, 700, C.ink, 'left', tw - 60); });
+    y += 230;
+    var list = rec.exercises, maxN = 7, rows = list.slice(0, list.length > maxN ? maxN - 1 : maxN), rh = 98;
+    var boxH = rows.length * rh + (list.length > rows.length ? rh : 0) + 40;
+    shRR(x, C.tile, P, y, W - 2 * P, boxH, 54);
+    rows.forEach(function(e, i){
+      var ws = e.sets.filter(function(s){ return !s.warm; }), top = null;
+      ws.forEach(function(s){ if(!top || score(e.name, s.w, s.r) > score(e.name, top.w, top.r)) top = s; });
+      var ry = y + 20 + i * rh + 64, pr = (rec.prs || []).indexOf(e.name) >= 0;
+      if(i) { x.fillStyle = C.track; x.fillRect(P + 44, y + 20 + i * rh, W - 2 * P - 88, 2); }
+      var rt = ws.length + ' × ' + (top ? shSetBig(e.name, top) : '—') + (pr ? ' ★' : '');
+      x.font = '600 40px ' + SH_FONT; var rw = x.measureText(rt).width;
+      shTxt(x, rt, W - P - 44, ry, 40, 600, pr ? C.hi : C.muted, 'right');
+      shTxt(x, exDisp(e.name), P + 44, ry, 42, 600, C.ink, 'left', W - 2 * P - 88 - rw - 30);
+    });
+    if(list.length > rows.length) shTxt(x, '+ ' + (list.length - rows.length) + L(' exercices', ' exercises'), P + 44, y + 20 + rows.length * rh + 64, 40, 600, C.muted);
+    y += boxH + 50;
+    if(best && best.pr && y < H - 420){
+      shRR(x, C.tile, P, y, W - 2 * P, 170, 54);
+      shTxt(x, L('Nouveau record', 'New record'), P + 44, y + 70, 36, 600, C.hi);
+      shTxt(x, exDisp(best.name) + ' · ' + shSetBig(best.name, best.s), P + 44, y + 128, 46, 600, C.ink, 'left', W - 2 * P - 88);
+      y += 170;
+    } else y -= 50;
+  }
+  return y - dy;
+}
+function bestBefore(name, date){
+  var b = null;
+  S.history.forEach(function(h){ if(h.date >= date) return; h.exercises.forEach(function(e){ if(e.name !== name) return; e.sets.forEach(function(s){ if(s.warm || s.r == null) return; if(!b || score(name, s.w, s.r) > score(name, b.w, b.r)) b = s; }); }); });
+  return b;
+}
+function shPaint(){
+  var box = document.getElementById('sh'); if(!box || !SH) return;
+  var cv = box.querySelector('canvas'); shDraw(cv);
+  var seg = function(k, opts){ return '<div class="sh-seg" role="group">' + opts.map(function(o){ return '<button data-sh="' + k + '" data-v="' + o[0] + '" class="' + (SH[k] === o[0] ? 'on' : '') + '" aria-pressed="' + (SH[k] === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</div>'; };
+  box.querySelector('.sh-ctl').innerHTML =
+    seg('mode', [['record', L('Record de la séance', 'Session record')], ['full', L('Séance complète', 'Full session')]]) +
+    seg('bg', [['dark', L('Sombre', 'Dark')], ['light', L('Clair', 'Light')], ['color', L('Couleur', 'Colour')]]) +
+    '<div class="sh-sw" role="group" aria-label="' + L('Coloris', 'Colour') + '">' + Object.keys(M3_THEMES).map(function(k){ var t = M3_THEMES[k]; return '<button data-sh="col" data-v="' + k + '" class="' + (SH.col === k ? 'on' : '') + '" aria-pressed="' + (SH.col === k) + '" aria-label="' + (isEN() ? t.hud.en : t.hud.fr) + '"><i style="background:' + t.hud.accent + '"></i></button>'; }).join('') + '</div>';
+}
+function shOpen(id){
+  SH = {id:id, mode:'full', bg:(m3Skin() === 'hud' && m3Neg()) ? 'light' : 'dark', col:m3Theme()};
+  var rec = S.history.filter(function(h){ return h.id === id; })[0]; if(!rec) return;
+  if(rec.prs && rec.prs.length) SH.mode = 'record';
+  var box = document.createElement('div'); box.id = 'sh'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', L('Partager la séance', 'Share the session'));
+  box.innerHTML = '<div class="sh-in"><div class="sh-top"><b>' + L('Partager en story', 'Share as a story') + '</b><button data-sh="close" aria-label="' + L('Fermer', 'Close') + '">✕</button></div><canvas width="1080" height="1920"></canvas><div class="sh-ctl"></div><button class="sh-go" data-sh="share">' + L('PARTAGER', 'SHARE') + '</button></div>';
+  document.body.appendChild(box);
+  box.addEventListener('click', function(ev){
+    ev.stopPropagation();
+    var b = ev.target.closest && ev.target.closest('[data-sh]');
+    if(!b){ if(ev.target === box) shClose(); return; }
+    var k = b.getAttribute('data-sh');
+    if(k === 'close') return shClose();
+    if(k === 'share') return shShare();
+    SH[k] = b.getAttribute('data-v'); shPaint();
+  });
+  shPaint();
+}
+function shClose(){ var b = document.getElementById('sh'); if(b) b.remove(); SH = null; }
+function shShare(){
+  var cv = document.querySelector('#sh canvas'); if(!cv) return;
+  var rec = S.history.filter(function(h){ return h.id === SH.id; })[0];
+  var fname = 'muscle3000-' + (rec ? new Date(rec.date).toISOString().slice(0, 10) : 'seance') + '.png';
+  cv.toBlob(function(blob){
+    if(!blob) return toast(L('Image impossible à créer', 'Could not create the image'));
+    var file = null; try{ file = new File([blob], fname, {type:'image/png'}); }catch(e){}
+    if(file && navigator.canShare && navigator.canShare({files:[file]})){
+      navigator.share({files:[file]}).catch(function(){});
+    } else {
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fname; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+      toast(L('Image enregistrée', 'Image saved'));
+    }
+  }, 'image/png');
+}
+document.addEventListener('click', function(ev){
+  var el = ev.target.closest && ev.target.closest('[data-a="shopen"]'); if(!el) return;
+  ev.stopImmediatePropagation(); ev.preventDefault();
+  shOpen(el.getAttribute('data-id'));
 }, true);
 
 /* retour après le tutoriel ; le Coach IA est retiré : on efface sa clé et sa conversation de ce téléphone */
