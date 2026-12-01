@@ -20,44 +20,50 @@
   html, body { margin: 0; background: var(--ink); color: var(--paper); }
   body {
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Helvetica Neue", Arial, sans-serif;
-    -webkit-font-smoothing: antialiased; min-height: 100vh; min-height: 100dvh;
-    display: flex; flex-direction: column; overflow-x: hidden;
+    -webkit-font-smoothing: antialiased; 
+    display: flex; flex-direction: column; overflow: hidden; height: 100vh; height: 100dvh;
   }
   .glow { position: fixed; left: 50%; top: -18vh; width: 120vh; height: 120vh; transform: translateX(-50%);
     background: radial-gradient(circle, rgba(48,209,88,.22) 0%, rgba(48,209,88,.06) 40%, rgba(11,11,13,0) 68%); pointer-events: none; z-index: 0; }
-  main { position: relative; z-index: 1; flex: 1; width: 100%; max-width: 720px; margin: 0 auto;
-    padding: calc(56px + env(safe-area-inset-top)) 24px 40px; display: flex; flex-direction: column; }
-  .brand { font-size: 13px; font-weight: 600; letter-spacing: .32em; color: var(--green); margin: 0 0 56px; }
-  h1 { font-size: clamp(44px, 11vw, 84px); line-height: 1.02; letter-spacing: -.04em; font-weight: 800; margin: 0; }
+  main { position: relative; z-index: 1; flex: 1; min-height: 0; width: 100%; max-width: 720px; margin: 0 auto;
+    padding: calc(clamp(20px, 5vh, 56px) + env(safe-area-inset-top)) 22px 0; display: flex; flex-direction: column; justify-content: space-between; gap: clamp(14px, 2.6vh, 32px); }
+  .top { display: flex; flex-direction: column; }
+  .brand { font-size: 12px; font-weight: 600; letter-spacing: .32em; color: var(--green); margin: 0 0 clamp(14px, 3.4vh, 40px); }
+  h1 { font-size: min(11vw, 7vh, 80px); line-height: 1.02; letter-spacing: -.04em; font-weight: 800; margin: 0; }
   h1 span { color: var(--green); }
-  .lead { font-size: clamp(18px, 4.4vw, 22px); line-height: 1.45; color: var(--soft); margin: 24px 0 0; max-width: 34em; }
-  form { margin-top: 44px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .lead { font-size: min(4.4vw, 2.4vh, 21px); line-height: 1.45; color: var(--soft); margin: clamp(10px, 2vh, 22px) 0 0; max-width: 34em; }
+  .cta { display: flex; flex-direction: column; }
+  form { display: flex; gap: 10px; flex-wrap: wrap; }
   .field { flex: 1 1 260px; position: relative; }
-  input[type=email] { width: 100%; height: 58px; padding: 0 20px; border-radius: 16px; border: 1px solid var(--line);
+  input[type=email] { width: 100%; height: clamp(48px, 6.6vh, 58px); padding: 0 18px; border-radius: 14px; border: 1px solid var(--line);
     background: var(--card); color: var(--paper); font: inherit; font-size: 17px; outline: none; transition: border-color .2s, box-shadow .2s; }
   input[type=email]::placeholder { color: var(--dim); }
   input[type=email]:focus { border-color: var(--green); box-shadow: 0 0 0 4px rgba(48,209,88,.18); }
-  button { flex: 0 0 auto; height: 58px; padding: 0 28px; border: 0; border-radius: 16px; background: var(--green); color: var(--ink);
+  button { flex: 0 0 auto; height: clamp(48px, 6.6vh, 58px); padding: 0 28px; border: 0; border-radius: 14px; background: var(--green); color: var(--ink);
     font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; transition: transform .15s, opacity .2s; }
   button:active { transform: scale(.98); }
   button[disabled] { opacity: .55; cursor: default; }
   @media (max-width: 520px) { button { flex: 1 1 100%; } }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
-  .note { font-size: 15px; color: var(--soft); margin: 14px 2px 0; line-height: 1.5; min-height: 1.5em; }
+  .note { font-size: 14px; color: var(--soft); margin: 8px 2px 0; line-height: 1.4; min-height: 1.4em; }
   .note.ok { color: var(--green); font-weight: 600; }
   .note.err { color: #FF9F0A; }
-  .done { display: none; margin-top: 44px; padding: 28px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); }
-  .done.show { display: block; animation: rise .5s cubic-bezier(.22,1,.36,1) both; }
-  .done h2 { margin: 0 0 8px; font-size: 26px; letter-spacing: -.02em; }
-  .done p { margin: 0; color: var(--soft); font-size: 17px; line-height: 1.5; }
-  .done .check { width: 40px; height: 40px; border-radius: 50%; background: var(--green); display: grid; place-items: center; margin-bottom: 18px; }
-  .points { list-style: none; padding: 0; margin: 64px 0 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
-  .points li { padding: 22px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 40px 1fr; gap: 4px 12px; }
-  .points .n { grid-column: 1; grid-row: 1 / span 2; font-size: 13px; font-weight: 700; color: var(--green); letter-spacing: .08em; padding-top: 4px; }
-  .points b { grid-column: 2; font-size: 18px; letter-spacing: -.01em; }
-  .points span { grid-column: 2; color: var(--soft); font-size: 16px; line-height: 1.5; }
-  footer { position: relative; z-index: 1; max-width: 720px; width: 100%; margin: 0 auto; padding: 24px 24px calc(32px + env(safe-area-inset-bottom));
-    color: var(--dim); font-size: 13px; line-height: 1.6; }
+  .done { display: none; padding: 20px 22px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); align-items: center; gap: 16px; }
+  .done.show { display: flex; animation: rise .5s cubic-bezier(.22,1,.36,1) both; }
+  .done h2 { margin: 0 0 4px; font-size: 20px; letter-spacing: -.02em; }
+  .done p { margin: 0; color: var(--soft); font-size: 15px; line-height: 1.45; }
+  .done .check { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--green); display: grid; place-items: center; }
+  .points { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .points li { padding: clamp(12px, 1.8vh, 18px) 14px; border-radius: 14px; background: rgba(28,28,31,.7); border: 1px solid var(--line); }
+  .points .n { display: block; font-size: 11px; font-weight: 700; color: var(--green); letter-spacing: .1em; margin-bottom: 6px; }
+  .points b { display: block; font-size: 15px; letter-spacing: -.01em; line-height: 1.25; }
+  .points span:not(.n) { display: block; color: var(--soft); font-size: 13px; line-height: 1.35; margin-top: 3px; }
+  @media (min-width: 700px) { .points { grid-template-columns: repeat(4, 1fr); } }
+  @media (max-height: 900px) and (max-width: 699px) { .points span:not(.n) { display: none; } }
+  @media (max-height: 760px) { .points .n { margin-bottom: 3px; } .lead { font-size: 15px; } }
+  @media (max-height: 680px) { .lead { font-size: 14px; line-height: 1.4; } h1 { font-size: min(10.5vw, 6.4vh); } footer { font-size: 10px; } }
+  footer { position: relative; z-index: 1; max-width: 720px; width: 100%; margin: 0 auto; padding: clamp(12px, 2vh, 22px) 22px calc(clamp(12px, 2vh, 22px) + env(safe-area-inset-bottom));
+    color: var(--dim); font-size: 11px; line-height: 1.5; }
   .r { animation: rise .7s cubic-bezier(.22,1,.36,1) both; }
   .r1 { animation-delay: .08s; } .r2 { animation-delay: .16s; } .r3 { animation-delay: .24s; } .r4 { animation-delay: .32s; }
   @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
@@ -67,31 +73,33 @@
 <body>
 <div class="glow" aria-hidden="true"></div>
 <main>
-  <p class="brand r">MUSCLE 3000</p>
-  <h1 class="r r1">L’appli muscu<br>qui a du <span>caractère.</span></h1>
-  <p class="lead r r2">Faite par un pratiquant, testée à chaque séance. Bientôt sur l’App Store. Inscris-toi pour être prévenu en premier et tester la bêta avant sa sortie.</p>
+  <div class="top">
+    <p class="brand r">MUSCLE 3000</p>
+    <h1 class="r r1">L’appli muscu<br>qui a du <span>caractère.</span></h1>
+    <p class="lead r r2">Faite par un pratiquant, testée à chaque séance. Bientôt sur l’App Store : sois prévenu en premier et teste la bêta avant sa sortie.</p>
+  </div>
 
-  <form id="f" class="r r3" novalidate>
-    <div class="field">
-      <label for="email" style="position:absolute;left:-9999px">Ton email</label>
-      <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="ton@email.com" required>
+  <div class="cta r r3">
+    <form id="f" novalidate>
+      <div class="field">
+        <label for="email" style="position:absolute;left:-9999px">Ton email</label>
+        <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="ton@email.com" required>
+      </div>
+      <input class="hp" type="text" name="site" id="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button id="go" type="submit">Rejoindre la liste</button>
+    </form>
+    <p id="note" class="note" role="status" aria-live="polite"></p>
+    <div id="done" class="done" role="status">
+      <div class="check" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B0B0D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+      <div><h2 id="doneT">C’est noté.</h2><p id="doneP">Tu seras prévenu dès l’ouverture de la bêta.</p></div>
     </div>
-    <input class="hp" type="text" name="site" id="site" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <button id="go" type="submit">Rejoindre la liste</button>
-  </form>
-  <p id="note" class="note r r3" role="status" aria-live="polite"></p>
-
-  <div id="done" class="done" role="status">
-    <div class="check" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B0B0D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
-    <h2 id="doneT">C’est noté.</h2>
-    <p id="doneP">Tu seras prévenu dès l’ouverture de la bêta. En attendant, rendez-vous à la salle.</p>
   </div>
 
   <ul class="points r r4">
-    <li><span class="n">01</span><b>Pensée pour la salle</b><span>Machine prise ? Tu remplaces l’exercice en un geste, tes notes suivent. La séance s’adapte, pas l’inverse.</span></li>
-    <li><span class="n">02</span><b>Progression automatique</b><span>Charge et répétitions de la prochaine séance proposées pour toi, en double progression.</span></li>
-    <li><span class="n">03</span><b>Ton historique t’appartient</b><span>Sans limite de durée, exportable à tout moment. Import depuis ton ancienne appli.</span></li>
-    <li><span class="n">04</span><b>Construite avec ses utilisateurs</b><span>Les idées proposées par la communauté seront soumises au vote.</span></li>
+    <li><span class="n">01</span><b>Pensée pour la salle</b><span>La séance s’adapte.</span></li>
+    <li><span class="n">02</span><b>Progression auto</b><span>Charge et reps proposées.</span></li>
+    <li><span class="n">03</span><b>Historique illimité</b><span>Exportable à tout moment.</span></li>
+    <li><span class="n">04</span><b>Construite avec vous</b><span>La communauté vote.</span></li>
   </ul>
 </main>
 <footer>
