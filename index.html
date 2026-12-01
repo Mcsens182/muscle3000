@@ -373,6 +373,43 @@ html.club #tour .tr-card{border:3px solid var(--c-brown,#3A2216);box-shadow:6px 
 #tour .tr-next{min-height:46px;padding:0 20px!important;border-radius:14px!important;border:0!important;background:var(--ta)!important;color:var(--ton)!important;font-weight:800;font-size:13px;letter-spacing:.06em;box-shadow:none!important}
 @media (prefers-reduced-motion:reduce){#tour .tr-veil,#tour .tr-ring,#tour .tr-card{transition:none}}
 </style>
+<style id="yr-v85">
+/* 01.12.2026 : Copier pour une IA */
+.ai-copy{display:flex!important;align-items:center;gap:12px;width:100%;min-height:52px;margin-top:10px;padding:10px 14px!important;border:1px dashed color-mix(in srgb,var(--m3-ink) 30%,transparent)!important;border-radius:16px!important;background:transparent!important;color:var(--m3-ink)!important;text-align:left;font-weight:700;font-size:13px;box-shadow:none!important}
+.ai-copy svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ai-copy span{display:flex;flex-direction:column;gap:2px}
+.ai-copy small{font-size:11px;font-weight:500;color:var(--m3-muted)}
+html.hud .ai-copy{border-radius:var(--h-r,6px)!important;border-color:var(--h-fill)!important}
+html.club .ai-copy{border:2px dashed var(--c-brown)!important}
+/* 01.12.2026 : Bilan de l'année */
+.yr-entry{display:flex!important;justify-content:space-between;align-items:center;width:100%;min-height:64px;margin:0 0 18px;padding:14px 18px!important;border-radius:20px!important;border:0!important;background:var(--m3-ink)!important;color:var(--m3-card)!important;text-align:left}
+.yr-entry span{display:flex;flex-direction:column;gap:3px}.yr-entry small{font-size:10px;font-weight:800;letter-spacing:.14em;opacity:.7}.yr-entry b{font-size:18px;font-weight:800}.yr-entry i{font-style:normal;font-size:20px}
+html.hud .yr-entry{background:var(--h-fill)!important;color:var(--h-on)!important;border-radius:var(--h-r,6px)!important}
+html.club .yr-entry{background:var(--c-or)!important;color:#FFF6E4!important;border:3px solid var(--c-brown)!important;box-shadow:4px 4px 0 var(--c-brown)!important}
+.yr{display:flex;flex-direction:column;gap:12px;padding-bottom:110px}
+.yr-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.yr-top>button{border:0!important;background:transparent!important;padding:0!important;min-height:44px;font-weight:700;color:var(--m3-ink)!important}
+.yr-yrs{display:flex;gap:6px}.yr-yrs button{min-height:36px;padding:0 12px!important;border-radius:99px!important;font-weight:700;font-size:12px}.yr-yrs button.on{background:var(--m3-ink)!important;color:var(--m3-card)!important}
+.yr-head{padding:6px 0 4px}.yr-head span{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--m3-muted)}.yr-head h1{font-size:76px;line-height:.9;letter-spacing:-.05em;margin:6px 0 4px;font-weight:800;color:var(--m3-accent)}.yr-head p{margin:0;color:var(--m3-muted);font-size:14px}
+html.hud .yr-head h1{color:var(--h-fill)}html.club .yr-head h1{color:var(--c-or)}
+.yr-card{background:var(--m3-card);border:1px solid var(--m3-line);border-radius:20px;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.yr-card small{font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--m3-muted)}.yr-card>b{font-size:28px;font-weight:800;letter-spacing:-.02em}.yr-card>em{font-style:normal;font-size:13px;color:var(--m3-muted)}
+.yr-hero{background:var(--m3-ink);color:var(--m3-card);border:0}.yr-hero small,.yr-hero em{color:inherit;opacity:.75}.yr-hero>b{font-size:72px;line-height:1}
+html.hud .yr-hero{background:transparent;color:var(--m3-ink);border:1px solid var(--h-fill);box-shadow:0 0 18px var(--h-glow,transparent)}html.hud .yr-hero>b{color:var(--h-fill)}
+html.club .yr-card{border:2px solid var(--c-brown)!important;border-radius:16px}html.club .yr-hero{background:var(--c-brown);color:#FFF6E4}
+html.hud .yr-card{border-radius:var(--h-r,6px)}
+.yr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.yr-grid .yr-card>b{font-size:24px}
+.yr-top3{margin:6px 0 0;padding:0;list-style:none;counter-reset:yr;display:flex;flex-direction:column}
+.yr-top3 li{counter-increment:yr;display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--m3-line);font-size:14px;font-weight:600}
+.yr-top3 li:first-child{border-top:0}.yr-top3 li span::before{content:counter(yr) ". ";color:var(--m3-muted)}.yr-top3 b{font-weight:800;white-space:nowrap}
+.yr-facts>div{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--m3-line);font-size:13px}.yr-facts>div:first-child{border-top:0}
+.yr-facts>div small{font-size:12px;letter-spacing:0;font-weight:600;text-transform:none}.yr-facts>div b{text-align:right}
+.yr-bars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;height:110px;margin-top:8px}
+.yr-bars span{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%}
+.yr-bars i{display:block;width:100%;border-radius:4px;background:var(--m3-accent)}html.hud .yr-bars i{background:var(--h-fill)}html.club .yr-bars i{background:var(--c-or)}
+.yr-bars em{font-style:normal;font-size:10px;color:var(--m3-muted);font-weight:700}
+.yr-empty{color:var(--m3-muted);font-size:14px}
+</style>
 </head><body>
 
 <style>
@@ -2793,6 +2830,7 @@ function vDone(){
     h += '<button class="dn-go" data-a="' + (pd ? 'keeporig' : 'donehome') + '">' + L('Enregistrer la séance', 'Save the session') + '</button>';
     if(pd) h += '<div class="dn-row">' + (pd.fresh ? '' : '<button class="dn-sec" data-a="applytpl">' + DN_IC_UPD + '<span>' + L('Mettre à jour le modèle', 'Update the template') + '</span></button>') + '<button class="dn-sec" data-a="saveas">' + DN_IC_NEW + '<span>' + (pd.fresh ? L('Garder comme modèle', 'Keep as template') : L('Nouveau modèle', 'New template')) + '</span></button></div>';
   }
+  if(!form) h += aiCopyBtn(r.id);
   h += '</div></div>';
   return h;
 }
@@ -3416,11 +3454,13 @@ function vHist(){
    anything added then removed the same day is left out. Hidden extras (double tap on a coloris,
    the shape button) stay out on purpose: they are meant to be found. */
 var CHANGELOG = [
-  {v:'1.19', d:'01.12.26', t:'Un tutoriel guidé',
-   summary:['Un tour guidé montre l\'appli en direct, écran par écran : la zone expliquée reste nette, avec un contour de ta couleur, le reste passe en flou.','Il s\'ouvre une fois après le premier lancement, et tu peux le refaire quand tu veux dans Profil › Revoir le tutoriel.','Le Coach quitte l\'appli : la barre du bas passe à quatre onglets, plus courte et centrée.'],
+  {v:'1.19', d:'01.12.26', t:'Tutoriel guidé, bilan de l\'année',
+   summary:['Un tour guidé montre l\'appli en direct, écran par écran : la zone expliquée reste nette, avec un contour de ta couleur, le reste passe en flou.','Il s\'ouvre une fois après le premier lancement, et tu peux le refaire quand tu veux dans Profil › Revoir le tutoriel.','Le Coach quitte l\'appli : la barre du bas passe à quatre onglets, plus courte et centrée.','Nouveau dans le Journal : le bilan de ton année. Et un bouton « Copier pour une IA » sur chaque séance.'],
    sections:[
     {t:'Le tutoriel', items:['Seize étapes : prochaine séance, séance en cours (séries, échauffement, repos, clavier, chrono), Programme, Journal, séries par muscle et réglages.','« Passer » à tout moment, ← pour revenir en arrière.','Rien n\'est enregistré pendant le tour : la séance de démonstration et les séries validées disparaissent à la fin, tes données restent intactes.']},
-    {t:'Barre du bas', items:['Aujourd\'hui, Programme, Journal et Profil. L\'onglet Coach et son écran sont retirés, la bibliothèque d\'exercices reste dans Programme › Exercices.']}
+    {t:'Barre du bas', items:['Aujourd\'hui, Programme, Journal et Profil. L\'onglet Coach et son écran sont retirés, la bibliothèque d\'exercices reste dans Programme › Exercices.']},
+    {t:'Bilan de l\'année', items:['En haut du Journal : séances, heures, tonnage, séries, répétitions et records de l\'année.','Tes trois exercices les plus faits, ta série la plus lourde, ta plus grosse progression, ton mois le plus actif, ton jour préféré et tes semaines d\'affilée.','Les séances par mois en un graphique. Les séances de démonstration ne comptent pas.']},
+    {t:'Copier pour une IA', items:['Sur l\'écran de fin et sur chaque séance du Journal, un bouton copie la séance en texte : exercices, séries, cibles, repos, notes et les trois fois d\'avant pour chaque exercice.','Colle-le dans ChatGPT, Claude ou une autre IA : la demande d\'analyse est déjà écrite à la fin.']}
    ]},
   {v:'1.18', d:'26.11.26', t:'Cible de reps et alternatives',
    summary:['En séance, chaque exercice affiche sa cible de répétitions, sous son nom et sous la case REPS de chaque série.','Un exercice peut avoir plusieurs alternatives : un tap pour passer de l\'une à l\'autre, la cible et la note restent.'],
@@ -3516,11 +3556,13 @@ var CHANGELOG = [
     {t:'Et aussi', items:['L\'appli a un nom : Muscle 3000.','Une pastille te signale chaque nouveauté dans les Réglages.']}
    ]}
 ];
-CHANGELOG.filter(function(c){ return c.v === '1.19'; })[0].en = {t:'A guided tour',
-  summary:['A guided tour shows the app live, screen by screen: the part being explained stays sharp with an outline in your colour, the rest is blurred.','It opens once after the first launch, and you can replay it any time from Profile › Replay the tour.','The Coach leaves the app: the bottom bar now has four tabs, shorter and centred.'],
+CHANGELOG.filter(function(c){ return c.v === '1.19'; })[0].en = {t:'Guided tour, year in review',
+  summary:['A guided tour shows the app live, screen by screen: the part being explained stays sharp with an outline in your colour, the rest is blurred.','It opens once after the first launch, and you can replay it any time from Profile › Replay the tour.','The Coach leaves the app: the bottom bar now has four tabs, shorter and centred.','New in the Log: your year in review. And a “Copy for an AI” button on every session.'],
   sections:[
     {t:'The tour', items:['Sixteen steps: next session, live session (sets, warm-up, rest, keypad, timer), Program, Log, sets per muscle and settings.','“Skip” at any time, ← to go back.','Nothing is saved during the tour: the demo session and logged sets vanish at the end, your data stays untouched.']},
-    {t:'Bottom bar', items:['Today, Program, Log and Profile. The Coach tab and its screen are gone; the exercise library stays in Program › Exercises.']}
+    {t:'Bottom bar', items:['Today, Program, Log and Profile. The Coach tab and its screen are gone; the exercise library stays in Program › Exercises.']},
+    {t:'Year in review', items:['At the top of the Log: sessions, hours, tonnage, sets, reps and records of the year.','Your three most-done exercises, heaviest set, biggest gain, busiest month, favourite day and weeks in a row.','Sessions per month in one chart. Demo sessions don\'t count.']},
+    {t:'Copy for an AI', items:['On the finish screen and on every session in the Log, a button copies the session as text: exercises, sets, targets, rests, notes and the three previous times for each exercise.','Paste it into ChatGPT, Claude or another AI: the request for an analysis is already written at the end.']}
   ]};
 CHANGELOG.filter(function(c){ return c.v === '1.18'; })[0].en = {t:'Rep targets and alternatives',
   summary:['In a session, every exercise shows its rep target, under its name and under the REPS box of each set.','An exercise can have several alternatives: one tap switches between them, target and note stay.'],
@@ -4748,6 +4790,7 @@ function render(){
   else if(ui.screen === 'set') html = vSet();
   else if(ui.screen === 'prog') html = vProg();
   else if(ui.screen === 'glo'){ ui.screen = 'prog'; ui.progTab = 'ex'; html = vProg(); }
+  else if(ui.screen === 'year') html = vYear();
   else if(ui.screen === 'news') html = vNews();
   else if(ui.screen === 'done') html = vDone();
   else html = vHome();
@@ -5327,6 +5370,7 @@ function vEx(){
 
 function vHist(){
   var h=restBar()+'<header class="m3-page-head"><span class="m3-eyebrow">'+L('JOURNAL','LOG')+'</span><h1>'+L('Ce que tu as','What you have')+'<br><em>'+L('accompli.','achieved.')+'</em></h1></header>';
+  h+=yrEntry();
   h+=m3jCal();
   h+=m3Body(); /* 18.11.2026 : carte du corps du mois affiché */
   h+='<button class="m3-addpast-btn" data-a="addpast">'+L('+ Ajouter une séance oubliée','+ Add a missed session')+'</button>';
@@ -5335,7 +5379,7 @@ function vHist(){
   h+='<section class="m3-stats-strip"><div><b>'+S.history.length+'</b><small>'+L('SÉANCES','SESSIONS')+'</small></div><div><b>'+fmtT(S.history.reduce(function(a,x){return a+sessVol(x);},0))+'</b><small>VOLUME</small></div><div><b>'+S.history.reduce(function(a,x){return a+(x.prs||[]).length;},0)+'</b><small>RECORDS</small></div></section>';
   h+='<section class="m3-block"><div class="m3-section-head"><span>'+L('TES SÉANCES','YOUR SESSIONS')+'</span></div>';
   S.history.slice().reverse().forEach(function(s){var open=ui.openHist===s.id; h+='<div class="m3-history-card"><button data-a="hist" data-id="'+esc(s.id)+'"><span><b>'+esc(trText(s.name))+'</b><small>'+progPrefix(s)+fmtDate(s.date)+' · '+mmss(s.dur)+'</small></span><strong>'+fmtT(sessVol(s))+'</strong></button>';
-    if(open){s.exercises.forEach(function(e){h+='<div class="m3-history-ex"><span>'+esc(exDisp(e.name))+'</span><b>'+e.sets.filter(function(x){return !x.warm;}).map(function(x){return fmtS(e.name,x.w,x.r);}).join(' · ')+'</b></div>';});}
+    if(open){s.exercises.forEach(function(e){h+='<div class="m3-history-ex"><span>'+esc(exDisp(e.name))+'</span><b>'+e.sets.filter(function(x){return !x.warm;}).map(function(x){return fmtS(e.name,x.w,x.r);}).join(' · ')+'</b></div>';}); h+=aiCopyBtn(s.id);}
     h+='</div>';});
   h+='</section>'+m3RecSection(); return h+nav('hist');
 }
@@ -7148,7 +7192,7 @@ function m6HistSheet(){
     var sets = e.sets.filter(function(t){ return !t.warm && t.r != null; }), nw = e.sets.filter(function(t){ return t.warm; }).length;
     h += '<div class="m3s-row m6-static m7-row">' + m7Th(e.name) + '<span>' + esc(exDisp(e.name)) + '<small>' + (nw ? nw + ' W · ' : '') + (sets.length ? sets.map(function(t){ return fmtS(e.name, t.w, t.r); }).join(' · ') : '—') + '</small></span></div>';
   });
-  h += '</div>';
+  h += '</div>' + aiCopyBtn(x.id);
   var tw = x.pid ? prog(x.pid) : null, tp = x.pid ? wkProg(x.pid) : null;
   if(!S.active){
     h += '<p class="m6-hint">' + (tw ? L('Mêmes exercices, mêmes séries, charges proposées à partir de cette séance. Le modèle « ', 'Same exercises, same sets, weights suggested from this session. The “') + esc(trText(tw.name)) + L(' » ne change pas.', '” template does not change.') : L('Mêmes exercices, mêmes séries, charges proposées à partir de cette séance.', 'Same exercises, same sets, weights suggested from this session.')) + '</p>';
@@ -8188,6 +8232,144 @@ document.addEventListener('click', function(ev){
   ev.stopImmediatePropagation(); ev.preventDefault();
   window.m3Tour('set');
 }, true);
+/* ================= 01.12.2026 : COPIER POUR UNE IA + BILAN DE L'ANNÉE (SW v85) ================= */
+/* --- Copier pour une IA : résumé texte d'une séance + les 3 fois d'avant de chaque exercice, à coller dans ChatGPT ou Claude --- */
+function aiCopyBtn(id){
+  return '<button class="ai-copy" data-a="aicopy" data-id="' + esc(id) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></svg><span>' + L('Copier pour une IA', 'Copy for an AI') + '<small>' + L('À coller dans ChatGPT, Claude…', 'Paste it into ChatGPT, Claude…') + '</small></span></button>';
+}
+function aiSetTxt(name, s){
+  var t = fmtS(name, s.w, s.r).replace('×', ' × ');
+  if(exType(name) === 'w') t = t.replace(/^([\d,.]+) × /, '$1 kg × ');
+  return t;
+}
+function aiSessionText(rec){
+  var en = isEN(), d = new Date(rec.date), out = [];
+  var day = d.toLocaleDateString(en ? 'en-GB' : 'fr-FR', {weekday:'long', day:'numeric', month:'long', year:'numeric'});
+  var work = 0; rec.exercises.forEach(function(e){ e.sets.forEach(function(s){ if(!s.warm) work++; }); });
+  var pn = rec.pname || (rec.pid && wkProg(rec.pid) ? trText(wkProg(rec.pid).name) : '');
+  out.push(L('Ma séance de musculation (appli Muscle 3000), ', 'My strength session (Muscle 3000 app), ') + day);
+  out.push(L('Séance : ', 'Session: ') + trText(rec.name) + (pn ? L(' (programme ', ' (program ') + pn + ')' : '') + ' · ' + Math.max(1, Math.round((rec.dur || 0) / 60)) + ' min');
+  out.push(L('Volume : ', 'Volume: ') + fmtT(sessVol(rec)) + ' · ' + work + L(' séries de travail', ' working sets'));
+  if(rec.prs && rec.prs.length) out.push(L('Records du jour : ', 'Records today: ') + rec.prs.map(exDisp).join(', '));
+  out.push('');
+  rec.exercises.forEach(function(e, i){
+    var g = exGroup(e.name);
+    out.push((i + 1) + '. ' + exDisp(e.name) + (g && g !== 'Autre' ? ' (' + trText(g) + ')' : ''));
+    if(e.note) out.push('   ' + L('Note : ', 'Note: ') + e.note);
+    var n = 0;
+    e.sets.forEach(function(s){
+      var lab = s.warm ? L('Échauffement', 'Warm-up') : L('Série ', 'Set ') + (++n);
+      var tg = !s.warm && s.lo ? ' (' + L('cible ', 'target ') + s.lo + (s.hi && s.hi !== s.lo ? '–' + s.hi : '') + ' reps)' : '';
+      out.push('   ' + lab + ' : ' + aiSetTxt(e.name, s) + tg + (s.rest ? ' · ' + L('repos ', 'rest ') + mmss(s.rest) : ''));
+    });
+    var prev = S.history.filter(function(h){ return h.id !== rec.id && h.date < rec.date && h.exercises.some(function(x){ return x.name === e.name; }); }).slice(-3);
+    if(prev.length) out.push('   ' + L('Les fois d\'avant : ', 'Previous times: ') + prev.map(function(h){
+      var x = h.exercises.filter(function(y){ return y.name === e.name; })[0];
+      return fmtDate(h.date) + ' ' + x.sets.filter(function(s){ return !s.warm; }).map(function(s){ return fmtS(e.name, s.w, s.r); }).join(', ');
+    }).join(' | '));
+  });
+  out.push('');
+  out.push(L('Analyse cette séance : progression par rapport aux fois d\'avant, volume, points forts et points à travailler. Puis propose-moi des objectifs concrets (charges et reps) pour la prochaine fois.', 'Analyse this session: progress compared with previous times, volume, strengths and what to work on. Then suggest concrete targets (weights and reps) for next time.'));
+  return out.join('\n');
+}
+function aiCopy(id){
+  var rec = S.history.filter(function(h){ return h.id === id; })[0]; if(!rec) return;
+  var txt = aiSessionText(rec);
+  var ok = function(){ toast(L('Séance copiée · colle-la dans ton IA', 'Session copied · paste it into your AI')); };
+  var fallback = function(){
+    try{
+      var ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, txt.length); var done = document.execCommand('copy'); ta.remove();
+      if(done) ok(); else toast(L('Copie impossible sur ce téléphone', 'Copy not possible on this phone'));
+    }catch(e){ toast(L('Copie impossible sur ce téléphone', 'Copy not possible on this phone')); }
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, fallback); else fallback();
+}
+document.addEventListener('click', function(ev){
+  var el = ev.target.closest && ev.target.closest('[data-a="aicopy"]'); if(!el) return;
+  ev.stopImmediatePropagation(); ev.preventDefault();
+  aiCopy(el.getAttribute('data-id'));
+}, true);
+
+/* --- Bilan de l'année : chiffres purement factuels sur les séances réelles (hors démo) --- */
+function yrYears(){ var ys = {}; dnReal().forEach(function(h){ ys[new Date(h.date).getFullYear()] = 1; }); return Object.keys(ys).map(Number).sort(); }
+function yrCalc(y){
+  var L0 = dnReal().filter(function(h){ return new Date(h.date).getFullYear() === y; });
+  var r = {n:L0.length, dur:0, vol:0, sets:0, reps:0, prs:0, ex:{}, grp:{}, month:new Array(12).fill(0), wd:new Array(7).fill(0), weeks:{}, longest:null, heavy:null, prog:null};
+  L0.forEach(function(h){
+    var d = new Date(h.date);
+    r.dur += h.dur || 0; r.vol += sessVol(h); r.prs += (h.prs || []).length;
+    r.month[d.getMonth()]++; r.wd[(d.getDay() + 6) % 7]++;
+    var wk = new Date(d.getFullYear(), d.getMonth(), d.getDate() - (d.getDay() + 6) % 7).getTime(); r.weeks[wk] = 1;
+    if(!r.longest || (h.dur || 0) > r.longest.dur) r.longest = h;
+    h.exercises.forEach(function(e){
+      var ws = e.sets.filter(function(s){ return !s.warm; });
+      r.sets += ws.length; ws.forEach(function(s){ r.reps += s.r || 0; });
+      r.ex[e.name] = (r.ex[e.name] || 0) + ws.length;
+      var g = exGroup(e.name); if(g && g !== 'Autre') r.grp[g] = (r.grp[g] || 0) + ws.length;
+      if(exType(e.name) === 'w') ws.forEach(function(s){ if(s.w && (!r.heavy || s.w > r.heavy.w)) r.heavy = {w:s.w, r:s.r, name:e.name}; });
+    });
+  });
+  /* semaines d'affilée */
+  var ks = Object.keys(r.weeks).map(Number).sort(function(a, b){ return a - b; }), best = 0, run = 0, prev = null;
+  ks.forEach(function(k){ run = prev != null && Math.round((k - prev) / (7 * DAYMS)) === 1 ? run + 1 : 1; best = Math.max(best, run); prev = k; });
+  r.streak = best; r.nweeks = ks.length;
+  /* plus forte progression : charge max de la 1re séance de l'année vs la dernière, exercices faits au moins 3 fois */
+  Object.keys(r.ex).forEach(function(name){
+    if(exType(name) !== 'w') return;
+    var hs = L0.filter(function(h){ return h.exercises.some(function(e){ return e.name === name; }); });
+    if(hs.length < 3) return;
+    var top = function(h){ var m = 0; h.exercises.forEach(function(e){ if(e.name === name) e.sets.forEach(function(s){ if(!s.warm && s.w > m) m = s.w; }); }); return m; };
+    var a = top(hs[0]), b = top(hs[hs.length - 1]);
+    if(a > 0 && b - a > 0 && (!r.prog || b - a > r.prog.d)) r.prog = {name:name, a:a, b:b, d:b - a};
+  });
+  r.top = Object.keys(r.ex).sort(function(a, b){ return r.ex[b] - r.ex[a]; }).slice(0, 3).map(function(n){ return {name:n, n:r.ex[n]}; });
+  r.topG = Object.keys(r.grp).sort(function(a, b){ return r.grp[b] - r.grp[a]; })[0] || null;
+  var mi = r.month.indexOf(Math.max.apply(null, r.month)), wi = r.wd.indexOf(Math.max.apply(null, r.wd));
+  r.bestMonth = r.month[mi] ? {i:mi, n:r.month[mi]} : null; r.favDay = r.wd[wi] ? {i:wi, n:r.wd[wi]} : null;
+  return r;
+}
+var YR_MONTHS = {fr:['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'], en:['January','February','March','April','May','June','July','August','September','October','November','December']};
+var YR_DAYS = {fr:['le lundi','le mardi','le mercredi','le jeudi','le vendredi','le samedi','le dimanche'], en:['Mondays','Tuesdays','Wednesdays','Thursdays','Fridays','Saturdays','Sundays']};
+function yrEntry(){
+  var ys = yrYears(); if(!ys.length) return '';
+  var y = ys[ys.length - 1];
+  return '<button class="yr-entry" data-a="yropen" data-y="' + y + '"><span><small>' + L('BILAN DE L\'ANNÉE', 'YEAR IN REVIEW') + '</small><b>' + L('Ton année ', 'Your ') + y + (isEN() ? ' in lifting' : '') + '</b></span><i aria-hidden="true">→</i></button>';
+}
+function vYear(){
+  var ys = yrYears(), y = ui.yr && ys.indexOf(ui.yr) >= 0 ? ui.yr : ys[ys.length - 1], en = isEN() ? 'en' : 'fr';
+  var h = restBar() + '<div class="yr">';
+  h += '<div class="yr-top"><button data-a="scr" data-s="hist">← ' + L('Journal', 'Log') + '</button>';
+  if(ys.length > 1) h += '<span class="yr-yrs">' + ys.map(function(k){ return '<button data-a="yropen" data-y="' + k + '" class="' + (k === y ? 'on' : '') + '" aria-pressed="' + (k === y) + '">' + k + '</button>'; }).join('') + '</span>';
+  h += '</div>';
+  if(!y){ return h + '<p class="yr-empty">' + L('Termine une première séance et ton bilan de l\'année commencera ici.', 'Finish a first session and your year in review starts here.') + '</p></div>' + nav('hist'); }
+  var r = yrCalc(y), hrs = Math.round(r.dur / 360) / 10;
+  h += '<header class="yr-head"><span>' + L('BILAN DE L\'ANNÉE', 'YEAR IN REVIEW') + '</span><h1>' + y + '</h1><p>' + L('Ton année à la salle, en chiffres.', 'Your year in the gym, in numbers.') + '</p></header>';
+  h += '<section class="yr-card yr-hero"><small>' + L('SÉANCES', 'SESSIONS') + '</small><b class="tnum">' + r.n + '</b><em>' + kg(hrs) + L(' heures d\'entraînement', ' hours of training') + '</em></section>';
+  h += '<section class="yr-grid">' +
+    '<div class="yr-card"><small>' + L('SOULEVÉ', 'LIFTED') + '</small><b class="tnum">' + fmtT(r.vol) + '</b></div>' +
+    '<div class="yr-card"><small>' + L('SÉRIES', 'SETS') + '</small><b class="tnum">' + r.sets.toLocaleString(en === 'en' ? 'en-GB' : 'fr-FR') + '</b></div>' +
+    '<div class="yr-card"><small>' + L('RÉPÉTITIONS', 'REPS') + '</small><b class="tnum">' + r.reps.toLocaleString(en === 'en' ? 'en-GB' : 'fr-FR') + '</b></div>' +
+    '<div class="yr-card"><small>' + L('RECORDS', 'RECORDS') + '</small><b class="tnum">' + r.prs + '</b></div></section>';
+  if(r.top.length) h += '<section class="yr-card"><small>' + L('TES EXERCICES DE L\'ANNÉE', 'YOUR EXERCISES OF THE YEAR') + '</small><ol class="yr-top3">' + r.top.map(function(t){ return '<li><span>' + esc(exDisp(t.name)) + '</span><b class="tnum">' + t.n + L(' séries', ' sets') + '</b></li>'; }).join('') + '</ol></section>';
+  if(r.heavy) h += '<section class="yr-card"><small>' + L('TA SÉRIE LA PLUS LOURDE', 'YOUR HEAVIEST SET') + '</small><b class="tnum">' + kg(r.heavy.w) + ' kg × ' + r.heavy.r + '</b><em>' + esc(exDisp(r.heavy.name)) + '</em></section>';
+  if(r.prog) h += '<section class="yr-card"><small>' + L('TA PLUS GROSSE PROGRESSION', 'YOUR BIGGEST GAIN') + '</small><b class="tnum">+' + kg(r.prog.d) + ' kg</b><em>' + esc(exDisp(r.prog.name)) + L(' : de ', ': from ') + kg(r.prog.a) + L(' à ', ' to ') + kg(r.prog.b) + ' kg</em></section>';
+  var facts = [];
+  if(r.topG) facts.push([L('Muscle le plus travaillé', 'Most trained muscle'), trText(r.topG)]);
+  if(r.bestMonth) facts.push([L('Mois le plus actif', 'Busiest month'), YR_MONTHS[en][r.bestMonth.i] + ' · ' + r.bestMonth.n + L(' séances', ' sessions')]);
+  if(r.favDay) facts.push([L('Jour préféré', 'Favourite day'), YR_DAYS[en][r.favDay.i]]);
+  if(r.streak) facts.push([L('Semaines d\'affilée', 'Weeks in a row'), r.streak + L(' au plus long · ', ' at best · ') + r.nweeks + L(' semaines actives', ' active weeks')]);
+  if(r.longest) facts.push([L('Plus longue séance', 'Longest session'), trText(r.longest.name) + ' · ' + Math.round(r.longest.dur / 60) + ' min']);
+  if(facts.length) h += '<section class="yr-card yr-facts">' + facts.map(function(f){ return '<div><small>' + esc(f[0]) + '</small><b>' + esc(f[1]) + '</b></div>'; }).join('') + '</section>';
+  h += '<section class="yr-card yr-months"><small>' + L('SÉANCES PAR MOIS', 'SESSIONS PER MONTH') + '</small><div class="yr-bars" aria-hidden="true">' + r.month.map(function(n, i){ var mx = Math.max.apply(null, r.month) || 1; return '<span><i style="height:' + Math.max(n ? 6 : 2, Math.round(n / mx * 100)) + '%"></i><em>' + YR_MONTHS[en][i].slice(0, 1).toUpperCase() + '</em></span>'; }).join('') + '</div></section>';
+  return h + '</div>' + nav('hist');
+}
+document.addEventListener('click', function(ev){
+  var el = ev.target.closest && ev.target.closest('[data-a="yropen"]'); if(!el) return;
+  ev.stopImmediatePropagation(); ev.preventDefault();
+  ui.yr = +el.getAttribute('data-y'); ui.screen = 'year'; window.scrollTo(0, 0); render();
+}, true);
+
 /* retour après le tutoriel ; le Coach IA est retiré : on efface sa clé et sa conversation de ce téléphone */
 try{ var trBack = sessionStorage.getItem('m3000.tourback'); if(trBack){ sessionStorage.removeItem('m3000.tourback'); if(!S.active) ui.screen = trBack; } }catch(e){}
 try{ localStorage.removeItem('m3000.gemini'); localStorage.removeItem('m3000.coachchat'); }catch(e){}
