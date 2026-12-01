@@ -410,6 +410,30 @@ html.hud .yr-card{border-radius:var(--h-r,6px)}
 .yr-bars em{font-style:normal;font-size:10px;color:var(--m3-muted);font-weight:700}
 .yr-empty{color:var(--m3-muted);font-size:14px}
 </style>
+<style id="wr-v88">
+/* 01.12.2026 : bilan façon Spotify */
+#wr{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
+#wr .sh-in{width:min(480px,100vw);max-height:100%;box-sizing:border-box;background:var(--m3-card,#fff);color:var(--m3-ink,#111);border-radius:26px 26px 0 0;padding:14px 18px calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px;overflow:auto}
+#wr .sh-top{display:flex;justify-content:space-between;align-items:center}#wr .sh-top b{font-size:17px;font-weight:800}
+#wr .sh-top button{min-width:44px;min-height:44px;border:0!important;background:transparent!important;font-size:18px;color:inherit!important;padding:0!important;box-shadow:none!important}
+
+#wr .sh-ctl{display:flex;flex-direction:column;gap:8px}
+#wr .sh-seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;border-radius:14px;background:color-mix(in srgb,var(--m3-ink,#111) 7%,transparent)}
+#wr .sh-seg button{min-height:40px;border:0!important;border-radius:10px!important;background:transparent!important;color:inherit!important;font-size:13px;font-weight:700;padding:0 6px!important;box-shadow:none!important}
+#wr .sh-seg button.on{background:var(--m3-ink,#111)!important;color:var(--m3-card,#fff)!important;box-shadow:0 1px 4px rgba(0,0,0,.15)!important}
+#wr .sh-sw{display:flex;gap:10px;justify-content:center}
+#wr .sh-sw button{width:44px;height:44px;border-radius:22px!important;border:2px solid transparent!important;background:transparent!important;padding:4px!important;box-shadow:none!important}
+#wr .sh-sw button.on{border-color:var(--m3-ink,#111)!important}#wr .sh-sw i{display:block;width:100%;height:100%;border-radius:50%}
+#wr .sh-go{min-height:52px;border:0!important;border-radius:16px!important;background:var(--m3-ink,#111)!important;color:var(--m3-card,#fff)!important;font-weight:800;font-size:14px;letter-spacing:.06em}
+#wr .wr-strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;padding:4px calc(50% - min(23vh,212px) / 1);scrollbar-width:none}
+#wr .wr-strip::-webkit-scrollbar{display:none}
+#wr .wr-strip canvas{flex:none;height:min(46vh,420px);width:auto;aspect-ratio:9/16;border-radius:16px;scroll-snap-align:center;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+#wr .wr-dots{display:flex;justify-content:center;gap:5px}#wr .wr-dots i{width:6px;height:6px;border-radius:3px;background:color-mix(in srgb,var(--m3-ink,#111) 20%,transparent)}#wr .wr-dots i.on{width:16px;background:var(--m3-ink,#111)}
+#wr .wr-btns{display:grid;grid-template-columns:1.6fr 1fr;gap:8px}
+#wr .wr-all{min-height:52px;border-radius:16px!important;border:1.5px solid color-mix(in srgb,var(--m3-ink,#111) 25%,transparent)!important;background:transparent!important;color:inherit!important;font-weight:700;font-size:14px;box-shadow:none!important}
+html.hud #wr .sh-go{background:var(--h-fill)!important;color:var(--h-on)!important}
+html.club #wr .sh-go{background:var(--c-or)!important;color:#FFF6E4!important}
+</style>
 <style id="sh-v86">
 /* 01.12.2026 : carte de partage */
 #sh{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
@@ -3483,7 +3507,7 @@ var CHANGELOG = [
    sections:[
     {t:'Le tutoriel', items:['Seize étapes : prochaine séance, séance en cours (séries, échauffement, repos, clavier, chrono), Programme, Journal, séries par muscle et réglages.','« Passer » à tout moment, ← pour revenir en arrière.','Rien n\'est enregistré pendant le tour : la séance de démonstration et les séries validées disparaissent à la fin, tes données restent intactes.']},
     {t:'Barre du bas', items:['Aujourd\'hui, Programme, Journal et Profil. L\'onglet Coach et son écran sont retirés, la bibliothèque d\'exercices reste dans Programme › Exercices.']},
-    {t:'Bilan de l\'année', items:['En haut du Journal : séances, heures, tonnage, séries, répétitions et records de l\'année.','Tes trois exercices les plus faits, ta série la plus lourde, ta plus grosse progression, ton mois le plus actif, ton jour préféré et tes semaines d\'affilée.','Les séances par mois en un graphique. Les séances de démonstration ne comptent pas.','Partage ton bilan en story Instagram, depuis le Journal ou depuis le bilan, dans le même style que les séances.']},
+    {t:'Bilan de l\'année', items:['En haut du Journal : séances, heures, tonnage, séries, répétitions et records de l\'année.','Tes trois exercices les plus faits, ta série la plus lourde, ta plus grosse progression, ton mois le plus actif, ton jour préféré et tes semaines d\'affilée.','Les séances par mois en un graphique. Les séances de démonstration ne comptent pas.','Partage ton bilan en story Instagram, façon rétrospective : sept cartes qui se suivent (séances, tonnage, top 3, records, habitudes, récap), dans le style de l\'appli que tu choisis, Édito, HUD ou Club 78. Partage une carte ou les sept.']},
     {t:'Partager en story', items:['Sur l\'écran de fin et sur chaque séance du Journal : une image prête pour une story Instagram, au style épuré.','Au choix : le record de la séance en grand, ou la séance complète avec ses exercices. Fond sombre, clair ou couleur, dans l\'un des quatre coloris du HUD.','Le haut et le bas de l\'image restent libres : rien n\'est caché par l\'habillage d\'Instagram.']},
     {t:'Copier pour une IA', items:['Sur l\'écran de fin et sur chaque séance du Journal, un bouton copie la séance en texte : exercices, séries, cibles, repos, notes et les trois fois d\'avant pour chaque exercice.','Colle-le dans ChatGPT, Claude ou une autre IA : la demande d\'analyse est déjà écrite à la fin.']}
    ]},
@@ -3586,7 +3610,7 @@ CHANGELOG.filter(function(c){ return c.v === '1.19'; })[0].en = {t:'Guided tour,
   sections:[
     {t:'The tour', items:['Sixteen steps: next session, live session (sets, warm-up, rest, keypad, timer), Program, Log, sets per muscle and settings.','“Skip” at any time, ← to go back.','Nothing is saved during the tour: the demo session and logged sets vanish at the end, your data stays untouched.']},
     {t:'Bottom bar', items:['Today, Program, Log and Profile. The Coach tab and its screen are gone; the exercise library stays in Program › Exercises.']},
-    {t:'Year in review', items:['At the top of the Log: sessions, hours, tonnage, sets, reps and records of the year.','Your three most-done exercises, heaviest set, biggest gain, busiest month, favourite day and weeks in a row.','Sessions per month in one chart. Demo sessions don\'t count.','Share your review as an Instagram story, from the Log or from the review, in the same style as sessions.']},
+    {t:'Year in review', items:['At the top of the Log: sessions, hours, tonnage, sets, reps and records of the year.','Your three most-done exercises, heaviest set, biggest gain, busiest month, favourite day and weeks in a row.','Sessions per month in one chart. Demo sessions don\'t count.','Share your review as Instagram stories, recap style: seven cards in a row (sessions, tonnage, top 3, records, habits, summary), in the app style you pick, Edito, HUD or Club 78. Share one card or all seven.']},
     {t:'Share as a story', items:['On the finish screen and on every session in the Log: an image ready for an Instagram story, in a clean style.','Your pick: the session record in big, or the full session with its exercises. Dark, light or colour background, in one of the four HUD colours.','The top and bottom of the image stay clear: nothing gets hidden by Instagram.']},
     {t:'Copy for an AI', items:['On the finish screen and on every session in the Log, a button copies the session as text: exercises, sets, targets, rests, notes and the three previous times for each exercise.','Paste it into ChatGPT, Claude or another AI: the request for an analysis is already written at the end.']}
   ]};
@@ -8606,8 +8630,178 @@ function shYearBtn(y, small){
 document.addEventListener('click', function(ev){
   var el = ev.target.closest && ev.target.closest('[data-a="shyear"]'); if(!el) return;
   ev.stopImmediatePropagation(); ev.preventDefault();
-  shOpen(null, +el.getAttribute('data-y'));
+  wrOpen(+el.getAttribute('data-y'));
 }, true);
+
+/* ================= 01.12.2026 : BILAN DE L'ANNÉE « FAÇON SPOTIFY » (SW v88) =================
+   7 cartes story 1080×1920 qui se suivent, dans le style choisi (Édito, HUD ou Club 78) et le coloris.
+   Chaque carte alterne trois ambiances (clair / sombre / couleur). Contenu purement factuel (yrCalc).
+   Haut (≈250 px) et bas (≈290 px) laissés libres pour l'habillage d'Instagram. */
+var WR = null;
+function wrFonts(sk){
+  if(sk === 'hud') return {t:'400 {s}px Anton, Impact, "Arial Narrow", sans-serif', n:'700 {s}px "Space Mono", ui-monospace, Menlo, monospace', b:'700 {s}px "Space Mono", ui-monospace, Menlo, monospace', l:'400 {s}px "Space Mono", ui-monospace, Menlo, monospace', up:true};
+  if(sk === 'club') return {t:'800 {s}px Fraunces, Georgia, serif', n:'800 {s}px Fraunces, Georgia, serif', b:'700 {s}px Archivo, Manrope, sans-serif', l:'600 {s}px Archivo, Manrope, sans-serif', up:false};
+  return {t:'800 {s}px Manrope, -apple-system, sans-serif', n:'800 {s}px Manrope, -apple-system, sans-serif', b:'700 {s}px Manrope, -apple-system, sans-serif', l:'600 {s}px Manrope, -apple-system, sans-serif', up:false};
+}
+function wrMood(m){
+  var t = M3_THEMES[WR.col] || M3_THEMES.foret;
+  if(WR.sk === 'hud'){
+    var a = t.hud.accent, d = t.hud.deep;
+    return m === 'A' ? {bg:'#EEF1EA', ink:'#050706', hi:d, mu:'#5B665E', line:'rgba(5,7,6,.07)'}
+         : m === 'C' ? {bg:a, ink:'#050706', hi:'#050706', mu:'rgba(5,7,6,.62)', line:'rgba(5,7,6,.10)'}
+         : {bg:'#050706', ink:'#E9F2E4', hi:a, mu:'#8C9A92', line:'rgba(255,255,255,.06)'};
+  }
+  if(WR.sk === 'club'){
+    return m === 'A' ? {bg:'#F3E6CC', ink:'#3A2216', hi:'#E2612A', mu:'#7A5B45'}
+         : m === 'C' ? {bg:'#E2612A', ink:'#FFF6E3', hi:'#3A2216', mu:'rgba(255,246,227,.8)'}
+         : {bg:'#3A2216', ink:'#FFF6E3', hi:'#F0B13B', mu:'#D9C29A'};
+  }
+  var nt = t.night || {};
+  return m === 'A' ? {bg:t.bg, ink:t.ink, hi:t.accent, mu:t.muted}
+       : m === 'C' ? {bg:t.accent, ink:'#FFFDF9', hi:t.ink, mu:'rgba(255,253,249,.78)'}
+       : {bg:t.ink, ink:t.card, hi:nt.accent || t.card, mu:nt.muted || 'rgba(255,255,255,.65)'};
+}
+function wrF(F, k, s){ return F[k].replace('{s}', s); }
+function wrT(x, F, k, s, t, X, Y, color, align, maxW){
+  x.font = wrF(F, k, s); x.fillStyle = color; x.textAlign = align || 'left'; x.textBaseline = 'alphabetic';
+  if(maxW){ while(s > 24 && x.measureText(t).width > maxW){ s -= 4; x.font = wrF(F, k, s); } }
+  x.fillText(t, X, Y);
+}
+function wrWrap(x, F, k, s, t, maxW){
+  x.font = wrF(F, k, s); var words = String(t).split(' '), lines = [], cur = '';
+  words.forEach(function(w){ var tst = cur ? cur + ' ' + w : w; if(x.measureText(tst).width > maxW && cur){ lines.push(cur); cur = w; } else cur = tst; });
+  if(cur) lines.push(cur); return lines;
+}
+function wrDeco(x, C, W, H){
+  if(WR.sk === 'hud'){ x.fillStyle = C.line; for(var i = 0; i < W; i += 84) x.fillRect(i, 0, 2, H); for(var j = 0; j < H; j += 84) x.fillRect(0, j, W, 2); }
+  if(WR.sk === 'club'){ ['#E2612A', '#F0B13B', '#C9441B'].forEach(function(c, i){ x.fillStyle = c; x.fillRect(0, 150 + i * 30, W, 30); }); }
+}
+var WR_MOODS = ['B', 'A', 'C', 'B', 'A', 'C', 'B'];
+function wrSlides(){ return 7; }
+function wrDraw(cv, idx){
+  var x = cv.getContext('2d'), W = 1080, H = 1920, P = 84, F = wrFonts(WR.sk), C = wrMood(WR_MOODS[idx]), r = WR.r, en = isEN();
+  var up = function(s){ return F.up ? String(s).toUpperCase() : s; };
+  x.clearRect(0, 0, W, H); x.fillStyle = C.bg; x.fillRect(0, 0, W, H); wrDeco(x, C, W, H);
+  /* en-tête commun */
+  var hy = WR.sk === 'club' ? 300 : 280;
+  wrT(x, F, 'l', 34, up('Muscle 3000 · ') + WR.y, P, hy, C.mu);
+  wrT(x, F, 'l', 34, (idx + 1) + ' / 7', W - P, hy, C.mu, 'right');
+  var y, i, mw = W - 2 * P;
+  x.save(); x.translate(0, [110, 130, 130, 70, 80, 70, 90][idx]);
+  var loc = en ? 'en-GB' : 'fr-FR', months = YR_MONTHS[en ? 'en' : 'fr'], days = YR_DAYS[en ? 'en' : 'fr'];
+  if(idx === 0){
+    wrT(x, F, 'b', 52, up(L('Ton année', 'Your year')), P, 720, C.mu);
+    wrT(x, F, 'n', 330, String(WR.y), P - 10, 1040, C.hi, 'left', mw + 20);
+    wrWrap(x, F, 't', 120, up(L('à la salle, en sept cartes.', 'in the gym, in seven cards.')), mw).forEach(function(l, k){ wrT(x, F, 't', 120, l, P, 1210 + k * 130, C.ink); });
+  } else if(idx === 1){
+    wrT(x, F, 'b', 52, up(L('Tu t\'es entraîné', 'You trained')), P, 620, C.mu);
+    wrT(x, F, 'n', 380, String(r.n), P - 10, 990, C.hi, 'left', mw);
+    wrT(x, F, 't', 120, up(L('séances', 'sessions')), P, 1130, C.ink);
+    wrT(x, F, 'b', 52, kg(Math.round(r.dur / 360) / 10) + L(' heures sous la barre', ' hours under the bar'), P, 1280, C.ink, 'left', mw);
+    if(r.bestMonth) wrWrap(x, F, 'l', 44, L('Mois le plus actif : ', 'Busiest month: ') + months[r.bestMonth.i] + ' (' + r.bestMonth.n + L(' séances)', ' sessions)'), mw).forEach(function(l, k){ wrT(x, F, 'l', 44, l, P, 1380 + k * 60, C.mu); });
+  } else if(idx === 2){
+    wrT(x, F, 'b', 52, up(L('Tu as soulevé', 'You lifted')), P, 620, C.mu);
+    wrT(x, F, 'n', 300, fmtT(r.vol), P - 8, 940, C.hi, 'left', mw);
+    var ff = funFact(r.vol);
+    if(ff) wrWrap(x, F, 't', 96, up(L('soit ', 'that\'s ') + ff.count + ' ' + ff.name), mw).slice(0, 3).forEach(function(l, k){ wrT(x, F, 't', 96, l, P, 1110 + k * 108, C.ink); });
+    wrT(x, F, 'l', 44, r.sets.toLocaleString(loc) + L(' séries · ', ' sets · ') + r.reps.toLocaleString(loc) + L(' répétitions', ' reps'), P, 1520, C.mu, 'left', mw);
+  } else if(idx === 3){
+    wrT(x, F, 'b', 52, up(L('Ton top 3', 'Your top 3')), P, 560, C.mu);
+    y = 700;
+    r.top.slice(0, 3).forEach(function(t, k){
+      wrT(x, F, 'n', 170, String(k + 1), P, y + 150, C.hi);
+      var lines = wrWrap(x, F, 't', 76, up(exDisp(t.name)), mw - 190).slice(0, 2);
+      lines.forEach(function(l, j){ wrT(x, F, 't', 76, l, P + 190, y + 70 + j * 84, C.ink); });
+      wrT(x, F, 'l', 42, t.n + L(' séries', ' sets'), P + 190, y + 70 + lines.length * 84 + 6, C.mu);
+      y += 300;
+    });
+    if(!r.top.length) wrT(x, F, 't', 80, up(L('À écrire en 2027', 'To be written')), P, 900, C.ink);
+  } else if(idx === 4){
+    wrT(x, F, 'b', 52, up(L('Records battus', 'Records broken')), P, 600, C.mu);
+    wrT(x, F, 'n', 340, String(r.prs), P - 10, 940, C.hi, 'left', mw);
+    y = 1070;
+    if(r.heavy){
+      wrT(x, F, 'l', 42, L('Ta série la plus lourde', 'Your heaviest set'), P, y, C.mu);
+      wrT(x, F, 't', 100, kg(r.heavy.w) + ' kg × ' + r.heavy.r, P, y + 110, C.ink, 'left', mw);
+      wrT(x, F, 'b', 46, exDisp(r.heavy.name), P, y + 175, C.ink, 'left', mw);
+      y += 260;
+    }
+    if(r.prog){
+      wrT(x, F, 'l', 42, L('Ta plus grosse progression', 'Your biggest gain'), P, y, C.mu);
+      wrT(x, F, 't', 100, '+' + kg(r.prog.d) + ' kg', P, y + 110, C.hi, 'left', mw);
+      wrT(x, F, 'b', 46, exDisp(r.prog.name) + ' · ' + kg(r.prog.a) + ' → ' + kg(r.prog.b) + ' kg', P, y + 175, C.ink, 'left', mw);
+    }
+  } else if(idx === 5){
+    wrT(x, F, 'b', 52, up(L('Tes habitudes', 'Your habits')), P, 560, C.mu);
+    var rows = [];
+    if(r.favDay) rows.push([L('Jour préféré', 'Favourite day'), days[r.favDay.i]]);
+    if(r.topG) rows.push([L('Muscle le plus travaillé', 'Most trained muscle'), trText(r.topG)]);
+    if(r.streak) rows.push([L('Semaines d\'affilée, au plus long', 'Longest run of weeks'), r.streak + (r.streak > 1 ? L(' semaines', ' weeks') : L(' semaine', ' week'))]);
+    if(r.longest) rows.push([L('Plus longue séance', 'Longest session'), Math.round(r.longest.dur / 60) + ' min']);
+    y = 720;
+    rows.forEach(function(rw){ wrT(x, F, 'l', 44, rw[0], P, y, C.mu); wrT(x, F, 't', 104, up(rw[1]), P, y + 120, C.ink, 'left', mw); y += 220; });
+  } else {
+    /* récap, la carte la plus partagée */
+    wrT(x, F, 'b', 52, up(L('Mon année ', 'My ')) + WR.y + (en ? ' in lifting' : ''), P, 520, C.mu);
+    var cells = [[L('Séances', 'Sessions'), String(r.n)], [L('Heures', 'Hours'), kg(Math.round(r.dur / 360) / 10)], [L('Soulevé', 'Lifted'), fmtT(r.vol)], [L('Records', 'Records'), String(r.prs)]];
+    var cw = (mw - 40) / 2;
+    cells.forEach(function(c, k){ var X = P + (k % 2) * (cw + 40), Y = 640 + Math.floor(k / 2) * 250; wrT(x, F, 'l', 40, up(c[0]), X, Y, C.mu); wrT(x, F, 'n', 130, c[1], X, Y + 140, k === 0 ? C.hi : C.ink, 'left', cw); });
+    y = 1180;
+    wrT(x, F, 'l', 40, up(L('Top exercices', 'Top exercises')), P, y, C.mu);
+    r.top.slice(0, 3).forEach(function(t, k){ wrT(x, F, 'b', 52, (k + 1) + '. ' + exDisp(t.name), P, y + 80 + k * 72, C.ink, 'left', mw); });
+    if(r.favDay) wrT(x, F, 'l', 40, L('Jour préféré : ', 'Favourite day: ') + days[r.favDay.i], P, y + 80 + 3 * 72 + 30, C.mu, 'left', mw);
+  }
+  x.restore();
+}
+function wrPaint(){
+  var box = document.getElementById('wr'); if(!box || !WR) return;
+  box.querySelectorAll('canvas').forEach(function(cv, k){ wrDraw(cv, k); });
+  var seg = '<div class="sh-seg" role="group">' + [['edito', L('Édito', 'Edito')], ['hud', 'HUD'], ['club', 'Club 78']].map(function(o){ return '<button data-wr="sk" data-v="' + o[0] + '" class="' + (WR.sk === o[0] ? 'on' : '') + '" aria-pressed="' + (WR.sk === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</div>';
+  var sw = WR.sk === 'club' ? '' : '<div class="sh-sw" role="group" aria-label="' + L('Coloris', 'Colour') + '">' + Object.keys(M3_THEMES).map(function(k){ var t = M3_THEMES[k], c = WR.sk === 'hud' ? t.hud.accent : t.accent; return '<button data-wr="col" data-v="' + k + '" class="' + (WR.col === k ? 'on' : '') + '" aria-pressed="' + (WR.col === k) + '" aria-label="' + (isEN() ? (WR.sk === 'hud' ? t.hud.en : t.en) : (WR.sk === 'hud' ? t.hud.fr : t.fr)) + '"><i style="background:' + c + '"></i></button>'; }).join('') + '</div>';
+  box.querySelector('.sh-ctl').innerHTML = seg + sw;
+  wrDots();
+}
+function wrCur(){ var sc = document.querySelector('#wr .wr-strip'); if(!sc) return 0; var c = sc.querySelector('canvas'); return c ? Math.max(0, Math.min(6, Math.round(sc.scrollLeft / (c.offsetWidth + 12)))) : 0; }
+function wrDots(){ var d = document.querySelector('#wr .wr-dots'); if(!d) return; var k = wrCur(); d.innerHTML = [0, 1, 2, 3, 4, 5, 6].map(function(i){ return '<i class="' + (i === k ? 'on' : '') + '"></i>'; }).join(''); var b = document.querySelector('#wr [data-wr="one"]'); if(b) b.textContent = L('PARTAGER LA CARTE ', 'SHARE CARD ') + (k + 1); }
+function wrOpen(year){
+  WR = {y:year, r:yrCalc(year), sk:m3Skin(), col:m3Theme()};
+  var box = document.createElement('div'); box.id = 'wr'; box.className = 'sh-wrap'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', L('Partager mon bilan', 'Share my review'));
+  var cvs = ''; for(var i = 0; i < 7; i++) cvs += '<canvas width="1080" height="1920" aria-label="' + L('Carte ', 'Card ') + (i + 1) + '"></canvas>';
+  box.innerHTML = '<div class="sh-in"><div class="sh-top"><b>' + L('Mon bilan ', 'My ') + year + (isEN() ? ' review' : '') + '</b><button data-wr="close" aria-label="' + L('Fermer', 'Close') + '">✕</button></div><div class="wr-strip">' + cvs + '</div><div class="wr-dots" aria-hidden="true"></div><div class="sh-ctl"></div><div class="wr-btns"><button class="sh-go" data-wr="one">' + L('PARTAGER LA CARTE 1', 'SHARE CARD 1') + '</button><button class="wr-all" data-wr="all">' + L('Les 7 cartes', 'All 7 cards') + '</button></div></div>';
+  document.body.appendChild(box);
+  box.querySelector('.wr-strip').addEventListener('scroll', function(){ clearTimeout(WR && WR.st); if(WR) WR.st = setTimeout(wrDots, 60); });
+  box.addEventListener('click', function(ev){
+    ev.stopPropagation();
+    var b = ev.target.closest && ev.target.closest('[data-wr]');
+    if(!b){ if(ev.target === box) wrClose(); return; }
+    var k = b.getAttribute('data-wr');
+    if(k === 'close') return wrClose();
+    if(k === 'one') return wrShare([wrCur()]);
+    if(k === 'all') return wrShare([0, 1, 2, 3, 4, 5, 6]);
+    WR[k] = b.getAttribute('data-v'); wrPaint();
+  });
+  wrPaint();
+  /* les polices du style peuvent arriver après le premier dessin */
+  if(document.fonts && document.fonts.load){
+    Promise.all(['800 60px Manrope', '400 60px Anton', '700 60px "Space Mono"', '400 60px "Space Mono"', '800 60px Fraunces', '600 60px Archivo', '700 60px Archivo'].map(function(f){ return document.fonts.load(f).catch(function(){}); })).then(function(){ if(WR) wrPaint(); });
+  }
+}
+function wrClose(){ var b = document.getElementById('wr'); if(b) b.remove(); WR = null; }
+function wrShare(list){
+  var cvs = document.querySelectorAll('#wr canvas'); if(!cvs.length) return;
+  var y = WR.y, files = [];
+  var next = function(k){
+    if(k >= list.length) return done();
+    cvs[list[k]].toBlob(function(b){ if(b){ try{ files.push(new File([b], 'muscle3000-bilan-' + y + '-' + (list[k] + 1) + '.png', {type:'image/png'})); }catch(e){} } next(k + 1); }, 'image/png');
+  };
+  var done = function(){
+    if(!files.length) return toast(L('Image impossible à créer', 'Could not create the image'));
+    if(navigator.canShare && navigator.canShare({files:files})){ navigator.share({files:files}).catch(function(){}); return; }
+    files.forEach(function(f, i){ setTimeout(function(){ var a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000); }, i * 300); });
+    toast(files.length > 1 ? L('Images enregistrées', 'Images saved') : L('Image enregistrée', 'Image saved'));
+  };
+  next(0);
+}
 
 /* retour après le tutoriel ; le Coach IA est retiré : on efface sa clé et sa conversation de ce téléphone */
 try{ var trBack = sessionStorage.getItem('m3000.tourback'); if(trBack){ sessionStorage.removeItem('m3000.tourback'); if(!S.active) ui.screen = trBack; } }catch(e){}
