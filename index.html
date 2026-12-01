@@ -344,6 +344,35 @@ body .dn button:active{transform:scale(.98)}
 html.hud body .dn-hero,html.hud body .dn-stats>div,html.hud body .dn button.dn-go,html.hud body .dn button.dn-sec{border-radius:var(--h-r)!important}
 html.hud body .dn button.dn-go{background:var(--h-fill)!important;color:var(--h-on)!important}
 </style>
+<style id="tour-v84">
+/* 01.12.2026 : barre du bas à 4 onglets, centrée et raccourcie (Coach retiré) */
+body nav.nav.m4-nav{grid-template-columns:repeat(4,64px)!important;width:auto!important}
+/* 01.12.2026 : tutoriel guidé (m3Tour) */
+#tour{position:fixed;inset:0;z-index:9999;--ta:var(--m3-accent,#1E654A);--ton:#fff;touch-action:none;-webkit-user-select:none;user-select:none}
+html.hud #tour{--ta:var(--h-fill,var(--m3-accent));--ton:var(--h-on,#050706)}
+html.club #tour{--ta:var(--c-or,#E2612A);--ton:#fff}
+#tour .tr-veil{position:absolute;inset:0;background:rgba(8,12,10,.45);-webkit-backdrop-filter:blur(3px) grayscale(.6) brightness(.75);backdrop-filter:blur(3px) grayscale(.6) brightness(.75);transition:clip-path .45s cubic-bezier(.22,1,.36,1)}
+#tour.nopath .tr-veil{display:none}
+#tour .tr-ring{position:absolute;border:3px solid var(--ta);border-radius:16px;box-shadow:0 0 0 4px color-mix(in srgb,var(--ta) 30%,transparent),0 0 24px color-mix(in srgb,var(--ta) 40%,transparent);pointer-events:none;transition:left .45s cubic-bezier(.22,1,.36,1),top .45s cubic-bezier(.22,1,.36,1),width .45s cubic-bezier(.22,1,.36,1),height .45s cubic-bezier(.22,1,.36,1),opacity .3s}
+#tour.nopath .tr-ring{box-shadow:0 0 0 9999px rgba(8,12,10,.62),0 0 24px color-mix(in srgb,var(--ta) 40%,transparent)}
+#tour .tr-card{position:absolute;left:50%;transform:translateX(-50%);width:min(400px,calc(100vw - 32px));box-sizing:border-box;background:var(--m3-card,#FFFDF9);color:var(--m3-ink,#173127);border-radius:22px;padding:18px 18px 14px;box-shadow:0 14px 36px rgba(0,0,0,.38);display:flex;flex-direction:column;gap:8px;transition:top .45s cubic-bezier(.22,1,.36,1),opacity .25s;font-family:inherit}
+html.hud #tour .tr-card{border-radius:var(--h-r,6px);border:1px solid var(--ta)}
+html.club #tour .tr-card{border:3px solid var(--c-brown,#3A2216);box-shadow:6px 6px 0 var(--c-brown,#3A2216)}
+#tour .tr-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+#tour .tr-k{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--m3-muted,#718078)}
+#tour .tr-skip{border:0!important;background:transparent!important;color:var(--m3-muted,#718078)!important;font-weight:600;font-size:13px;min-height:36px;padding:0 4px!important;box-shadow:none!important}
+#tour .tr-t{font-size:21px;font-weight:800;letter-spacing:-.02em;line-height:1.15;margin:0}
+#tour .tr-x{font-size:14.5px;line-height:1.45;margin:0;opacity:.85}
+#tour .tr-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
+#tour .tr-dots{display:flex;gap:3px;flex-wrap:wrap;flex:1}
+#tour .tr-dots i{width:5px;height:5px;border-radius:3px;background:color-mix(in srgb,var(--m3-ink,#173127) 15%,transparent);transition:width .3s}
+#tour .tr-dots i.on{background:var(--ta)}
+#tour .tr-dots i.cur{width:12px}
+#tour .tr-btns{display:flex;gap:8px}
+#tour .tr-prev{min-height:46px;min-width:46px;border-radius:14px!important;border:1.5px solid color-mix(in srgb,var(--m3-ink,#173127) 18%,transparent)!important;background:transparent!important;color:inherit!important;font-weight:700;font-size:17px;padding:0!important;box-shadow:none!important}
+#tour .tr-next{min-height:46px;padding:0 20px!important;border-radius:14px!important;border:0!important;background:var(--ta)!important;color:var(--ton)!important;font-weight:800;font-size:13px;letter-spacing:.06em;box-shadow:none!important}
+@media (prefers-reduced-motion:reduce){#tour .tr-veil,#tour .tr-ring,#tour .tr-card{transition:none}}
+</style>
 </head><body>
 
 <style>
@@ -3387,6 +3416,12 @@ function vHist(){
    anything added then removed the same day is left out. Hidden extras (double tap on a coloris,
    the shape button) stay out on purpose: they are meant to be found. */
 var CHANGELOG = [
+  {v:'1.19', d:'01.12.26', t:'Un tutoriel guidé',
+   summary:['Un tour guidé montre l\'appli en direct, écran par écran : la zone expliquée reste nette, avec un contour de ta couleur, le reste passe en flou.','Il s\'ouvre une fois après le premier lancement, et tu peux le refaire quand tu veux dans Profil › Revoir le tutoriel.','Le Coach quitte l\'appli : la barre du bas passe à quatre onglets, plus courte et centrée.'],
+   sections:[
+    {t:'Le tutoriel', items:['Seize étapes : prochaine séance, séance en cours (séries, échauffement, repos, clavier, chrono), Programme, Journal, séries par muscle et réglages.','« Passer » à tout moment, ← pour revenir en arrière.','Rien n\'est enregistré pendant le tour : la séance de démonstration et les séries validées disparaissent à la fin, tes données restent intactes.']},
+    {t:'Barre du bas', items:['Aujourd\'hui, Programme, Journal et Profil. L\'onglet Coach et son écran sont retirés, la bibliothèque d\'exercices reste dans Programme › Exercices.']}
+   ]},
   {v:'1.18', d:'26.11.26', t:'Cible de reps et alternatives',
    summary:['En séance, chaque exercice affiche sa cible de répétitions, sous son nom et sous la case REPS de chaque série.','Un exercice peut avoir plusieurs alternatives : un tap pour passer de l\'une à l\'autre, la cible et la note restent.'],
    sections:[
@@ -3481,6 +3516,12 @@ var CHANGELOG = [
     {t:'Et aussi', items:['L\'appli a un nom : Muscle 3000.','Une pastille te signale chaque nouveauté dans les Réglages.']}
    ]}
 ];
+CHANGELOG.filter(function(c){ return c.v === '1.19'; })[0].en = {t:'A guided tour',
+  summary:['A guided tour shows the app live, screen by screen: the part being explained stays sharp with an outline in your colour, the rest is blurred.','It opens once after the first launch, and you can replay it any time from Profile › Replay the tour.','The Coach leaves the app: the bottom bar now has four tabs, shorter and centred.'],
+  sections:[
+    {t:'The tour', items:['Sixteen steps: next session, live session (sets, warm-up, rest, keypad, timer), Program, Log, sets per muscle and settings.','“Skip” at any time, ← to go back.','Nothing is saved during the tour: the demo session and logged sets vanish at the end, your data stays untouched.']},
+    {t:'Bottom bar', items:['Today, Program, Log and Profile. The Coach tab and its screen are gone; the exercise library stays in Program › Exercises.']}
+  ]};
 CHANGELOG.filter(function(c){ return c.v === '1.18'; })[0].en = {t:'Rep targets and alternatives',
   summary:['In a session, every exercise shows its rep target, under its name and under the REPS box of each set.','An exercise can have several alternatives: one tap switches between them, target and note stay.'],
   sections:[
@@ -4698,6 +4739,7 @@ function render(){
   var app = document.getElementById('app'), html;
   if(!S.settings.onboarded){ document.documentElement.lang = isEN() ? 'en' : 'fr'; app.innerHTML = vOnb(); document.getElementById('sheet').innerHTML = ''; return; }
   if((ui.screen === 'ex' || ui.screen === 'ov') && !S.active) ui.screen = 'home';
+  if(ui.screen === 'coach') ui.screen = 'home';
   if(ui.screen === 'ex' && S.active && !S.active.exercises.length) ui.screen = 'ov';
   if(ui.screen === 'ex') html = exView() === 'focus' ? vFocus() : exView() === 'list' ? vEx() : vFlow();
   else if(ui.screen === 'lib') html = vLib();
@@ -4706,7 +4748,6 @@ function render(){
   else if(ui.screen === 'set') html = vSet();
   else if(ui.screen === 'prog') html = vProg();
   else if(ui.screen === 'glo'){ ui.screen = 'prog'; ui.progTab = 'ex'; html = vProg(); }
-  else if(ui.screen === 'coach') html = vCoach();
   else if(ui.screen === 'news') html = vNews();
   else if(ui.screen === 'done') html = vDone();
   else html = vHome();
@@ -5405,7 +5446,7 @@ function vSet(){
   }).join('') + '</div></section>';
   h += m3PushRow();
   var nw = unreadLog();
-  h += '<section class="m3s-sec"><div class="m3s-list"><button class="m3s-row" data-a="onbreplay"><span>' + L('Revoir l\'accueil', 'Replay the welcome') + '<small>' + L('Le parcours du premier lancement, en mode test', 'The first-launch flow, in test mode') + '</small></span><b>›</b></button></div></section>';
+  h += '<section class="m3s-sec"><div class="m3s-list"><button class="m3s-row" data-a="onbreplay"><span>' + L('Revoir l\'accueil', 'Replay the welcome') + '<small>' + L('Le parcours du premier lancement, en mode test', 'The first-launch flow, in test mode') + '</small></span><b>›</b></button><button class="m3s-row" data-a="tourgo"><span>' + L('Revoir le tutoriel', 'Replay the tour') + '<small>' + L('Le tour guidé de l\'appli, écran par écran', 'A guided tour of the app, screen by screen') + '</small></span><b>›</b></button></div></section>';
   h += '<section class="m3s-sec"><div class="m3s-list"><button class="m3s-row" data-a="news"><span>' + L('Nouveautés', 'What\'s new') + '<small>' + L('Version ', 'Version ') + CHANGELOG[0].v + ' · ' + esc(clOf(CHANGELOG[0]).t) + '</small></span>' + (nw ? '<span class="m3s-badge">' + L('NOUVEAU', 'NEW') + '</span>' : '<b>›</b>') + '</button></div></section>';
   var nH = S.history.length, last = S.settings.lastExport, ago = last ? Math.floor((Date.now() - last) / DAYMS) : null, und = undoInfo();
   var when = !last ? L('aucune sauvegarde pour l\'instant', 'no backup yet') : ago < 1 ? L('aujourd\'hui', 'today') : ago === 1 ? L('hier', 'yesterday') : L('il y a ' + ago + ' jours', ago + ' days ago');
@@ -6270,7 +6311,7 @@ function vLib(){
   h += '<p class="m3s-note" style="margin-top:-8px">' + L('Touche un programme pour l\'ajouter et l\'activer. Tes programmes actuels et ton historique sont gardés.', 'Tap a program to add and activate it. Your current programs and history are kept.') + '</p>';
   return h + vLibList('libadd') + nav('prog');
 }
-function onbFinish(){ S.settings.onboarded = true; ui.onbTest = false; ui.onb = null; ui.welcome = null; ui.screen = 'home'; save(); window.scrollTo(0, 0); render(); }
+function onbFinish(){ var firstRun = !ui.onbTest; S.settings.onboarded = true; ui.onbTest = false; ui.onb = null; ui.welcome = null; ui.screen = 'home'; save(); window.scrollTo(0, 0); render(); if(firstRun && !S.settings.toured) setTimeout(function(){ if(window.m3Tour) window.m3Tour('home'); }, 500); }
 document.addEventListener('click', function(ev){
   var el = ev.target.closest('[data-a]'); if(!el) return;
   var a = el.getAttribute('data-a'); if(!/^onb|^libadd$/.test(a)) return;
@@ -6923,7 +6964,7 @@ var M4_ICONS = {
   set:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c1.2-3.8 4.1-5.5 7.5-5.5s6.3 1.7 7.5 5.5"/></svg>'
 };
 function nav(on){
-  var tabs = [['home', L('Aujourd\'hui', 'Today')], ['prog', L('Programme', 'Program')], ['coach', L('Coach', 'Coach')], ['hist', L('Journal', 'Log')], ['set', L('Profil', 'Profile')]];
+  var tabs = [['home', L('Aujourd\'hui', 'Today')], ['prog', L('Programme', 'Program')], ['hist', L('Journal', 'Log')], ['set', L('Profil', 'Profile')]];
   return '<nav class="nav m4-nav" aria-label="Navigation">' + tabs.map(function(t){
     var badge = t[0] === 'set' && unreadLog();
     if(t[0] === 'coach'){ var cu = m5CoachUnread(); return '<button class="m5-coachtab' + (on === 'coach' ? ' on' : '') + '" data-a="scr" data-s="coach" aria-label="' + t[1] + (cu ? L(', nouveau message', ', new message') : '') + '"' + (on === 'coach' ? ' aria-current="page"' : '') + '><span class="m5-coachbub">' + M4_ICONS.coach + (cu ? '<i class="m5-dot" aria-hidden="true"></i>' : '') + '</span></button>'; }
@@ -7988,6 +8029,168 @@ try{ if((S.settings.eqNames || 0) < 2){
   /* les versions lestées rejoignent l'exercice classique : le lest se note sur la série, l'exercice reste au poids du corps */
   var xtm = m3map('exType'); ['Tractions lestées', 'Pompes lestées', 'Dips lestés'].forEach(function(o){ delete xtm[fold(o)]; });
   Object.keys(EQREN).forEach(function(o){ renameEx(o, EQREN[o]); }); S.settings.eqNames = 2; save(); } }catch(e){}
+
+/* ================= 01.12.2026 : TUTORIEL GUIDÉ (SW v84) =================
+   Tour de l'appli en direct : tout est voilé (flou + gris), la zone montrée reste nette avec un contour
+   de la couleur du thème. Lancé une fois après le premier lancement (onbFinish), et depuis Profil › Revoir le tutoriel.
+   Bac à sable : pendant le tour, save() n'écrit rien (séance de démo, séries validées…). À la fin, la page est
+   rechargée depuis le stockage, intact, et settings.toured passe à true. */
+var TOUR = null;
+var _tourSaveReal = save;
+save = function(){ if(TOUR) return; _tourSaveReal(); };
+function trQ(sel){ return document.querySelector(sel); }
+function trTap(sel){ var e = trQ(sel); if(e){ e.click(); return true; } return false; }
+function trHome(){ S.active = null; ui.welcome = null; ui.sheet = null; ui.picker = null; ui.pad = null; ui.screen = 'home'; render(); window.scrollTo(0, 0); return true; }
+function trScreen(s){ S.active = null; ui.welcome = null; ui.sheet = null; ui.picker = null; ui.pad = null; ui.screen = s; if(s === 'prog'){ ui.progTab = 'prog'; ui.pvP = null; ui.pvW = null; } if(s === 'hist') ui.calOff = 0; render(); window.scrollTo(0, 0); return true; }
+function trDirty(){ return !!(S.active && S.active.exercises.some(function(e){ return e.sets.some(function(x){ return x.done; }); })); }
+function trSession(){
+  if(ui.screen === 'ex' && S.active && !trDirty() && trQ('.fl-ex.open .fl-row')){ if(ui.pad) trTap('[data-a="kbhide"]'); return true; }
+  trHome();
+  if(!trTap('.m3-next .m3-primary')) return false;
+  trTap('.m4-cta');
+  if(!trQ('.fl-ex.open .fl-row')) return false;
+  window.scrollTo(0, 0);
+  return true;
+}
+var TR_STEPS = [
+  {go:trHome, t:['Bienvenue dans Muscle 3000', 'Welcome to Muscle 3000'], x:['Un petit tour de l\'appli en une minute. Tu peux passer à tout moment et le refaire plus tard depuis ton Profil.', 'A quick one-minute tour of the app. Skip it any time and replay it later from your Profile.']},
+  {go:trHome, el:'.m3-next', t:['Ta prochaine séance', 'Your next session'], x:['L\'appli te propose la séance du jour d\'après ton programme. Touche un exercice pour ouvrir sa fiche : historique, records et mouvement.', 'The app picks today\'s session from your program. Tap an exercise to open its card: history, records and movement.']},
+  {go:trHome, el:'.m3-next .m3-primary', t:['Commencer', 'Start'], x:['Un tap pour lancer la séance. « Autre séance », juste dessous, si tu veux en faire une différente.', 'One tap to start the session. “Another session”, just below, if you want a different one.']},
+  {go:trHome, el:'nav.m4-nav', pad:4, t:['La barre du bas', 'The bottom bar'], x:['Aujourd\'hui, Programme, Journal et Profil : les quatre espaces de l\'appli.', 'Today, Program, Log and Profile: the four parts of the app.']},
+  {go:trSession, el:'.fl-ex.open .fl-exh', t:['Un exercice en séance', 'An exercise in a session'], x:['Touche le titre ou ⓘ pour la fiche, ⋯ pour le remplacer, et maintiens ⋮⋮ pour changer l\'ordre des exercices.', 'Tap the title or ⓘ for its card, ⋯ to swap it, and hold ⋮⋮ to reorder exercises.']},
+  {go:trSession, el:'.fl-ex.open .fl-row.next', t:['Une série', 'A set'], x:['PRÉC. rappelle ta dernière fois, la fourchette visée est sous les reps. Coche le rond pour valider la série.', 'PREV. shows last time, the target range sits under the reps. Tick the circle to log the set.']},
+  {go:trSession, el:'.fl-ex.open .fl-row.next .fl-n', pad:5, t:['Échauffement', 'Warm-up'], x:['Touche le numéro d\'une série pour la passer en échauffement (W). Elle ne compte pas dans tes stats.', 'Tap a set number to turn it into a warm-up (W). It doesn\'t count in your stats.']},
+  {go:trSession, el:'.fl-ex.open .fl-sep', t:['Temps de repos', 'Rest time'], x:['Le repos entre deux séries. Touche-le pour le modifier.', 'The rest between two sets. Tap it to change it.']},
+  {go:function(){ if(!trSession()) return false; var c = trQ('.fl-ex.open .fl-row.next .fl-cell'); if(c) c.click(); return !!trQ('.fl-kb'); }, el:'.fl-kb', pad:0, t:['Le clavier', 'The keypad'], x:['Tu saisis charges et reps ici. Les grands + et − ajustent au palier de ta barre ou de tes haltères.', 'Enter weight and reps here. The big + and − follow your bar or dumbbell increment.']},
+  {go:function(){
+    if(!trSession()) return false;
+    var ex = cur(), j = selIndex(ex); if(j == null) return false;
+    var x = ex.sets[j]; if(x.w == null) x.w = x.sw != null ? x.sw : 20; if(x.r == null) x.r = x.sr != null ? x.sr : (x.lo || 8);
+    render(); trTap('.fl-ex.open .fl-row.next .fl-ck');
+    return !!trQ('.fl-rest .fx-ring');
+  }, el:['.fl-rest .fx-ring', '.fl-rest [data-a="tadj"]'], all:true, t:['Le chrono de repos', 'The rest timer'], x:['Après chaque série validée, il prend tout l\'écran. ±15 s si besoin, et « Réduire » le garde en bandeau en haut.', 'After each logged set it fills the screen. ±15 s if needed, and “Minimise” keeps it as a strip at the top.']},
+  {go:function(){ return trScreen('prog'); }, el:'.m5-seg', pad:2, t:['Programme', 'Program'], x:['Tes programmes, tes séances et la bibliothèque d\'exercices. Crée les tiens ou pars d\'un des programmes proposés.', 'Your programs, sessions and exercise library. Build your own or start from one of the ready-made programs.']},
+  {go:function(){ return trScreen('hist'); }, el:'.m3c', pad:2, t:['Le Journal', 'The Log'], x:['Chaque séance faite s\'inscrit au calendrier. Touche un jour pour la revoir ou la corriger.', 'Every session you finish lands on the calendar. Tap a day to see it again or fix it.']},
+  {go:function(){ return ui.screen === 'hist' || trScreen('hist'); }, el:'.bm', pad:2, t:['Séries par muscle', 'Sets per muscle'], x:['Le nombre de séries de travail par groupe musculaire, sur le mois affiché.', 'The number of working sets per muscle group, for the month shown.']},
+  {go:function(){ return trScreen('set'); }, el:['.m3s-sec:nth-of-type(1)', '[data-a="m3theme"]'], all:true, pad:2, t:['À ton style', 'Your style'], x:['Trois styles (Édito, HUD, Club 78) et plusieurs coloris. Le contour de ce tutoriel prend ta couleur.', 'Three styles (Edito, HUD, Club 78) and several colours. This tour\'s outline takes your colour.']},
+  {go:function(){ return ui.screen === 'set' || trScreen('set'); }, el:'[data-a="tourgo"]', t:['Revoir le tutoriel', 'Replay the tour'], x:['Ce tour reste disponible ici, dans ton Profil, quand tu veux.', 'This tour stays here in your Profile whenever you want it.']},
+  {go:trHome, t:['C\'est parti', 'Let\'s go'], x:['Tu as fait le tour. Bonne séance !', 'That\'s the tour. Have a great session!'], last:true}
+];
+function trRect(step){
+  var sels = [].concat(step.el || []), r = null;
+  sels.forEach(function(sel){
+    var list = step.all ? [].slice.call(document.querySelectorAll(sel)) : [document.querySelector(sel)];
+    list.forEach(function(e){ if(!e) return;
+      var b = e.getBoundingClientRect(); if(!b.width || !b.height) return;
+      r = r ? {l:Math.min(r.l, b.left), t:Math.min(r.t, b.top), r:Math.max(r.r, b.right), b:Math.max(r.b, b.bottom)} : {l:b.left, t:b.top, r:b.right, b:b.bottom};
+    });
+  });
+  return r;
+}
+function trBring(step){
+  var r = trRect(step); if(!r) return;
+  var fixed = [].concat(step.el)[0].indexOf('nav') === 0 || !!trQ('.fl-rest') && [].concat(step.el)[0].indexOf('.fl-rest') === 0 || [].concat(step.el)[0] === '.fl-kb';
+  if(fixed) return;
+  var vh = window.innerHeight, h = r.b - r.t;
+  if(r.t < 70 || r.b > vh - 100){
+    var top = h > vh - 170 ? 40 : Math.max(60, (vh - h) / 2 - 40);
+    window.scrollTo(0, Math.max(0, window.scrollY + r.t - top));
+  }
+}
+function trHole(x, y, w, h, W, H){
+  var r = Math.max(0, Math.min(16, w / 2, h / 2));
+  return 'path(evenodd, "M0 0H' + W + 'V' + H + 'H0Z M' + (x + r) + ' ' + y + 'H' + (x + w - r) + 'A' + r + ' ' + r + ' 0 0 1 ' + (x + w) + ' ' + (y + r) + 'V' + (y + h - r) + 'A' + r + ' ' + r + ' 0 0 1 ' + (x + w - r) + ' ' + (y + h) + 'H' + (x + r) + 'A' + r + ' ' + r + ' 0 0 1 ' + x + ' ' + (y + h - r) + 'V' + (y + r) + 'A' + r + ' ' + r + ' 0 0 1 ' + (x + r) + ' ' + y + 'Z")';
+}
+function trPaint(){
+  if(!TOUR) return;
+  var box = document.getElementById('tour'); if(!box) return;
+  var step = TR_STEPS[TOUR.i], W = window.innerWidth, H = window.innerHeight, pad = step.pad != null ? step.pad : 6;
+  var r = step.el && TOUR.ok ? trRect(step) : null, veil = box.querySelector('.tr-veil'), ring = box.querySelector('.tr-ring'), card = box.querySelector('.tr-card');
+  if(r){
+    var x = Math.max(4, r.l - pad), y = Math.max(4, r.t - pad), x2 = Math.min(W - 4, r.r + pad), y2 = Math.min(H - 4, r.b + pad);
+    r = {x:x, y:y, w:Math.max(0, x2 - x), h:Math.max(0, y2 - y)};
+    ring.style.cssText = 'left:' + r.x + 'px;top:' + r.y + 'px;width:' + r.w + 'px;height:' + r.h + 'px;opacity:1';
+    veil.style.clipPath = trHole(r.x, r.y, r.w, r.h, W, H);
+  } else {
+    ring.style.cssText = 'left:' + (W / 2) + 'px;top:' + (H / 2) + 'px;width:0;height:0;opacity:0';
+    veil.style.clipPath = trHole(W / 2, H / 2, 0, 0, W, H);
+  }
+  var ch = card.offsetHeight || 200, top;
+  if(!r) top = Math.max(16, (H - ch) / 2);
+  else {
+    var below = H - (r.y + r.h), above = r.y;
+    if(below >= ch + 28) top = r.y + r.h + 14;
+    else if(above >= ch + 28) top = r.y - ch - 14;
+    else top = above > below ? 12 : H - ch - 12;
+  }
+  card.style.top = Math.round(top) + 'px';
+}
+function trDraw(){
+  var box = document.getElementById('tour'), step = TR_STEPS[TOUR.i], n = TR_STEPS.length, en = isEN() ? 1 : 0;
+  var dots = TR_STEPS.map(function(_, k){ return '<i class="' + (k <= TOUR.i ? 'on' : '') + (k === TOUR.i ? ' cur' : '') + '"></i>'; }).join('');
+  box.querySelector('.tr-card').innerHTML =
+    '<div class="tr-top"><span class="tr-k">' + L('ÉTAPE ', 'STEP ') + (TOUR.i + 1) + ' / ' + n + '</span>' + (step.last ? '' : '<button class="tr-skip" data-tr="skip">' + L('Passer', 'Skip') + '</button>') + '</div>' +
+    '<h2 class="tr-t" id="tr-t">' + esc(step.t[en]) + '</h2><p class="tr-x">' + esc(step.x[en]) + '</p>' +
+    '<div class="tr-foot"><div class="tr-dots" aria-hidden="true">' + dots + '</div><div class="tr-btns">' +
+    (TOUR.i > 0 && !step.last ? '<button class="tr-prev" data-tr="prev" aria-label="' + L('Étape précédente', 'Previous step') + '">←</button>' : '') +
+    '<button class="tr-next" data-tr="next">' + (TOUR.i === 0 ? L('C\'EST PARTI', 'LET\'S GO') : step.last ? L('TERMINER', 'FINISH') : L('SUIVANT', 'NEXT')) + '</button></div></div>';
+}
+function trGo(i, dir){
+  if(!TOUR) return;
+  dir = dir || 1;
+  while(i > 0 && i < TR_STEPS.length - 1){
+    var st = TR_STEPS[i], ok = false;
+    try{ ok = st.go() !== false && (!st.el || !!trRect(st)); }catch(e){ ok = false; }
+    if(ok) break;
+    i += dir;
+  }
+  if(i <= 0 || i >= TR_STEPS.length - 1){ try{ TR_STEPS[i <= 0 ? 0 : TR_STEPS.length - 1].go(); }catch(e){} i = i <= 0 ? 0 : TR_STEPS.length - 1; }
+  TOUR.i = i; TOUR.ok = true;
+  trBring(TR_STEPS[i]);
+  trDraw();
+  requestAnimationFrame(function(){ requestAnimationFrame(trPaint); });
+  setTimeout(trPaint, 120);
+}
+function trEnd(){
+  if(!TOUR) return;
+  var back = TOUR.back; TOUR = null;
+  try{
+    var raw = localStorage.getItem(KEY), o = raw ? JSON.parse(raw) : null;
+    if(o && o.settings){ o.settings.toured = true; localStorage.setItem(KEY, JSON.stringify(o)); }
+    sessionStorage.setItem('m3000.tourback', back || 'home');
+  }catch(e){}
+  location.reload();
+}
+window.m3Tour = function(back){
+  if(TOUR) return;
+  _tourSaveReal();
+  TOUR = {i:0, back:back || 'home', ok:true};
+  var box = document.createElement('div');
+  box.id = 'tour'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-labelledby', 'tr-t');
+  if(!(window.CSS && CSS.supports && CSS.supports('clip-path', 'path(evenodd, "M0 0H1V1Z")'))) box.className = 'nopath';
+  box.innerHTML = '<div class="tr-veil"></div><div class="tr-ring"></div><div class="tr-card"></div>';
+  document.body.appendChild(box);
+  box.addEventListener('click', function(ev){
+    ev.stopPropagation();
+    var b = ev.target.closest && ev.target.closest('[data-tr]'); if(!b || !TOUR) return;
+    var a = b.getAttribute('data-tr');
+    if(a === 'next'){ if(TR_STEPS[TOUR.i].last) trEnd(); else trGo(TOUR.i + 1, 1); }
+    else if(a === 'prev') trGo(TOUR.i - 1, -1);
+    else if(a === 'skip') trGo(TR_STEPS.length - 1, 1);
+  });
+  box.addEventListener('touchmove', function(ev){ ev.preventDefault(); }, {passive:false});
+  box.addEventListener('wheel', function(ev){ ev.preventDefault(); }, {passive:false});
+  trGo(0, 1);
+};
+window.addEventListener('resize', function(){ if(TOUR) trPaint(); });
+document.addEventListener('click', function(ev){
+  var el = ev.target.closest && ev.target.closest('[data-a="tourgo"]'); if(!el) return;
+  ev.stopImmediatePropagation(); ev.preventDefault();
+  window.m3Tour('set');
+}, true);
+/* retour après le tutoriel ; le Coach IA est retiré : on efface sa clé et sa conversation de ce téléphone */
+try{ var trBack = sessionStorage.getItem('m3000.tourback'); if(trBack){ sessionStorage.removeItem('m3000.tourback'); if(!S.active) ui.screen = trBack; } }catch(e){}
+try{ localStorage.removeItem('m3000.gemini'); localStorage.removeItem('m3000.coachchat'); }catch(e){}
 
 render();
 })();
