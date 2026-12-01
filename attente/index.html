@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Muscle 3000 — Liste d’attente</title>
+<meta name="description" content="L’appli muscu qui a du caractère. Faite par un pratiquant, testée à chaque séance. Inscris-toi pour être prévenu du lancement sur l’App Store.">
+<meta name="theme-color" content="#0B0B0D">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Muscle 3000 — L’appli muscu qui a du caractère">
+<meta property="og:description" content="Bientôt sur l’App Store. Inscris-toi pour être prévenu en premier.">
+<meta property="og:image" content="https://mcsens182.github.io/muscle3000/attente/partage.png">
+<meta property="og:url" content="https://mcsens182.github.io/muscle3000/attente/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icons/favicon-32.png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<style>
+  :root { --ink:#0B0B0D; --paper:#F5F5F7; --green:#30D158; --soft:#A1A1A6; --dim:#6E6E73; --card:#1C1C1F; --line:#2C2C30; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--ink); color: var(--paper); }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased; min-height: 100vh; min-height: 100dvh;
+    display: flex; flex-direction: column; overflow-x: hidden;
+  }
+  .glow { position: fixed; left: 50%; top: -18vh; width: 120vh; height: 120vh; transform: translateX(-50%);
+    background: radial-gradient(circle, rgba(48,209,88,.22) 0%, rgba(48,209,88,.06) 40%, rgba(11,11,13,0) 68%); pointer-events: none; z-index: 0; }
+  main { position: relative; z-index: 1; flex: 1; width: 100%; max-width: 720px; margin: 0 auto;
+    padding: calc(56px + env(safe-area-inset-top)) 24px 40px; display: flex; flex-direction: column; }
+  .brand { font-size: 13px; font-weight: 600; letter-spacing: .32em; color: var(--green); margin: 0 0 56px; }
+  h1 { font-size: clamp(44px, 11vw, 84px); line-height: 1.02; letter-spacing: -.04em; font-weight: 800; margin: 0; }
+  h1 span { color: var(--green); }
+  .lead { font-size: clamp(18px, 4.4vw, 22px); line-height: 1.45; color: var(--soft); margin: 24px 0 0; max-width: 34em; }
+  form { margin-top: 44px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .field { flex: 1 1 260px; position: relative; }
+  input[type=email] { width: 100%; height: 58px; padding: 0 20px; border-radius: 16px; border: 1px solid var(--line);
+    background: var(--card); color: var(--paper); font: inherit; font-size: 17px; outline: none; transition: border-color .2s, box-shadow .2s; }
+  input[type=email]::placeholder { color: var(--dim); }
+  input[type=email]:focus { border-color: var(--green); box-shadow: 0 0 0 4px rgba(48,209,88,.18); }
+  button { flex: 0 0 auto; height: 58px; padding: 0 28px; border: 0; border-radius: 16px; background: var(--green); color: var(--ink);
+    font: inherit; font-size: 17px; font-weight: 700; cursor: pointer; transition: transform .15s, opacity .2s; }
+  button:active { transform: scale(.98); }
+  button[disabled] { opacity: .55; cursor: default; }
+  @media (max-width: 520px) { button { flex: 1 1 100%; } }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+  .note { font-size: 15px; color: var(--soft); margin: 14px 2px 0; line-height: 1.5; min-height: 1.5em; }
+  .note.ok { color: var(--green); font-weight: 600; }
+  .note.err { color: #FF9F0A; }
+  .done { display: none; margin-top: 44px; padding: 28px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); }
+  .done.show { display: block; animation: rise .5s cubic-bezier(.22,1,.36,1) both; }
+  .done h2 { margin: 0 0 8px; font-size: 26px; letter-spacing: -.02em; }
+  .done p { margin: 0; color: var(--soft); font-size: 17px; line-height: 1.5; }
+  .done .check { width: 40px; height: 40px; border-radius: 50%; background: var(--green); display: grid; place-items: center; margin-bottom: 18px; }
+  .points { list-style: none; padding: 0; margin: 64px 0 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
+  .points li { padding: 22px 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: 40px 1fr; gap: 4px 12px; }
+  .points .n { grid-column: 1; grid-row: 1 / span 2; font-size: 13px; font-weight: 700; color: var(--green); letter-spacing: .08em; padding-top: 4px; }
+  .points b { grid-column: 2; font-size: 18px; letter-spacing: -.01em; }
+  .points span { grid-column: 2; color: var(--soft); font-size: 16px; line-height: 1.5; }
+  footer { position: relative; z-index: 1; max-width: 720px; width: 100%; margin: 0 auto; padding: 24px 24px calc(32px + env(safe-area-inset-bottom));
+    color: var(--dim); font-size: 13px; line-height: 1.6; }
+  .r { animation: rise .7s cubic-bezier(.22,1,.36,1) both; }
+  .r1 { animation-delay: .08s; } .r2 { animation-delay: .16s; } .r3 { animation-delay: .24s; } .r4 { animation-delay: .32s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+  @media (prefers-reduced-motion: reduce) { .r, .done.show { animation: none; } }
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+<main>
+  <p class="brand r">MUSCLE 3000</p>
+  <h1 class="r r1">L’appli muscu<br>qui a du <span>caractère.</span></h1>
+  <p class="lead r r2">Faite par un pratiquant, testée à chaque séance. Bientôt sur l’App Store. Inscris-toi pour être prévenu en premier et tester la bêta avant sa sortie.</p>
+
+  <form id="f" class="r r3" novalidate>
+    <div class="field">
+      <label for="email" style="position:absolute;left:-9999px">Ton email</label>
+      <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" placeholder="ton@email.com" required>
+    </div>
+    <input class="hp" type="text" name="site" id="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button id="go" type="submit">Rejoindre la liste</button>
+  </form>
+  <p id="note" class="note r r3" role="status" aria-live="polite"></p>
+
+  <div id="done" class="done" role="status">
+    <div class="check" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0B0B0D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h2 id="doneT">C’est noté.</h2>
+    <p id="doneP">Tu seras prévenu dès l’ouverture de la bêta. En attendant, rendez-vous à la salle.</p>
+  </div>
+
+  <ul class="points r r4">
+    <li><span class="n">01</span><b>Pensée pour la salle</b><span>Machine prise ? Tu remplaces l’exercice en un geste, tes notes suivent. La séance s’adapte, pas l’inverse.</span></li>
+    <li><span class="n">02</span><b>Progression automatique</b><span>Charge et répétitions de la prochaine séance proposées pour toi, en double progression.</span></li>
+    <li><span class="n">03</span><b>Ton historique t’appartient</b><span>Sans limite de durée, exportable à tout moment. Import depuis ton ancienne appli.</span></li>
+    <li><span class="n">04</span><b>Construite avec ses utilisateurs</b><span>Les idées proposées par la communauté seront soumises au vote.</span></li>
+  </ul>
+</main>
+<footer>
+  Ton email sert uniquement à te prévenir du lancement de Muscle 3000. Il n’est ni revendu ni partagé, et tu peux demander sa suppression à tout moment.
+</footer>
+<script>
+(function () {
+  var URL_API = 'https://qrstistcpxesievjylro.supabase.co/rest/v1/liste_attente';
+  var KEY = 'sb_publishable_NOWyV8RGUHM8F0lPaoGZQQ_pMRit70S';
+  var f = document.getElementById('f'), email = document.getElementById('email'), go = document.getElementById('go'),
+      note = document.getElementById('note'), done = document.getElementById('done');
+  var params = new URLSearchParams(location.search);
+  var source = (params.get('s') || params.get('utm_source') || (document.referrer ? (function(){ try { return new URL(document.referrer).hostname; } catch(e){ return ''; } })() : '') || 'direct').slice(0, 40);
+  try { if (localStorage.getItem('m3000.attente')) finish(true); } catch (e) {}
+
+  function say(t, cls) { note.textContent = t; note.className = 'note' + (cls ? ' ' + cls : ''); }
+  function finish(already) {
+    f.style.display = 'none'; note.style.display = 'none';
+    if (already) { document.getElementById('doneT').textContent = 'Tu es déjà sur la liste.';
+      document.getElementById('doneP').textContent = 'Tu seras prévenu dès l’ouverture de la bêta.'; }
+    done.className = 'done show';
+  }
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (document.getElementById('site').value) { finish(false); return; }
+    var v = email.value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v) || v.length > 254) { say('Vérifie ton adresse email.', 'err'); email.focus(); return; }
+    go.disabled = true; go.textContent = 'Envoi…'; say('');
+    fetch(URL_API, {
+      method: 'POST',
+      headers: { 'apikey': KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+      body: JSON.stringify({ email: v, source: source })
+    }).then(function (r) {
+      if (r.ok) { remember(); finish(false); return; }
+      return r.json().catch(function(){ return {}; }).then(function (j) {
+        if (j && j.code === '23505') { remember(); finish(true); return; }
+        throw new Error('http ' + r.status);
+      });
+    }).catch(function () {
+      go.disabled = false; go.textContent = 'Rejoindre la liste';
+      say('Impossible d’enregistrer pour l’instant. Réessaie dans un moment.', 'err');
+    });
+  });
+  function remember() { try { localStorage.setItem('m3000.attente', '1'); } catch (e) {} }
+})();
+</script>
+</body>
+</html>

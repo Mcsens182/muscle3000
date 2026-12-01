@@ -12,3 +12,7 @@ Les données d'entraînement restent sur le téléphone : une mise à jour
 ne les touche pas.
 
 Sécurité : faire un export de temps en temps (Réglages > Sauvegarde).
+
+Liste d'attente : https://mcsens182.github.io/muscle3000/attente/
+(ajouter ?s=instagram, ?s=tiktok… au lien pour savoir d'où viennent les inscrits).
+Les inscriptions sont dans Supabase, projet "Muscle 3000", table liste_attente.

@@ -2,7 +2,7 @@
    Page : réseau d'abord (les mises à jour arrivent dès qu'il y a du réseau), cache en secours hors-ligne.
    Polices et bibliothèques externes : cache d'abord.
    Les données d'entraînement ne passent jamais par ici : elles restent dans le stockage du téléphone. */
-const VERSION = 'm3000-v88';
+const VERSION = 'm3000-v89';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png', 'icons/favicon-32.png'];
 
@@ -20,6 +20,8 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+  // 01.12.2026 : la page de liste d'attente (attente/) vit à part, le service worker ne la touche pas.
+  if (url.origin === location.origin && url.pathname.includes('/attente/')) return;
 
   if (req.mode === 'navigate' || (url.origin === location.origin && url.pathname.endsWith('.html'))) {
     e.respondWith(
