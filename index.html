@@ -479,6 +479,21 @@ html.club.dark body .m3g-card>.m3s-row,html.club.dark body .m3g-card>.m3g-it{bor
 </style>
 
 <style id="ed7-v116">
+
+.pf-me{display:flex;align-items:center;gap:12px}
+.pf-av{flex:none;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;background:var(--m3-ink);color:var(--m3-card)}
+html.hud .pf-av{background:transparent;color:var(--h-fill);border:1px solid var(--h-fill)}html.club .pf-av{background:var(--c-brown);color:var(--c-mus)}
+.pf-name{flex:1;display:flex;flex-direction:column;gap:2px}.pf-name small{font-size:11px;font-weight:700;color:var(--m3-muted)}
+body .pf-name input{border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;min-height:30px!important;font-size:17px!important;font-weight:800!important;color:var(--m3-ink)!important}
+.pf-bw{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center}
+body .pf-bw input{width:100%!important;min-width:0!important}
+body .pf-bw input{min-height:44px!important;padding:0 12px!important;border-radius:12px!important;border:1px solid var(--m3-line)!important;background:var(--m3-card)!important;color:var(--m3-ink)!important;font-size:18px!important;font-weight:800!important}
+.pf-bw span{font-weight:800;color:var(--m3-muted)}
+body .pf-bw button{min-height:44px!important;padding:0 16px!important;border-radius:12px!important;border:0!important;background:var(--m3-ink)!important;color:var(--m3-card)!important;font-weight:800!important;font-size:14px!important}
+html.hud body .pf-bw button{background:var(--h-fill)!important;color:var(--h-on)!important}html.club body .pf-bw button{background:var(--c-brown)!important;color:var(--c-cream,#fff)!important}
+.pf-bwl{display:flex;flex-direction:column;margin-top:10px}.pf-bwl div{display:grid;grid-template-columns:1fr auto 32px;align-items:center;gap:8px;min-height:38px;border-top:1px solid var(--m3-line);font-size:14px}
+.pf-bwl span{color:var(--m3-muted);font-weight:600}
+body .pf-bwl button{min-height:30px!important;padding:0!important;border:0!important;background:transparent!important;color:var(--m3-muted)!important;font-size:12px!important}
 /* 02.12.2026 : éditeur de séance au style de l'app */
 .ed7-warn{margin:8px 0 0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--m3-accent) 10%,transparent);font-size:13px;font-weight:600}
 .ed7-head{display:flex;flex-direction:column;gap:6px;padding:10px 2px 14px}
@@ -3128,7 +3143,7 @@ var CHANGELOG = [
     {t:'En séance', items:['« Démarrer » ouvre directement la séance en liste.','Record en direct : une ★ à côté des reps dès que tu coches la série.','Sur une barre, le clavier affiche les disques de chaque côté ; appui long sur la case de charge pour les revoir.','Charge redescendue par la double progression : « Charge ajustée : 80 → 77,5 kg · Garder 80 » (désactivable dans Profil).','Menu ⋯ d\'un exercice : voir la fiche, note, superset avec le suivant, monter, descendre, remplacer, supprimer.','Bouton « ⏱ Timer » : un compte à rebours libre sans cocher de série.','Validation, repos et records plus vivants : coche animée, vibration, anneau continu, halo des 10 dernières secondes.']},
     {t:'Programmes', items:['Bibliothèque filtrable par jours, lieu et niveau, avec la durée par séance sur chaque programme.','Éditeur de séance refait : exercices repliés, séries en tableau (reps et repos), durée estimée en direct, superset en cochant deux exercices. Un renommage ne touche l\'historique qu\'à « Enregistrer ».','Ajouter ou remplacer un exercice : filtre par matériel.','Une seule durée affichée partout, arrondie à 5 min.']},
     {t:'Journal', items:['Objectif du mois factuel : plus de phrase sur le rythme ni de case « Manquée ».','Séances groupées par semaine, avec le total en tête.','Carte du corps sur la semaine, le mois ou les 4 dernières semaines ; liste repliée sur les 3 muscles les plus travaillés.']},
-    {t:'Profil', items:['Unité de charge kg ou lb (Apparence) : toute l\'appli suit, paliers et disques compris.','Réglages rangés en 4 familles ; la pastille de l\'onglet ne signale plus qu\'une sauvegarde à faire ; l\'export passe par la feuille de partage (Fichiers, Drive…).','Écran allumé : Toujours, En séance ou Jamais.']},
+    {t:'Profil', items:['Nouvelle famille Profil en haut des réglages : ton prénom (affiché sur l\'accueil), ton poids de corps avec l\'historique de tes pesées, et l\'unité de charge kg ou lb : toute l\'appli suit, paliers et disques compris.','Réglages rangés en 4 familles ; la pastille de l\'onglet ne signale plus qu\'une sauvegarde à faire ; l\'export passe par la feuille de partage (Fichiers, Drive…).','Écran allumé : Toujours, En séance ou Jamais.']},
     {t:'Prise en main', items:['Premier lancement en cinq questions, unité comprise ; le programme proposé affiche sa durée.','Tutoriel court (7 étapes) au départ, tutoriel complet (29 étapes) dans Profil › Aide, et des astuces une seule fois quand tu croises une fonction.','Toute première séance : une ligne t\'aide à choisir ta charge.']},
     {t:'Plus légère', items:['Grand ménage du code (anciens écrans, Coach, Sergent, mode Lisible) : l\'appli s\'ouvre plus vite, rien ne change dans tes données.']}
    ]},
@@ -4434,6 +4449,8 @@ document.addEventListener('click', function(ev){
     case 'askreset': ui.confirm = 'reset'; break;
     case 'noconfirm': ui.confirm = null; break;
     case 'bm': ui.bmSel = el.getAttribute('data-g'); break;
+    case 'bwsave': var bwi = document.getElementById('prof-bw'), bwv = bwi ? num(bwi.value) : null; if(bwv == null || bwv <= 0){ toast(L('Entre ton poids', 'Enter your weight')); return; } S.settings.bodyW = (S.settings.bodyW || []).filter(function(x){ return dayKey(x.d) !== dayKey(Date.now()); }); S.settings.bodyW.push({d:Date.now(), w:rw(fromU(bwv))}); save(); toast(L('Poids enregistré', 'Weight saved')); break;
+    case 'bwdel': var bwt = +el.getAttribute('data-t'); S.settings.bodyW = (S.settings.bodyW || []).filter(function(x){ return x.d !== bwt; }); save(); break;
     case 'bmp': S.settings.bmP = el.getAttribute('data-v'); ui.bmSel = null; save(); break;
     case 'bmall': ui.bmAll = !ui.bmAll; break;
     case 'finish': finish(); return;
@@ -4626,7 +4643,7 @@ function homeWeekBand(st){
 function vHome(){
   var next=m3kTodayWorkout(), st=computeStats(), last=S.history[S.history.length-1], v=last?sessVol(last):0;
   var h=restBar();
-  h+='<header class="m3-hero"><div><span class="m3-eyebrow">'+dayName(new Date().getDay()).toUpperCase()+' · '+fmtDate(Date.now())+'</span></div></header>';
+  h+='<header class="m3-hero"><div><span class="m3-eyebrow">'+(S.settings.name?esc(S.settings.name).toUpperCase()+' · ':'')+dayName(new Date().getDay()).toUpperCase()+' · '+fmtDate(Date.now())+'</span></div></header>';
   h+='<section class="m3-next">';
   if(S.active){
     var done=0,tot=0; S.active.exercises.forEach(function(e){e.sets.forEach(function(s){tot++;if(s.done)done++;});});
@@ -4791,6 +4808,16 @@ function vSet(){
   /* rappel de sauvegarde en haut, seulement quand il y a lieu */
   if(nH && (!last || ago >= 30)) h += '<button class="m3g-alert" data-a="bknow"><span>' + (!last ? L('Aucune sauvegarde de tes ' + nH + ' séances', 'No backup of your ' + nH + ' sessions yet') : L('Dernière sauvegarde il y a ' + ago + ' jours', 'Last backup ' + ago + ' days ago')) + '</span><b>' + L('Sauvegarder ›', 'Back up ›') + '</b></button>';
 
+  /* ---------- PROFIL (02.12.2026) : prénom, poids de corps, unité ---------- */
+  var pn = S.settings.name || '', bwl = S.settings.bodyW || [], bwLast = bwl[bwl.length - 1];
+  h += '<section class="m3s-sec m3g"><div class="m3s-lbl">' + L('PROFIL', 'PROFILE') + '</div><div class="m3g-card">';
+  h += '<div class="m3g-it pf-me"><span class="pf-av" aria-hidden="true">' + esc((pn || 'M').charAt(0).toUpperCase()) + '</span><label class="pf-name"><small>' + L('Prénom', 'First name') + '</small><input id="prof-name" value="' + esc(pn) + '" placeholder="' + L('Ton prénom', 'Your first name') + '" autocomplete="given-name" maxlength="24"></label></div>';
+  h += m3gFold('bw', L('Poids de corps', 'Body weight'), bwLast ? kg(bwLast.w) + ' ' + uLbl() + ' · ' + fmtDate(bwLast.d) : L('À renseigner', 'Not set'),
+    '<div class="pf-bw"><input id="prof-bw" class="tnum" inputmode="decimal" placeholder="' + (bwLast ? kg(bwLast.w) : (isLb() ? '170' : '75')) + '" aria-label="' + L('Poids du jour', 'Today\'s weight') + '"><span>' + uLbl() + '</span><button data-a="bwsave">' + L('Enregistrer', 'Save') + '</button></div>' +
+    (bwl.length ? '<div class="pf-bwl">' + bwl.slice(-6).reverse().map(function(x, k){ return '<div><span>' + fmtDate(x.d) + '</span><b class="tnum">' + kg(x.w) + ' ' + uLbl() + '</b><button data-a="bwdel" data-t="' + x.d + '" aria-label="' + L('Supprimer cette pesée', 'Delete this entry') + '">✕</button></div>'; }).join('') + '</div>' : '<p class="m3s-note">' + L('Note ton poids de temps en temps : il reste sur ce téléphone et part dans tes sauvegardes.', 'Log your weight now and then: it stays on this phone and goes into your backups.') + '</p>'));
+  h += '<div class="m3g-it"><div class="m3g-t">' + L('Unité de charge', 'Weight unit') + '</div>' + m3gSeg('unit', uLbl(), [['kg', L('Kilos (kg)', 'Kilograms (kg)')], ['lb', L('Livres (lb)', 'Pounds (lb)')]]) + '</div>';
+  h += '</div></section>';
+
   /* ---------- APPARENCE ---------- */
   h += '<section class="m3s-sec m3g"><div class="m3s-lbl">' + L('APPARENCE', 'APPEARANCE') + '</div><div class="m3g-card">';
   h += '<div class="m3g-it"><div class="m3g-t">' + L('Style', 'Style') + '</div>' + m3gSeg('m3skin', sk, [['edito', L('Édito', 'Edito')], ['hud', 'HUD'], ['club', 'Club 78']]) + '</div>';
@@ -4800,8 +4827,6 @@ function vSet(){
     return '<button class="m3s-sw' + (on ? ' on' : '') + '" data-a="m3theme" data-t="' + k + '" aria-pressed="' + on + '"' + (on ? ' aria-label="' + (en ? t.en : t.fr) + ' · ' + (dk ? L('fond sombre, touche pour passer en clair', 'dark background, tap for light') : L('fond clair, touche pour passer en sombre', 'light background, tap for dark')) + '"' : '') + '><i style="background:' + (t.fill || t.accent) + '">' + (on ? '<u class="m3s-flip" aria-hidden="true"></u>' : '') + '</i><span>' + (en ? t.en : t.fr) + '</span></button>';
   }).join('') + '</div></div>';
   h += m3gFold('lang', L('Langue', 'Language'), en ? 'English' : 'Français', m3gSeg('lang', en ? 'en' : 'fr', [['fr', 'Français'], ['en', 'English']]));
-  /* 02.12.2026 : l'unité concerne toute l'appli, elle passe dans Apparence */
-  h += '<div class="m3g-it"><div class="m3g-t">' + L('Unité de charge', 'Weight unit') + '</div>' + m3gSeg('unit', uLbl(), [['kg', L('Kilos (kg)', 'Kilograms (kg)')], ['lb', L('Livres (lb)', 'Pounds (lb)')]]) + '</div>';
   h += fxRow(true);
   h += '</div></section>';
 
@@ -7596,6 +7621,8 @@ document.addEventListener('click', function(ev){
   ev.stopImmediatePropagation(); ev.preventDefault();
   window.m3Tour('set', el.getAttribute('data-a') === 'tourfull');
 }, true);
+/* 02.12.2026 : Profil › prénom */
+document.addEventListener('change', function(ev){ if(ev.target && ev.target.id === 'prof-name'){ S.settings.name = ev.target.value.trim().slice(0, 24); save(); render(); } });
 /* ================= 02.12.2026 : ASTUCES AU PREMIER USAGE =================
    Une bulle, une seule fois par astuce (S.settings.tips), jamais pendant le tutoriel ni le premier lancement. */
 var M3_TIPS = [
