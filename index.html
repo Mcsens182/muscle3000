@@ -1920,6 +1920,29 @@ html.hud #app.fx-in h1{animation:fxGlitch .4s steps(2,end) .2s backwards}
 html.club #app.fx-in>*:not(.fl-rest):not(.fl-rband):not(.restbar):not(.fl-cta):not(.fl-undo):not(.fl-menu):not(.fl-cf):not(.fl-cf-bg):not(.nav){animation:fxClub .5s cubic-bezier(.3,1.5,.5,1) backwards}
 html.club #app.fx-in h1{animation:fxClub .5s cubic-bezier(.3,1.5,.5,1) backwards}
 @keyframes fxClub{from{opacity:0;transform:translateY(16px) scale(.96)}}
+/* 02.12.2026 (2) : halo qui pulse derrière l'anneau sur les 10 dernières secondes, aux couleurs du thème */
+:root{--fx-halo:color-mix(in srgb,var(--m3-accent) 70%,#fff)}
+html.hud{--fx-halo:var(--h-fill,var(--m3-accent))}
+html.club{--fx-halo:var(--m3-accent)}
+.fx-ring::before{content:'';position:absolute;inset:-12%;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--fx-halo) 55%,transparent) 30%,color-mix(in srgb,var(--fx-halo) 18%,transparent) 55%,transparent 70%);opacity:0;pointer-events:none;transition:opacity .5s}
+html.fx-l10:not(.fx-off) .fx-ring::before{animation:fxHalo 1s ease-in-out infinite}
+@keyframes fxHalo{0%,100%{opacity:.12;transform:scale(.94)}50%{opacity:.32;transform:scale(1.04)}}
+/* anneau continu : plus de transition par à-coups */
+html:not(.fx-off) .fx-ring-fg{transition:stroke .4s!important}
+html:not(.fx-off) #rb-f,html:not(.fx-off) #fl-sep-b,html:not(.fx-off) #t-left,html:not(.fx-off) #t-bar{transition:background-color .4s!important}
+/* le repos plein écran se rétracte dans le bandeau du haut, et en ressort au retour */
+html:not(.fx-off) .fl-rest.fl-shrink{transform:none!important;opacity:1!important;border-radius:0!important;clip-path:inset(calc(env(safe-area-inset-top,0px)) 4px calc(100% - env(safe-area-inset-top,0px) - 54px) 4px round 16px);transition:clip-path .32s cubic-bezier(.4,0,.2,1)!important}
+html:not(.fx-off) .fl-rest.fl-shrink>*{opacity:0;transition:opacity .16s ease}
+.fl-rest{clip-path:inset(0 0 0 0 round 0)}
+html:not(.fx-off) .fl-rest.fl-grow{animation:fxFromBand .4s cubic-bezier(.2,.8,.2,1)!important}
+html:not(.fx-off) .fl-rest.fl-grow>*{animation:fxFade .3s ease .14s both}
+@keyframes fxFromBand{from{clip-path:inset(calc(env(safe-area-inset-top,0px)) 4px calc(100% - env(safe-area-inset-top,0px) - 54px) 4px round 16px)}to{clip-path:inset(0 0 0 0 round 0)}}
+html:not(.fx-off) .fl-rband.fx-rin{animation:fxRin .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes fxRin{from{opacity:.5;transform:scaleY(1.25);transform-origin:top}}
+/* ouverture d'un exercice */
+html:not(.fx-off) .fl-ex.fx-opening{animation:fxLift .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes fxLift{40%{transform:scale(1.015);box-shadow:0 12px 32px rgba(0,0,0,.14)}}
+html:not(.fx-off) .fl-ex.fx-opening :is(.fl-note,.fl-alts,.fl-cols,.fl-row,.fl-sep,.fl-adds){animation:fxUp .3s cubic-bezier(.2,.8,.2,1) both}
 /* tout couper */
 html.fx-off .fx-pop,html.fx-off .fx-pop i,html.fx-off .fx-pr,html.fx-off .fx-draw *,html.fx-off .fx-draw,html.fx-off .dn.fx-done *,html.fx-off #app.fx-in *,html.fx-off #app.fx-in>*,html.fx-off .fxa-end,html.fx-off .fl-rband,html.fx-off #t-big{animation:none!important}
 html.fx-off .fx-flash,html.fx-off .fx-scan{display:none}
@@ -3570,11 +3593,12 @@ function vHist(){
    the shape button) stay out on purpose: they are meant to be found. */
 var CHANGELOG = [
   {v:'1.20', d:'02.12.26', t:'Une appli plus vivante',
-   summary:['Valider une série donne un retour : la coche s\'anime, le téléphone vibre, et un badge RECORD s\'affiche quand tu bats ton meilleur niveau sur l\'exercice.','Sur les 10 dernières secondes de repos, l\'anneau et la barre passent en orange et battent.','Les chiffres montent, les courbes se tracent et la carte du corps se colore quand tu ouvres un écran.','Chaque style arrive à sa façon : fondu et titres par masque en Édito, balayage scanner en HUD, rebond en Club 78.'],
+   summary:['Valider une série donne un retour : la coche s\'anime, le téléphone vibre, et un badge RECORD s\'affiche quand tu bats ton meilleur niveau sur l\'exercice.','Le repos se vide en continu, avec un halo aux couleurs du thème qui pulse sur les 10 dernières secondes ; réduit, il se rétracte dans le bandeau du haut.','Ouvrir un exercice en séance : la carte se soulève et les séries arrivent en cascade.','Les chiffres montent, les courbes se tracent et la carte du corps se colore quand tu ouvres un écran.','Chaque style arrive à sa façon : fondu et titres par masque en Édito, balayage scanner en HUD, rebond en Club 78.'],
    sections:[
     {t:'Récompenses', items:['Série validée : la coche apparaît avec un rebond et un halo, petite vibration (Android).','Nouveau record : badge RECORD doré, flash bref et vibration plus marquée.','Charge proposée qui monte : le chiffre défile depuis ta charge de la dernière fois.','Écran de fin : le compteur monte, le bloc record arrive, puis les deux stats.']},
-    {t:'Repos', items:['10 dernières secondes : anneau, chiffres et barre en orange qui battent, petite vibration à l\'entrée.','Fin du repos : le bandeau en haut fait un flash.']},
+    {t:'Repos', items:['L\'anneau et les barres se vident en continu, sans petits sauts.','10 dernières secondes : anneau, chiffres et barre en orange qui battent, halo aux couleurs du thème qui pulse derrière l\'anneau, petite vibration à l\'entrée.','« Réduire » : le plein écran se rétracte dans le bandeau du haut ; toucher le bandeau le fait ressortir.','Fin du repos : le bandeau en haut fait un flash.']},
     {t:'Données', items:['Courbes de progression et mini-graphiques tracés de gauche à droite.','Séries par muscle : la silhouette se colore et les barres se remplissent.','Chiffres des stats qui montent : en douceur en Édito, en défilement façon scanner en HUD, à la manière d\'un tableau mécanique en Club 78.']},
+    {t:'Séance', items:['Ouvrir un exercice : la carte se soulève un instant et les séries arrivent l\'une après l\'autre.']},
     {t:'Réglages', items:['Profil › Animations : un interrupteur pour tout couper. Elles sont aussi coupées si ton téléphone demande moins d\'animations.']}
    ]},
   {v:'1.19', d:'01.12.26', t:'Tutoriel guidé, bilan de l\'année',
@@ -9026,6 +9050,7 @@ render = function(){
   document.documentElement.classList.toggle('fx-off', off);
   if(off){ ui.fxv = null; fxPrevScr = ui.screen; return; }
   try{ fxScreen(); fxAfterValidate(); fxRollSuggestion(); fxData(); }catch(e){}
+  if(ui.flPop){ var rb = document.querySelector('.fl-rband'); if(rb) rb.classList.add('fx-rin'); }
 };
 
 /* --- 10 dernières secondes de repos : l'anneau et la barre passent en orange et battent, petite vibration à l'entrée --- */
@@ -9037,6 +9062,32 @@ setInterval(function(){
   if(over && !fxWasOver && !fxOff()) setTimeout(function(){ var b = document.querySelector('.fl-rband, .restbar'); if(b){ b.classList.remove('fxa-end'); void b.offsetWidth; b.classList.add('fxa-end'); } }, 60);
   fxWasOver = over;
 }, 200);
+
+/* --- 02.12.2026 (2) : anneau et barres de repos qui se vident en continu (une image sur deux de l'écran, plus de petits sauts) --- */
+(function fxRestLoop(){
+  try{
+    if(!fxOff() && S.active && S.active.rest){
+      var ri = restInfo();
+      if(ri){
+        var rg = document.getElementById('t-ring'); if(rg) rg.setAttribute('stroke-dashoffset', (854.5 * ri.pct / 100).toFixed(2));
+        var w = (ri.over ? 0 : 100 - ri.pct).toFixed(2) + '%';
+        ['rb-f', 'fl-sep-b', 't-left', 't-bar'].forEach(function(id){ var b = document.getElementById(id); if(b) b.style.width = w; });
+      }
+    }
+  }catch(e){}
+  requestAnimationFrame(fxRestLoop);
+})();
+
+/* --- 02.12.2026 (2) : ouverture d'un exercice en séance : la carte se soulève, les séries arrivent en cascade --- */
+var fxBaseFlOpen = flOpen;
+flOpen = function(i){
+  var a = S.active, was = a ? a.idx : null;
+  fxBaseFlOpen(i);
+  if(fxOff() || i === was) return;
+  var nc = document.getElementById('fl-ex-' + i); if(!nc || !nc.classList.contains('open')) return;
+  nc.classList.add('fx-opening');
+  nc.querySelectorAll('.fl-note, .fl-alts, .fl-cols, .fl-row, .fl-sep, .fl-adds').forEach(function(el, k){ el.style.animationDelay = (.1 + Math.min(k, 10) * .035) + 's'; });
+};
 
 /* retour après le tutoriel ; le Coach IA est retiré : on efface sa clé et sa conversation de ce téléphone */
 try{ var trBack = sessionStorage.getItem('m3000.tourback'); if(trBack){ sessionStorage.removeItem('m3000.tourback'); if(!S.active) ui.screen = trBack; } }catch(e){}
