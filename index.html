@@ -164,6 +164,8 @@ button.m3s-sw.on{color:var(--m3-ink)!important}
 .m3s-row{width:100%;display:flex!important;justify-content:space-between;align-items:center;gap:12px;text-align:left;border:0!important;border-bottom:1px solid var(--m3-line)!important;border-radius:0!important;background:transparent!important;padding:15px 2px!important;min-height:0!important;font-size:14px!important;font-weight:600!important;color:var(--m3-ink)!important;cursor:pointer;box-sizing:border-box;letter-spacing:-.01em}
 .m3s-row>span{display:flex;flex-direction:column;gap:3px}
 .m3s-row small{font-size:11px;font-weight:500;color:var(--m3-muted)}
+.m3s-row .m3s-dot{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:10px;flex:none}
+.m3s-dot .badge{min-width:18px;height:18px;font-size:10px;padding:0 5px!important}
 .m3s-row>b{color:var(--m3-muted);font-weight:600;font-size:17px;flex:none}
 .m3s-badge{background:var(--m3-accent);color:#fff;font-size:9px;font-weight:800;letter-spacing:.08em;padding:4px 8px;border-radius:99px;flex:none}
 .m3s-row.danger{color:#B4432E!important}
@@ -5617,12 +5619,17 @@ document.addEventListener('click', function(ev){
   S.settings.m3skin = v; save(); render();
   toast(v === 'hud' ? L('Mode HUD activé. Tes données ne bougent pas.', 'HUD mode on. Your data stays put.') : v === 'club' ? L('Mode Club 78 activé. Tes données ne bougent pas.', 'Club 78 mode on. Your data stays put.') : L('Retour au mode Édito.', 'Back to Edito mode.'));
 });
+function m3NewsRow(nw){
+  return '<section class="m3s-sec' + (nw ? ' m3s-news-new' : '') + '"><div class="m3s-list"><button class="m3s-row" data-a="news"' + (nw ? ' aria-label="' + L('Nouveautés, nouveauté à lire', 'What\'s new, something new to read') + '"' : '') + '><span>' + L('Nouveautés', 'What\'s new') + '<small>' + L('Version ', 'Version ') + CHANGELOG[0].v + ' · ' + esc(clOf(CHANGELOG[0]).t) + '</small></span>' + (nw ? '<span class="m3s-dot"><span class="badge" aria-hidden="true">1</span><b>›</b></span>' : '<b>›</b>') + '</button></div></section>';
+}
 function m3sConfirm(text, action, label){
   return '<div class="m3s-confirm"><p>' + text + '</p><div><button data-a="noconfirm">' + L('Annuler', 'Cancel') + '</button><button class="danger" data-a="' + action + '">' + label + '</button></div></div>';
 }
 function vSet(){
   var en = isEN(), cur = m3Theme(), h = restBar();
   h += '<header class="m3-page-head"><span class="m3-eyebrow">' + L('PROFIL', 'PROFILE') + '</span><h1>' + L('Tes', 'Your') + '<br><em>' + L('réglages.', 'settings.') + '</em></h1></header>';
+  /* 02.12.2026 : la pastille du Profil (barre du bas) se retrouve ici, sur la ligne Nouveautés, remontée en haut tant qu'elle n'est pas lue */
+  if(unreadLog()) h += m3NewsRow(true);
   var sk = m3Skin();
   h += '<section class="m3s-sec"><div class="m3s-lbl">' + L('STYLE', 'STYLE') + '</div><div class="m3s-seg" role="group"><button data-a="m3skin" data-v="edito" class="' + (sk === 'edito' ? 'on' : '') + '" aria-pressed="' + (sk === 'edito') + '">' + L('Édito', 'Edito') + '</button><button data-a="m3skin" data-v="hud" class="' + (sk === 'hud' ? 'on' : '') + '" aria-pressed="' + (sk === 'hud') + '">HUD</button><button data-a="m3skin" data-v="club" class="' + (sk === 'club' ? 'on' : '') + '" aria-pressed="' + (sk === 'club') + '">Club 78</button></div>';
   h += '</section>';
@@ -5640,7 +5647,7 @@ function vSet(){
   h += m3PushRow() + fxRow();
   var nw = unreadLog();
   h += '<section class="m3s-sec"><div class="m3s-list"><button class="m3s-row" data-a="onbreplay"><span>' + L('Revoir l\'accueil', 'Replay the welcome') + '<small>' + L('Le parcours du premier lancement, en mode test', 'The first-launch flow, in test mode') + '</small></span><b>›</b></button><button class="m3s-row" data-a="tourgo"><span>' + L('Revoir le tutoriel', 'Replay the tour') + '<small>' + L('Le tour guidé de l\'appli, écran par écran', 'A guided tour of the app, screen by screen') + '</small></span><b>›</b></button></div></section>';
-  h += '<section class="m3s-sec"><div class="m3s-list"><button class="m3s-row" data-a="news"><span>' + L('Nouveautés', 'What\'s new') + '<small>' + L('Version ', 'Version ') + CHANGELOG[0].v + ' · ' + esc(clOf(CHANGELOG[0]).t) + '</small></span>' + (nw ? '<span class="m3s-badge">' + L('NOUVEAU', 'NEW') + '</span>' : '<b>›</b>') + '</button></div></section>';
+  if(!nw) h += m3NewsRow(false);
   var nH = S.history.length, last = S.settings.lastExport, ago = last ? Math.floor((Date.now() - last) / DAYMS) : null, und = undoInfo();
   var when = !last ? L('aucune sauvegarde pour l\'instant', 'no backup yet') : ago < 1 ? L('aujourd\'hui', 'today') : ago === 1 ? L('hier', 'yesterday') : L('il y a ' + ago + ' jours', ago + ' days ago');
   h += '<section class="m3s-sec"><div class="m3s-lbl">' + L('SAUVEGARDE', 'BACKUP') + '</div>';
