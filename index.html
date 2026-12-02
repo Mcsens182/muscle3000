@@ -3057,6 +3057,7 @@ var CHANGELOG = [
     {t:'Données', items:['Courbes de progression et mini-graphiques tracés de gauche à droite.','Séries par muscle : la silhouette se colore et les barres se remplissent.','Chiffres des stats qui montent : en douceur en Édito, en défilement façon scanner en HUD, à la manière d\'un tableau mécanique en Club 78.']},
     {t:'Séance', items:['Ouvrir un exercice : la carte se soulève un instant et les séries arrivent l\'une après l\'autre.']},
     {t:'Timer libre', items:['En séance, bouton « ⏱ Timer » en haut à côté du chrono : choisis 0:30, 1:00, 1:30, 2:00, 3:00 ou 5:00, le compte à rebours se lance sans cocher de série.','Écran épuré : l\'anneau habituel du repos, Réduire et Arrêter en haut, −15 / +15 en dessous, et les durées en bas pour relancer d\'un tap.','Réduit, il passe dans le bandeau du haut comme le repos (« TIMER 1:28 »). La dernière durée choisie est retenue.','Le timer libre garde la main : cocher une série pendant qu\'il tourne ne lance pas le repos de la série.']},
+    {t:'Éditeur de séance', items:['La durée estimée et le nombre de séries s\'affichent sous le nom de la séance et suivent chaque modification.','Superset : coche « Choisir pour un superset » sur deux exercices, puis « Grouper en superset ». Le second vient se placer juste après le premier.','Renommer un exercice ne touche plus ton historique tant que tu n\'as pas touché « Enregistrer » ; « Annuler les modifs » remet tout comme avant.']},
     {t:'Fin de séance', items:['Une fois la séance enregistrée, un dernier écran propose « Partager en story » et « Copier pour une IA », puis « Terminer » pour revenir à l\'accueil.']},
     {t:'Charge ajustée', items:['Quand la double progression redescend la charge (deux séances sous le bas de la fourchette avec la même charge), l\'exercice ouvert l\'annonce clairement : « Charge ajustée : 80 → 77,5 kg ». Un toucher sur « Garder 80 » reprend l\'ancienne charge pour cette séance.','Profil › En séance › « Baisse de charge proposée » : coupe-la si tu préfères ne jamais redescendre automatiquement.']},
     {t:'Profil', items:['La pastille sur l\'onglet Profil ne s\'affiche plus pour une nouveauté à lire : elle signale seulement une sauvegarde à faire (aucune, ou la dernière date de plus de 30 jours). Les nouveautés restent en haut des réglages.','« Revoir l\'accueil » est rangé avec les outils de test, masqués par défaut.']},
@@ -3636,6 +3637,9 @@ function dayOptions(sel){
   [1,2,3,4,5,6,0].forEach(function(d){ o += '<option value="' + d + '"' + (sel === d ? ' selected' : '') + '>' + DAYNAMES[d] + '</option>'; });
   return o;
 }
+/* 02.12.2026 : durée estimée d'après le modèle (séries × temps moyen + repos), mise à jour à chaque modification */
+function edDurSec(w){ var t = 0; w.ex.forEach(function(e, i){ e.s.forEach(function(x, j){ t += x.warm ? 30 : 45; if(j < e.s.length - 1 || i < w.ex.length - 1) t += x.rest || e.rest || 90; }); t += 45; }); return t; }
+function edDurTxt(w){ return L('DURÉE ESTIMÉE : ~', 'ESTIMATED LENGTH: ~') + Math.max(1, Math.round(edDurSec(w) / 60)) + ' MIN · ' + plural(w.ex.reduce(function(n, e){ return n + e.s.filter(function(x){ return !x.warm; }).length; }, 0), L('SÉRIE', 'SET')).toUpperCase(); }
 function vProgEditor(){
   var h = restBar() + '<div class="top"><span>PROGRAMMES</span>' + (S.active ? '<span class="lbl">SÉANCE EN COURS : NE CHANGE PAS</span>' : '') + '</div>';
   /* level 3: one séance */
@@ -3643,6 +3647,7 @@ function vProgEditor(){
     var w = prog(ui.edWk), pw = wkProg(w.id);
     h += '<button data-a="wback" style="align-self:flex-start;border-width:2px">← ' + esc(pw.name).toUpperCase() + '</button>';
     h += '<div class="fl2"><label class="lbl" for="w-name">NOM DE LA SÉANCE</label><input class="field disp" id="w-name" data-ed="wname" value="' + esc(w.name) + '" style="font-size:28px;min-height:56px"></div>';
+    h += '<div class="lbl" id="ed-dur" style="margin:-2px 0 2px">' + edDurTxt(w) + '</div>';
     if(!pw.free) h += '<div class="fl2"><label class="lbl" for="w-day">JOUR</label><select class="field" id="w-day" data-ed="wday">' + dayOptions(w.day == null ? null : w.day) + '</select></div>';
     else h += '<div class="grid2"><button class="solid" data-a="start" data-p="' + w.id + '">DÉMARRER</button><select class="field" data-ed="wmove" aria-label="Déplacer vers un programme"><option value="">Ranger dans un programme…</option>' + realProgs().filter(function(q){ return !q.demo; }).map(function(q){ return '<option value="' + q.id + '">' + esc(q.name) + '</option>'; }).join('') + '</select></div>';
     w.ex.forEach(function(e, i){
@@ -3666,9 +3671,11 @@ function vProgEditor(){
       /* 26.11.2026 : alternatives (plusieurs possibles), choisies dans la bibliothèque ; en séance, on bascule de l'une à l'autre d'un tap */
       var alts = (e.v || []).filter(function(x){ return fold(x) !== fold(e.name); });
       h += '<div class="fl2 ed-alts"><span class="lbl">' + L('ALTERNATIVES', 'ALTERNATIVES') + '</span><div class="row" style="flex-wrap:wrap;gap:6px">' + alts.map(function(x){ return '<span class="chip ed-alt" style="min-height:40px;gap:8px;text-transform:none;letter-spacing:0">⇄ ' + esc(exDisp(x)) + '<button data-a="exaltdel" data-i="' + i + '" data-v="' + esc(x) + '" aria-label="' + L('Retirer l\'alternative ', 'Remove alternative ') + esc(exDisp(x)) + '" style="min-height:28px;width:28px;padding:0;border:0;background:transparent;font-size:14px">✕</button></span>'; }).join('') + '<button class="chip" data-a="exaltadd" data-i="' + i + '" style="min-height:40px;border-style:dashed">+ ' + L('ALTERNATIVE', 'ALTERNATIVE') + '</button></div>' + (alts.length ? '' : '<span class="lbl" style="opacity:.7;text-transform:none;letter-spacing:0;font-weight:600">' + L('Un exercice à faire à la place si la machine est prise. Même cible, même note.', 'An exercise to do instead if the machine is taken. Same target, same note.') + '</span>') + '</div>';
-      h += '<div class="fl2"><label class="lbl" for="e-cue-' + i + '">NOTE</label><input class="field" id="e-cue-' + i + '" data-ed="excue" data-i="' + i + '" value="' + esc(trText(e.cue || '')) + '" placeholder="Ex. Tempo 3-1-1-0"></div>' + (i < w.ex.length - 1 ? '<button class="chip' + (e.ss ? ' on' : '') + '" data-a="exss" data-i="' + i + '" style="align-self:flex-start;min-height:40px">⇄ ' + (e.ss ? L('EN SUPERSET AVEC LE SUIVANT · TOUCHER POUR DÉLIER', 'SUPERSET WITH THE NEXT ONE · TAP TO UNLINK') : L('METTRE EN SUPERSET AVEC LE SUIVANT', 'SUPERSET WITH THE NEXT ONE')) + '</button>' : '') + '</div>';
+      h += '<div class="fl2"><label class="lbl" for="e-cue-' + i + '">NOTE</label><input class="field" id="e-cue-' + i + '" data-ed="excue" data-i="' + i + '" value="' + esc(trText(e.cue || '')) + '" placeholder="Ex. Tempo 3-1-1-0"></div>' + (w.ex.length > 1 && !e.ss && !(w.ex[i - 1] && w.ex[i - 1].ss) ? '<button class="chip' + ((ui.edSel || []).indexOf(i) >= 0 ? ' on' : '') + '" data-a="exsel" data-i="' + i + '" aria-pressed="' + ((ui.edSel || []).indexOf(i) >= 0) + '" style="align-self:flex-start;min-height:40px">' + ((ui.edSel || []).indexOf(i) >= 0 ? '☑ ' : '☐ ') + L('CHOISIR POUR UN SUPERSET', 'PICK FOR A SUPERSET') + '</button>' : '') + (i < w.ex.length - 1 && e.ss ? '<button class="chip' + (e.ss ? ' on' : '') + '" data-a="exss" data-i="' + i + '" style="align-self:flex-start;min-height:40px">⇄ ' + L('EN SUPERSET AVEC LE SUIVANT · TOUCHER POUR DÉLIER', 'SUPERSET WITH THE NEXT ONE · TAP TO UNLINK') + '</button>' : '') + '</div>';
     });
     if(!w.ex.length) h += '<div class="empty">Aucun exercice dans cette séance. Ajoute le premier ci-dessous.</div>';
+    var esl = ui.edSel || [];
+    if(esl.length) h += '<div class="box ed-ssbar" style="position:sticky;bottom:96px;z-index:7;display:flex;flex-direction:column;gap:8px"><span class="lbl">' + (esl.length < 2 ? L('Choisis un 2e exercice pour le superset', 'Pick a 2nd exercise for the superset') : L('2 exercices choisis', '2 exercises picked')) + '</span><div class="grid2"><button data-a="exselno">' + L('ANNULER', 'CANCEL') + '</button><button class="solid" data-a="exssgo"' + (esl.length < 2 ? ' disabled' : '') + '>⇄ ' + L('GROUPER EN SUPERSET', 'MAKE A SUPERSET') + '</button></div></div>';
     h += '<button class="solid" data-a="exadd" style="min-height:56px">+ AJOUTER UN EXERCICE</button>';
     if(isEN()) h += '<div class="empty" style="border-style:solid">Tap <b>01</b> or <b>W</b> to switch a set between warm-up and work set. Reps: <b>4-6</b> for a range, <b>8</b> for a fixed number, <b>6-10 (AMRAP drop set)</b> for a special technique. Rest: <b>1:30</b> or <b>90</b>. The rest on the last set is the one before the next exercise. Warm-ups don\'t count toward progression. Changes apply from the next session.</div>';
     else h += '<div class="empty" style="border-style:solid">Touche <b>01</b> ou <b>W</b> pour passer une série en échauffement ou en série de travail. Reps : <b>4-6</b> pour une fourchette, <b>8</b> pour un nombre fixe, <b>6-10 (dégressive AMRAP)</b> pour une technique spéciale. Repos : <b>1:30</b> ou <b>90</b>. Le repos de la dernière série est celui avant l\'exercice suivant. Les échauffements ne comptent pas dans la progression. Les changements s\'appliquent dès la prochaine séance.</div>';
@@ -4457,12 +4464,17 @@ document.addEventListener('change', function(ev){
 });
 document.addEventListener('change', function(ev){
   var f = ev.target.getAttribute && ev.target.getAttribute('data-ed'); if(!f) return;
+  /* 02.12.2026 : un champ retiré de la page (rendu après « Annuler les modifs ») ne réapplique pas sa valeur */
+  if(ev.target.isConnected === false) return;
   var v = ev.target.value, i = +ev.target.getAttribute('data-i'), w = ui.edWk && prog(ui.edWk), e = w && w.ex[i];
   if(f === 'pname'){ var p = progById(ui.edProg); if(p && v.trim()) p.name = v.trim(); }
   else if(f === 'wname'){ if(w && v.trim()) w.name = v.trim(); }
   else if(f === 'wday'){ if(w) w.day = v === '' ? null : +v; }
   else if(f === 'wmove'){ var dp = progById(v), fp2 = wkProg(ui.edWk); if(w && dp && fp2){ fp2.workouts = fp2.workouts.filter(function(x){ return x.id !== w.id; }); dp.workouts.push(w); ui.edProg = dp.id; save(); toast('Rangée dans ' + dp.name); render(); return; } }
-  else if(e && f === 'exname'){ if(v.trim() && v.trim() !== exDisp(e.name)){ var old = e.name, nn = exStore(v.trim()), moved = renameEx(old, nn); e.name = nn; if(e.v){ var k = e.v.indexOf(old); if(k >= 0) e.v[k] = e.name; } if(moved) toast(moved === 1 ? L('Renommé · ta séance suit le nouveau nom', 'Renamed · your session follows the new name') : L('Renommé · tes ', 'Renamed · your ') + moved + L(' séances suivent le nouveau nom', ' sessions follow the new name')); } }
+  else if(e && f === 'exname'){ if(v.trim() && v.trim() !== exDisp(e.name)){ var old = e.name, nn = exStore(v.trim()), edDraft = ui.edSnap && ui.edSnap.id === ui.edWk, moved = 0;
+      /* 02.12.2026 : dans l'éditeur (brouillon), l'historique ne suit le nouveau nom qu'à « Enregistrer » */
+      if(edDraft) (ui.edRen = ui.edRen || []).push([old, nn]); else moved = renameEx(old, nn);
+      e.name = nn; if(e.v){ var k = e.v.indexOf(old); if(k >= 0) e.v[k] = e.name; } if(moved) toast(moved === 1 ? L('Renommé · ta séance suit le nouveau nom', 'Renamed · your session follows the new name') : L('Renommé · tes ', 'Renamed · your ') + moved + L(' séances suivent le nouveau nom', ' sessions follow the new name')); } }
   else if(e && f === 'setrange'){ var t = e.s[+ev.target.getAttribute('data-j')], rr = parseRanges(v)[0]; if(t && rr){ t.lo = rr[0]; t.hi = rr[1]; t.sp = rr[2] ? (t.sp && rr[2] === trText(t.sp) ? t.sp : rr[2]) : null; } else { toast('Écris un nombre de reps, ex. 8 ou 8-12'); render(); return; } }
   else if(e && f === 'setrest'){ var t2 = e.s[+ev.target.getAttribute('data-j')], sec = parseRest(v); if(t2 && sec){ t2.rest = sec; ev.target.value = restIn(sec); } else { toast('Écris un repos, ex. 1:30 ou 90'); } }
   else if(e && f === 'exvar'){ var vs = v.split(/\s*\/\s*|\s+ou\s+|\s+or\s+/i).map(function(s){ return exStore(s.trim()); }).filter(Boolean); e.v = vs.length > 1 ? vs : undefined; if(e.v && e.v.indexOf(e.name) < 0) e.name = e.v[0]; }
@@ -6246,6 +6258,17 @@ document.addEventListener('click', function(ev){
     case 'exbar': m3map('exBar')[fold(el.getAttribute('data-n'))] = !barOn(el.getAttribute('data-n')); save(); return stop();
     case 'exwarm': var wk = fold(el.getAttribute('data-n')), aw = m3map('autoWarm'); if(aw[wk]) delete aw[wk]; else aw[wk] = true; save(); return stop();
     case 'barw': S.settings[isLb() ? 'barWLb' : 'barW'] = +el.getAttribute('data-v'); save(); return stop();
+    case 'exsel':
+      var sx = +el.getAttribute('data-i'), sl = ui.edSel = ui.edSel || [], sk = sl.indexOf(sx);
+      if(sk >= 0) sl.splice(sk, 1); else { if(sl.length >= 2) sl.shift(); sl.push(sx); }
+      return stop();
+    case 'exselno': ui.edSel = null; return stop();
+    case 'exssgo':
+      var gw = ui.edWk && prog(ui.edWk), gs = (ui.edSel || []).slice().sort(function(x, y){ return x - y; }); if(!gw || gs.length < 2) return stop();
+      var ga = gs[0], gb = gs[1];
+      if(gb !== ga + 1){ var mv = gw.ex.splice(gb, 1)[0]; gw.ex.splice(ga + 1, 0, mv); }
+      if(gw.ex[ga - 1]) gw.ex[ga - 1].ss = false; gw.ex[ga].ss = true; gw.ex[ga + 1].ss = false; gw.ssDone = true;
+      ui.edSel = null; save(); toast(L('Superset créé · ', 'Superset made · ') + exDisp(gw.ex[ga].name) + ' ⇄ ' + exDisp(gw.ex[ga + 1].name)); return stop();
     case 'exss':
       var tw = ui.edWk && prog(ui.edWk), ti = +el.getAttribute('data-i'), te = tw && tw.ex[ti]; if(!te) return stop();
       te.ss = !te.ss; tw.ssDone = true;
@@ -7219,12 +7242,15 @@ function edAskSheet(){
 }
 render = function(){
   /* éditeur quitté par un autre chemin : on garde les changements, comme avant */
-  if(ui.edSnap && ui.edSnap.id !== ui.edWk){ ui.edSnap = null; ui.edAsk = null; save(); }
+  if(ui.edSnap && ui.edSnap.id !== ui.edWk){ ui.edSnap = null; ui.edAsk = null; edApplyRen(); save(); }
+  if(!ui.edWk) ui.edSel = null;
   edBaseRender();
   if(ui.edWk && prog(ui.edWk) && !ui.edSnap) ui.edSnap = {id:ui.edWk, json:edJson(ui.edWk)};
   if(ui.edAsk){ var sh = document.getElementById('sheet'); if(sh) sh.innerHTML = trHTML(edAskSheet()); }
 };
-function edSync(){ var b = document.getElementById('ed-bar'); if(b) b.style.display = edDirty() ? 'flex' : 'none'; }
+function edSync(){ var b = document.getElementById('ed-bar'); if(b) b.style.display = edDirty() ? 'flex' : 'none'; var d = document.getElementById('ed-dur'), w = ui.edWk && prog(ui.edWk); if(d && w) d.textContent = edDurTxt(w); }
+/* renommages en attente (brouillon) : appliqués à l'historique et aux autres séances au moment d'enregistrer */
+function edApplyRen(){ var r = ui.edRen; ui.edRen = null; if(!r || !r.length) return; var moved = 0; r.forEach(function(x){ moved += renameEx(x[0], x[1]); }); if(moved) setTimeout(function(){ toast(L('Renommé · ', 'Renamed · ') + plural(moved, L('séance passée suit', 'past session follows')) + L(' le nouveau nom', ' the new name')); }, 1600); }
 /* reprend l'action qui avait été mise en attente (retour, onglet du bas…) */
 function edReplay(p){
   if(!p) return;
@@ -7240,8 +7266,11 @@ window.addEventListener('click', function(ev){
   var stop = function(){ ev.stopImmediatePropagation(); ev.preventDefault(); };
   if(a === 'edsave' || a === 'eddrop' || a === 'edstay'){
     stop();
+    /* le champ en cours de saisie envoie sa valeur maintenant, avant d'enregistrer ou d'annuler */
+    try{ var ae = document.activeElement; if(ae && ae !== document.body && ae.blur) ae.blur(); }catch(e){}
     var pend = ui.edAsk; ui.edAsk = null;
     if(a === 'edstay'){ render(); return; }
+    if(a === 'edsave') edApplyRen(); else ui.edRen = null;
     if(ui.edSnap){
       if(a === 'eddrop') edRestore();
       ui.edSnap.json = edJson(ui.edSnap.id) || ui.edSnap.json;
