@@ -4825,16 +4825,7 @@ function vSet(){
   /* rappel de sauvegarde en haut, seulement quand il y a lieu */
   if(nH && (!last || ago >= 30)) h += '<button class="m3g-alert" data-a="bknow"><span>' + (!last ? L('Aucune sauvegarde de tes ' + nH + ' séances', 'No backup of your ' + nH + ' sessions yet') : L('Dernière sauvegarde il y a ' + ago + ' jours', 'Last backup ' + ago + ' days ago')) + '</span><b>' + L('Sauvegarder ›', 'Back up ›') + '</b></button>';
 
-  /* ---------- PROFIL (02.12.2026) : prénom, poids de corps, unité ---------- */
-  var pn = S.settings.name || '', bwl = S.settings.bodyW || [], bwLast = bwl[bwl.length - 1];
-  h += '<section class="m3s-sec m3g"><div class="m3s-lbl">' + L('PROFIL', 'PROFILE') + '</div><div class="m3g-card">';
-  h += '<div class="m3g-it pf-me"><span class="pf-av" aria-hidden="true">' + esc((pn || 'M').charAt(0).toUpperCase()) + '</span><label class="pf-name"><small>' + L('Prénom', 'First name') + '</small><input id="prof-name" value="' + esc(pn) + '" placeholder="' + L('Ton prénom', 'Your first name') + '" autocomplete="given-name" maxlength="24"></label></div>';
-  h += m3gFold('bw', L('Poids de corps', 'Body weight'), bwLast ? kg(bwLast.w) + ' ' + uLbl() + ' · ' + fmtDate(bwLast.d) : L('À renseigner', 'Not set'),
-    '<div class="pf-bw"><input id="prof-bw" class="tnum" inputmode="decimal" placeholder="' + (bwLast ? kg(bwLast.w) : (isLb() ? '170' : '75')) + '" aria-label="' + L('Poids du jour', 'Today\'s weight') + '"><span>' + uLbl() + '</span><button data-a="bwsave">' + L('Enregistrer', 'Save') + '</button></div>' +
-    pfBwChart(bwl) + (bwl.length ? '<div class="pf-bwl">' + bwl.slice(-6).reverse().map(function(x, k){ return '<div><span>' + fmtDate(x.d) + '</span><b class="tnum">' + kg(x.w) + ' ' + uLbl() + '</b><button data-a="bwdel" data-t="' + x.d + '" aria-label="' + L('Supprimer cette pesée', 'Delete this entry') + '">✕</button></div>'; }).join('') + '</div>' : '<p class="m3s-note">' + L('Note ton poids de temps en temps : il reste sur ce téléphone et part dans tes sauvegardes.', 'Log your weight now and then: it stays on this phone and goes into your backups.') + '</p>'));
-  h += '<div class="m3g-it"><div class="m3g-t">' + L('Unité de charge', 'Weight unit') + '</div>' + m3gSeg('unit', uLbl(), [['kg', L('Kilos (kg)', 'Kilograms (kg)')], ['lb', L('Livres (lb)', 'Pounds (lb)')]]) + '</div>';
-  h += '</div></section>';
-
+  /* 02.12.2026 : section Profil (prénom, poids de corps) retirée à la demande de Maxence ; l'unité passe dans « En séance ». Les données restent stockées. */
   /* ---------- APPARENCE ---------- */
   h += '<section class="m3s-sec m3g"><div class="m3s-lbl">' + L('APPARENCE', 'APPEARANCE') + '</div><div class="m3g-card">';
   h += '<div class="m3g-it"><div class="m3g-t">' + L('Style', 'Style') + '</div>' + m3gSeg('m3skin', sk, [['edito', L('Édito', 'Edito')], ['hud', 'HUD'], ['club', 'Club 78']]) + '</div>';
@@ -4851,6 +4842,7 @@ function vSet(){
   var steps = (isLb() ? [1, 2.5, 5, 10] : [1, 1.25, 2, 2.5, 5]).map(function(v){ return [v, nf(v)]; }), incV = isLb() ? (S.settings.incLb || 5) : inc(), incDbV = isLb() ? (S.settings.incDbLb || 5) : incDb();
   var wm = wakeMode();
   h += '<section class="m3s-sec m3g"><div class="m3s-lbl">' + L('EN SÉANCE', 'IN SESSION') + '</div><div class="m3g-card">';
+  h += '<div class="m3g-it"><div class="m3g-t">' + L('Unité de charge', 'Weight unit') + '</div>' + m3gSeg('unit', uLbl(), [['kg', L('Kilos (kg)', 'Kilograms (kg)')], ['lb', L('Livres (lb)', 'Pounds (lb)')]]) + '</div>';
   h += m3gFold('inc', L('Palier barre, machine, poulie', 'Step · barbell, machine, cable'), nf(incV) + ' ' + uLbl(), m3gSeg('inc', incV, steps));
   h += m3gFold('incdb', L('Palier haltères', 'Step · dumbbells'), nf(incDbV) + ' ' + uLbl(), m3gSeg('incdb', incDbV, steps));
   var dropOn = !S.settings.noDrop;
