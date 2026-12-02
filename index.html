@@ -1489,6 +1489,11 @@ body .fl-free-dur button.on{opacity:1;text-decoration:underline;text-underline-o
 #app:has(> .fl-wrap){padding-bottom:0!important}
 #app > .fl-wrap{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 24px)}
 #app:has(> .fl-cta) > .fl-wrap{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 96px)}
+/* 02.12.2026 : séance en cours — plus d'espace vide en bas (la zone de sécurité iPhone était comptée deux fois) */
+:root:has(#app > .fl-wrap){padding-bottom:0!important}
+#app:not(:has(> .fl-cta)) > .fl-wrap{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 6px)!important}
+#app > .fl-wrap .fl-end{margin-bottom:0!important;padding-bottom:0!important}
+#app > .fl-wrap .m4-abandon{min-height:40px!important}
 /* 06.11.2026 : bandeau de repos de la séance, collé en haut comme sur l'accueil */
 body .restbar.fl-rband{position:fixed!important;top:env(safe-area-inset-top,0px);left:4px;right:4px;width:auto!important;margin:0!important;z-index:40;padding:10px 16px 10px!important;border-radius:16px!important}
 .fl-head h1{margin:0;font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1.1}
