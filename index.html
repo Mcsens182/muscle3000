@@ -1802,7 +1802,18 @@ function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} 
 
 /* ---------- helpers ---------- */
 function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
-function kg(w){ if(w == null || isNaN(w)) return '—'; var t = (Math.round(w*100)/100).toString(); return S.settings.lang === 'en' ? t : t.replace('.', ','); }
+/* 02.12.2026 : unité kg / lb. Les charges restent enregistrées en kg ; on convertit seulement à l'affichage et à la saisie. */
+var LB = 2.20462262;
+function isLb(){ return S.settings.unit === 'lb'; }
+function uLbl(){ return isLb() ? 'lb' : 'kg'; }
+function uLblU(){ return isLb() ? 'LB' : 'KG'; }
+function toU(w){ return w == null || isNaN(w) ? w : isLb() ? Math.round(w * LB * 10) / 10 : w; }
+function fromU(v){ return v == null || isNaN(v) ? v : isLb() ? v / LB : v; }
+function rw(x){ return isLb() ? Math.round(x * 1e4) / 1e4 : Math.round(x * 100) / 100; }
+function nf(w){ if(w == null || isNaN(w)) return '—'; var t = (Math.round(w*100)/100).toString(); return S.settings.lang === 'en' ? t : t.replace('.', ','); }
+/* en livres, une charge qui monte ou descend retombe sur le palier (5 lb, 10 lb…) même si l'historique est en kilos */
+function snapU(w, name){ if(!isLb()) return w; var st = inc(name) * LB; return rw(Math.round(w * LB / st) * st / LB); }
+function kg(w){ if(w == null || isNaN(w)) return '—'; return nf(toU(w)); }
 function num(v){ if(v === '' || v == null) return null; var n = parseFloat(String(v).replace(',', '.')); return isNaN(n) ? null : n; }
 function mmss(sec){ sec = Math.max(0, Math.round(sec)); return Math.floor(sec/60) + ':' + ('0' + sec%60).slice(-2); }
 function restLbl(sec){ var m = Math.floor(sec/60), s = sec%60; return (m ? m + "'" : '') + (s ? ('0'+s).slice(-2) + '"' : (m ? '' : '0"')); }
@@ -1884,8 +1895,8 @@ function seedDemo(){
   S.history = out.concat(S.history).sort(function(a, b){ return a.date - b.date; });
 }
 /* 18.11.2026 : palier propre aux haltères (2 kg par défaut), réglable à part — inc(nom) le choisit selon le matériel */
-function incDb(){ return S.settings.incDb || 2; }
-function inc(n){ return n && eqOf(n) === 'halt' ? incDb() : (S.settings.inc || 2.5); }
+function incDb(){ return isLb() ? (S.settings.incDbLb || 5) / LB : (S.settings.incDb || 2); }
+function inc(n){ return n && eqOf(n) === 'halt' ? incDb() : isLb() ? (S.settings.incLb || 5) / LB : (S.settings.inc || 2.5); }
 
 /* library search: built-in + custom + any name already used in programmes or history */
 function fold(s){ return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim(); }
@@ -2015,10 +2026,10 @@ function suggest(name, k, set){
     return {w:w0, r:g.r + st, trend:'+1'};
   }
   if(set.special) return {w:g.w, r:set.lo, trend:'='};
-  if(g.r >= set.hi) return {w:g.w + inc(name), r:set.lo, trend:'▲'};
+  if(g.r >= set.hi) return {w:snapU(g.w + inc(name), name), r:set.lo, trend:'▲'};
   if(g.r < set.lo){
     var g2 = past[1] && past[1].sets[k];
-    if(g2 && g2.w === g.w && g2.r < set.lo) return {w:Math.max(0, g.w - inc(name)), r:set.lo, trend:'▼'};
+    if(g2 && g2.w === g.w && g2.r < set.lo) return {w:Math.max(0, snapU(g.w - inc(name), name)), r:set.lo, trend:'▼'};
     return {w:g.w, r:set.lo, trend:'='};
   }
   return {w:g.w, r:g.r + 1, trend:'+1'};
@@ -2232,7 +2243,7 @@ function dayKey(t){ var d = new Date(t); d.setHours(0,0,0,0); return d.getTime()
 function weekStartOf(t){ var d = new Date(t); d.setHours(0,0,0,0); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d.getTime(); }
 function prevWeek(ws){ return weekStartOf(ws - WEEKMS + 12 * 3600e3); }
 function sessVol(h){ var v = 0; h.exercises.forEach(function(e){ e.sets.forEach(function(s){ if(!s.warm) v += (s.w || 0) * (s.r || 0); }); }); return v; }
-function fmtT(v){ return v >= 1000 ? kg(Math.round(v / 100) / 10) + ' t' : kg(Math.round(v)) + ' kg'; }
+function fmtT(v){ if(isLb()){ var x = v * LB; return x >= 10000 ? nf(x >= 100000 ? Math.round(x / 1000) : Math.round(x / 100) / 10) + 'k lb' : nf(Math.round(x)) + ' lb'; } return v >= 1000 ? nf(Math.round(v / 100) / 10) + ' t' : nf(Math.round(v)) + (' ' + uLbl() + ''); }
 function computeStats(){
   var now = Date.now(), ws = weekStartOf(now), weeks = [], set = {}, w0 = ws;
   for(var i = 0; i < 8; i++){ weeks.unshift({start:w0, vol:0, n:0}); w0 = prevWeek(w0); }
@@ -2329,7 +2340,7 @@ var DN_IC_NEW = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" w
 function dnReal(){ return S.history.filter(function(h){ return !h.demo; }); }
 function dnWork(h){ var v = 0, n = 0, w = 0, rs = 0, rn = 0; h.exercises.forEach(function(e){ e.sets.forEach(function(s){ if(s.warm){ w++; return; } n++; v += (s.w || 0) * (s.r || 0); if(s.rest){ rs += s.rest; rn++; } }); }); var reps = 0; h.exercises.forEach(function(e){ e.sets.forEach(function(s){ if(!s.warm) reps += s.r || 0; }); }); return {vol:v, n:n, warm:w, reps:reps, rest:rn ? rs / rn : 0}; }
 function dnBest(e){ var b = null; e.sets.forEach(function(s){ if(s.warm) return; var v = score(e.name, s.w, s.r); if(!b || v > b.v) b = {v:v, w:s.w, r:s.r}; }); return b; }
-function dnSet(name, b){ return exType(name) === 'w' ? kg(b.w) + ' kg × ' + b.r : fmtS(name, b.w, b.r); }
+function dnSet(name, b){ return exType(name) === 'w' ? kg(b.w) + (' ' + uLbl() + ' × ') + b.r : fmtS(name, b.w, b.r); }
 function dnWeekStart(t){ var d = new Date(t); d.setHours(0,0,0,0); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d.getTime(); }
 function dnCalc(r){
   var all = dnReal(), hist = all.filter(function(h){ return h.id !== r.id; });
@@ -2439,7 +2450,7 @@ var EQUIV = [
   [42000, 'Airbus A320 à vide', 'Airbus A320 à vide'],
   [130000, 'baleine bleue', 'baleines bleues']
 ];
-function wLabel(w){ return w >= 1000 ? kg(Math.round(w / 100) / 10) + ' t' : w + ' kg'; }
+function wLabel(w){ return fmtT(w); }
 /* pick the object whose weight is closest to the volume, so the count stays near 1 */
 function funFact(vol){
   if(!vol) return null;
@@ -2450,7 +2461,7 @@ function funFact(vol){
   if(n < 1) n = 1;
   var nm = n >= 2 ? best.e[2] : best.e[1];
   if(isEN()){ var en = EQUIV_EN[EQUIV.indexOf(best.e)].split('|'); nm = n >= 2 ? en[1] : en[0]; }
-  return {count:kg(n), name:nm, unit:wLabel(best.e[0]) + (n >= 2 ? (isEN() ? ' each' : ' chacun') : ''), exact:n === Math.round(q)};
+  return {count:nf(n), name:nm, unit:wLabel(best.e[0]) + (n >= 2 ? (isEN() ? ' each' : ' chacun') : ''), exact:n === Math.round(q)};
 }
 function funLine(vol){ var f = funFact(vol); return f ? '≈ ' + f.count + ' ' + f.name.toUpperCase() : ''; }
 function bestSet(r){
@@ -2689,7 +2700,7 @@ function xlsxWorkbook(XL){
   var names = {}; hist.forEach(function(h){ h.exercises.forEach(function(e){ (names[e.name] = names[e.name] || []).push(h); }); });
   Object.keys(names).sort(function(a, b){ return exDisp(a).localeCompare(exDisp(b), EN2 ? 'en' : 'fr'); }).forEach(function(n, i){
     var b = bestFor(n), last = names[n][names[n].length - 1];
-    var r = ws1.addRow([exDisp(n), b.w != null ? kg(b.w) + ' kg × ' + b.r : '—', b.e ? Math.round(b.e) : null, names[n].length, dayOf(last.date)]);
+    var r = ws1.addRow([exDisp(n), b.w != null ? nf(b.w) + ' kg × ' + b.r : '—', b.e ? Math.round(b.e) : null, names[n].length, dayOf(last.date)]);
     r.getCell(5).numFmt = 'dd/mm/yyyy'; r.getCell(3).numFmt = '0';
     r.eachCell({includeEmpty:true}, function(c){ c.border = {bottom:thin}; if(i % 2) c.fill = {type:'pattern', pattern:'solid', fgColor:{argb:ZEB}}; });
     r.getCell(1).font = {bold:true};
@@ -3014,6 +3025,7 @@ var CHANGELOG = [
     {t:'Données', items:['Courbes de progression et mini-graphiques tracés de gauche à droite.','Séries par muscle : la silhouette se colore et les barres se remplissent.','Chiffres des stats qui montent : en douceur en Édito, en défilement façon scanner en HUD, à la manière d\'un tableau mécanique en Club 78.']},
     {t:'Séance', items:['Ouvrir un exercice : la carte se soulève un instant et les séries arrivent l\'une après l\'autre.']},
     {t:'Timer libre', items:['En séance, bouton « ⏱ Timer » en haut à côté du chrono : choisis 0:30, 1:00, 1:30, 2:00, 3:00 ou 5:00, le compte à rebours se lance sans cocher de série.','Écran épuré : l\'anneau habituel du repos, Réduire et Arrêter en haut, −15 / +15 en dessous, et les durées en bas pour relancer d\'un tap.','Réduit, il passe dans le bandeau du haut comme le repos (« TIMER 1:28 »). La dernière durée choisie est retenue.','Le timer libre garde la main : cocher une série pendant qu\'il tourne ne lance pas le repos de la série.']},
+    {t:'Kilos ou livres', items:['Profil › En séance › Unité de charge : choisis kg ou lb. Toute l\'appli suit : séance, clavier, journal, records, bilan, cartes de partage.','En livres, les paliers passent à 5 lb (1, 2,5, 5 ou 10 au choix), la barre à 45 lb et le calcul des disques utilise 45, 35, 25, 10, 5 et 2,5 lb.','Tes séances restent enregistrées de la même façon : tu peux changer d\'unité quand tu veux, rien n\'est perdu.']},
     {t:'Plus légère', items:['Grand ménage : les anciens écrans, le Coach, le mode Sergent et le mode Lisible sont retirés du code. L\'appli pèse environ 150 Ko de moins (−16 %) et s\'ouvre plus vite. Rien ne change à l\'écran ni dans tes données.']},
     {t:'Accueil', items:['Le mot du matin qui s\'ouvrait en plein écran à la première ouverture de la journée est retiré : l\'appli arrive directement sur l\'accueil.']},
     {t:'Réglages', items:['Profil rangé en 4 familles, chacune dans sa carte : Apparence (style, coloris, langue, animations), En séance (paliers de charge, écran allumé, alerte de fin de repos), Mes données (sauvegarde, rappel, restauration, Excel, import CSV) et Aide (nouveautés, tutoriel, accueil).','Fond clair ou sombre : touche le coloris déjà choisi, un petit rond moitié blanc, moitié noir le signale.','Paliers, langue et rappel de sauvegarde : la ligne affiche la valeur, un tap ouvre les choix.','Écran allumé : Toujours, En séance ou Jamais (le téléphone se verrouille selon ses réglages).','Quand la dernière sauvegarde date de plus de 30 jours, un rappel s\'affiche en haut du Profil. « Effacer toutes les données » est rangé tout en bas, à l\'écart.','Animations : un interrupteur pour tout couper. Elles sont aussi coupées si ton téléphone demande moins d\'animations.']}
@@ -3441,7 +3453,7 @@ function m3fChart(past, name){
   pts.forEach(function(x, i){ g += '<circle cx="' + X(i).toFixed(1) + '" cy="' + Y(x.w).toFixed(1) + '" r="' + (i === pts.length - 1 ? 4.5 : 2.6) + '" class="m3f-dot' + (i === pts.length - 1 ? ' last' : '') + '"/>'; });
   g += '<text x="' + P + '" y="' + (H - 6) + '" class="m3f-t">' + fmtDate(f.d) + '</text><text x="' + (W - P) + '" y="' + (H - 6) + '" text-anchor="end" class="m3f-t">' + fmtDate(l.d) + '</text></svg>';
   if(nonW) return '<div class="m3f-chart"><div class="m3f-kpi"><div><small>' + (unit === ' s' ? L('DURÉE MAX', 'TOP TIME') : L('REPS MAX', 'TOP REPS')) + '</small><b>' + l.w + unit + '</b><em class="' + (dw >= 0 ? 'up' : 'down') + '">' + (dw >= 0 ? '+' : '') + dw + unit + '</em></div></div>' + g + '<div class="m3f-leg"><span><i class="w"></i>' + (unit === ' s' ? L('Durée max', 'Top time') : L('Reps max', 'Top reps')) + '</span><span>' + pts.length + L(' séances', ' sessions') + '</span></div></div>';
-  return '<div class="m3f-chart"><div class="m3f-kpi"><div><small>' + L('CHARGE MAX', 'TOP WEIGHT') + '</small><b>' + kg(l.w) + ' kg</b><em class="' + (dw >= 0 ? 'up' : 'down') + '">' + (dw >= 0 ? '+' : '') + kg(dw) + ' kg</em></div><div><small>' + L('1RM ESTIMÉ', 'EST. 1RM') + '</small><b>' + Math.round(l.e) + ' kg</b><em class="' + (de >= 0 ? 'up' : 'down') + '">' + (de >= 0 ? '+' : '') + de + ' kg</em></div></div>' + g +
+  return '<div class="m3f-chart"><div class="m3f-kpi"><div><small>' + L('CHARGE MAX', 'TOP WEIGHT') + '</small><b>' + kg(l.w) + (' ' + uLbl() + '</b><em class="') + (dw >= 0 ? 'up' : 'down') + '">' + (dw >= 0 ? '+' : '') + kg(dw) + (' ' + uLbl() + '</em></div><div><small>') + L('1RM ESTIMÉ', 'EST. 1RM') + '</small><b>' + Math.round(toU(l.e)) + (' ' + uLbl() + '</b><em class="') + (de >= 0 ? 'up' : 'down') + '">' + (de >= 0 ? '+' : '') + Math.round(toU(de)) + (' ' + uLbl() + '</em></div></div>') + g +
     '<div class="m3f-leg"><span><i class="w"></i>' + L('Charge max', 'Top weight') + '</span><span><i class="e"></i>' + L('1RM estimé', 'Est. 1RM') + '</span><span>' + pts.length + L(' séances', ' sessions') + '</span></div></div>';
 }
 function vFiche(name){
@@ -3456,7 +3468,7 @@ function vFiche(name){
   if(cueEx && cueEx.cue) h += '<p class="m3f-cue">' + esc(trText(cueEx.cue)) + '</p>';
   h += '<section class="m3f-sec"><div class="m3s-lbl">' + L('PROGRESSION', 'PROGRESS') + '</div>' + m3fChart(past, name) + '</section>';
   var xt = exType(name);
-  h += '<section class="m3f-stats"><div><small>' + (xt === 'w' ? L('1RM EST.', 'EST. 1RM') : xt === 'time' ? L('DURÉE MAX', 'TOP TIME') : L('REPS MAX', 'TOP REPS')) + '</small><b>' + (xt === 'w' ? (b.e ? Math.round(b.e) : '—') : (b.r != null ? b.r + (xt === 'time' ? ' s' : '') : '—')) + '</b></div><div><small>' + L('MEILLEURE SÉRIE', 'BEST SET') + '</small><b>' + (b.w != null ? fmtS(name, b.w, b.r) : '—') + '</b></div><div><small>' + (xt === 'w' ? L('VOLUME MAX', 'TOP VOLUME') : L('SÉANCES', 'SESSIONS')) + '</small><b>' + (xt === 'w' ? (vmax ? (vmax >= 1000 ? kg(Math.round(vmax / 100) / 10) + ' t' : kg(vmax)) : '—') : past.length) + '</b></div></section>';
+  h += '<section class="m3f-stats"><div><small>' + (xt === 'w' ? L('1RM EST.', 'EST. 1RM') : xt === 'time' ? L('DURÉE MAX', 'TOP TIME') : L('REPS MAX', 'TOP REPS')) + '</small><b>' + (xt === 'w' ? (b.e ? Math.round(toU(b.e)) : '—') : (b.r != null ? b.r + (xt === 'time' ? ' s' : '') : '—')) + '</b></div><div><small>' + L('MEILLEURE SÉRIE', 'BEST SET') + '</small><b>' + (b.w != null ? fmtS(name, b.w, b.r) : '—') + '</b></div><div><small>' + (xt === 'w' ? L('VOLUME MAX', 'TOP VOLUME') : L('SÉANCES', 'SESSIONS')) + '</small><b>' + (xt === 'w' ? (vmax ? fmtT(vmax) : '—') : past.length) + '</b></div></section>';
   h += '<section class="m3f-sec"><div class="m3s-lbl">' + L('DERNIÈRES SÉANCES', 'RECENT SESSIONS') + '</div>' + (past.length ? '<div class="m3f-list">' + past.slice(0, 6).map(function(p){ return '<div><span>' + fmtDate(p.date) + '</span><b>' + p.sets.map(function(x){ return fmtS(name, x.w, x.r); }).join(' · ') + '</b></div>'; }).join('') + '</div>' : '<p class="m3s-note">' + L('Pas encore d\'historique sur cet exercice.', 'No history on this exercise yet.') + '</p>') + '</section>';
   h += m3fSettings(name);
   var orph = orphanNames(name);
@@ -4123,7 +4135,7 @@ document.addEventListener('click', function(ev){
     case 'pushtoggle': m3PushToggle(); return;
     case 'pushtest': m3PushTest(); return;
     case 'restshow': var rb = document.getElementById('rest-band'); if(rb) rb.scrollIntoView({behavior:'smooth', block:'center'}); return;
-    case 'w': j = edIndex(ex); if(j != null){ var s1 = ex.sets[j]; s1.w = Math.max(0, Math.round(((s1.w != null ? s1.w : (s1.sw || 0)) + d * inc(ex.name))*100)/100); s1.trend = null; save(); } break;
+    case 'w': j = edIndex(ex); if(j != null){ var s1 = ex.sets[j]; s1.w = Math.max(0, rw((s1.w != null ? s1.w : (s1.sw || 0)) + d * inc(ex.name))); s1.trend = null; save(); } break;
     case 'r': j = edIndex(ex); if(j != null){ var s2 = ex.sets[j]; s2.r = Math.max(0, (s2.r != null ? s2.r : (s2.sr || 0)) + d * (exType(ex.name) === 'time' ? 5 : 1)); s2.trend = null; save(); } break;
     case 'validate': validate(); return;
     case 'addex': openPicker('session'); return;
@@ -4327,8 +4339,9 @@ document.addEventListener('click', function(ev){
     case 'dayjump': ui.daySheet = +el.getAttribute('data-k'); var pn = document.querySelector('.sheet .pane'); render(); var pn2 = document.querySelector('.sheet .pane'); if(pn2) pn2.scrollTop = 0; return;
     case 'accent': if(!S.settings.accents) S.settings.accents = {}; S.settings.accents[S.settings.theme] = +el.getAttribute('data-i'); save(); break;
     case 'theme': var nt = el.getAttribute('data-t'); if(S.settings.theme === nt){ S.settings.inkAlt = !S.settings.inkAlt; } else { S.settings.theme = nt; S.settings.inkAlt = false; } save(); break;
-    case 'inc': S.settings.inc = parseFloat(el.getAttribute('data-v')); save(); break;
-    case 'incdb': S.settings.incDb = parseFloat(el.getAttribute('data-v')); save(); break;
+    case 'inc': S.settings[isLb() ? 'incLb' : 'inc'] = parseFloat(el.getAttribute('data-v')); save(); break;
+    case 'unit': S.settings.unit = el.getAttribute('data-v') === 'lb' ? 'lb' : 'kg'; save(); toast(isLb() ? L('Charges affichées en livres (lb)', 'Weights shown in pounds (lb)') : L('Charges affichées en kilos (kg)', 'Weights shown in kilograms (kg)')); break;
+    case 'incdb': S.settings[isLb() ? 'incDbLb' : 'incDb'] = parseFloat(el.getAttribute('data-v')); save(); break;
     case 'bknow': m3Backup(); return;
     case 'bklater': ui.bkLater = true; break;
     case 'bkevery': S.settings.bkEvery = +el.getAttribute('data-v'); save(); break;
@@ -4401,7 +4414,7 @@ document.addEventListener('change', function(ev){
   var ex = cur(), j = selIndex(ex);
   if(f === 'note'){ ex.note = ev.target.value; save(); return; }
   if(j == null) return;
-  if(f === 'w'){ ex.sets[j].w = num(ev.target.value); ex.sets[j].trend = null; }
+  if(f === 'w'){ var nw0 = num(ev.target.value); ex.sets[j].w = nw0 == null ? null : rw(fromU(nw0)); ex.sets[j].trend = null; }
   if(f === 'r'){ var v = num(ev.target.value); ex.sets[j].r = v == null ? null : Math.round(v); ex.sets[j].trend = null; }
   save(); render();
 });
@@ -4522,7 +4535,7 @@ function vEx(){
     else if(!s.warm && j===ex.sets.length-1 && (next || freeSession())) h+=gapRow(ex,j,true);
   });
   h+='</section>';
-  if(sj!=null){var ss=ex.sets[sj];h+='<section class="m3-input"><div><label>'+L('CHARGE','WEIGHT')+'</label><div class="m3-step"><button data-a="w" data-d="-1">−</button><input id="in-w" data-f="w" readonly data-pad="w" inputmode="none" value="'+(ss.w!=null?kg(ss.w):'')+'" placeholder="'+(ss.sw!=null?kg(ss.sw):'—')+'"><button data-a="w" data-d="1">+</button></div><small>KG</small></div><div><label>'+L('RÉPÉTITIONS','REPS')+'</label><div class="m3-step"><button data-a="r" data-d="-1">−</button><input id="in-r" data-f="r" readonly data-pad="r" inputmode="none" value="'+(ss.r!=null?ss.r:'')+'" placeholder="'+(ss.sr!=null?ss.sr:'—')+'"><button data-a="r" data-d="1">+</button></div><small>REPS</small></div></section>';
+  if(sj!=null){var ss=ex.sets[sj];h+='<section class="m3-input"><div><label>'+L('CHARGE','WEIGHT')+'</label><div class="m3-step"><button data-a="w" data-d="-1">−</button><input id="in-w" data-f="w" readonly data-pad="w" inputmode="none" value="'+(ss.w!=null?kg(ss.w):'')+'" placeholder="'+(ss.sw!=null?kg(ss.sw):'—')+('"><button data-a="w" data-d="1">+</button></div><small>' + uLblU() + '</small></div><div><label>')+L('RÉPÉTITIONS','REPS')+'</label><div class="m3-step"><button data-a="r" data-d="-1">−</button><input id="in-r" data-f="r" readonly data-pad="r" inputmode="none" value="'+(ss.r!=null?ss.r:'')+'" placeholder="'+(ss.sr!=null?ss.sr:'—')+'"><button data-a="r" data-d="1">+</button></div><small>REPS</small></div></section>';
     h+='<button class="m3-validate" data-a="validate">'+L('VALIDER LA SÉRIE','LOG SET')+' <span>→</span></button>';
   }
   h+='<div class="m3-work-tools"><button data-a="addset">'+L('+ SÉRIE','+ SET')+'</button><button data-a="addwarm">'+L('+ ÉCHAUF','+ WARM-UP')+'</button><button data-a="autowarm">'+L('⚡ AUTO','⚡ AUTO')+'</button><button data-a="restadj" data-d="-15">−15s</button><button data-a="restadj" data-d="15">+15s</button></div>';
@@ -4647,11 +4660,12 @@ function vSet(){
   h += '</div></section>';
 
   /* ---------- EN SÉANCE ---------- */
-  var steps = [1, 1.25, 2, 2.5, 5].map(function(v){ return [v, kg(v)]; });
+  var steps = (isLb() ? [1, 2.5, 5, 10] : [1, 1.25, 2, 2.5, 5]).map(function(v){ return [v, nf(v)]; }), incV = isLb() ? (S.settings.incLb || 5) : inc(), incDbV = isLb() ? (S.settings.incDbLb || 5) : incDb();
   var wm = wakeMode();
   h += '<section class="m3s-sec m3g"><div class="m3s-lbl">' + L('EN SÉANCE', 'IN SESSION') + '</div><div class="m3g-card">';
-  h += m3gFold('inc', L('Palier barre, machine, poulie', 'Step · barbell, machine, cable'), kg(inc()) + ' kg', m3gSeg('inc', inc(), steps));
-  h += m3gFold('incdb', L('Palier haltères', 'Step · dumbbells'), kg(incDb()) + ' kg', m3gSeg('incdb', incDb(), steps));
+  h += '<div class="m3g-it"><div class="m3g-t">' + L('Unité de charge', 'Weight unit') + '</div>' + m3gSeg('unit', uLbl(), [['kg', L('Kilos (kg)', 'Kilograms (kg)')], ['lb', L('Livres (lb)', 'Pounds (lb)')]]) + '</div>';
+  h += m3gFold('inc', L('Palier barre, machine, poulie', 'Step · barbell, machine, cable'), nf(incV) + ' ' + uLbl(), m3gSeg('inc', incV, steps));
+  h += m3gFold('incdb', L('Palier haltères', 'Step · dumbbells'), nf(incDbV) + ' ' + uLbl(), m3gSeg('incdb', incDbV, steps));
   h += '<div class="m3g-it"><div class="m3g-t">' + L('Écran allumé', 'Screen stays on') + '</div>' + m3gSeg('wakemode', wm, [['on', L('Toujours', 'Always')], ['session', L('En séance', 'In session')], ['auto', L('Jamais', 'Never')]]) +
     '<p class="m3s-note">' + (wm === 'on' ? L('L\'écran reste allumé tant que l\'appli est ouverte.', 'The screen stays on while the app is open.') : wm === 'session' ? L('L\'écran reste allumé pendant une séance, et se verrouille normalement le reste du temps.', 'The screen stays on during a session and locks normally the rest of the time.') : L('Le téléphone se verrouille selon ses propres réglages, même en séance.', 'Your phone locks with its own settings, even during a session.')) + '</p></div>';
   h += m3PushRow(true);
@@ -4743,7 +4757,7 @@ function m3wList(){
 }
 function m3wDef(k){ return M3W.filter(function(x){ return x.k === k; })[0] || null; }
 function m3wSets(h){ var n = 0; h.exercises.forEach(function(e){ e.sets.forEach(function(s){ if(!s.warm) n++; }); }); return n; }
-function m3wHours(sec){ var hh = sec / 3600; return kg(hh < 10 ? Math.round(hh * 10) / 10 : Math.round(hh)) + ' h'; }
+function m3wHours(sec){ var hh = sec / 3600; return nf(hh < 10 ? Math.round(hh * 10) / 10 : Math.round(hh)) + ' h'; }
 
 /* everything the widgets need, computed once per render */
 function m3wCtx(st){
@@ -4839,10 +4853,10 @@ function m3wBody(k, z, c){
     if(S_) return {l:lbl, m:f(cur), s:sub};
     if(M_) return {l:lbl, m:f(cur), s:dw ? dw + L(' vs sem. dernière', ' vs last week') : sub, x:m3wBars(vals)};
     return {l:lbl, m:f(cur), s:sub + (dw ? ' · ' + dw : ''), x:m3wBars(vals) + m3wEnds(ago8, thisWk) +
-      m3wRows([[L('Moyenne par semaine', 'Weekly average'), isVol ? fmtT(avg) : kg(Math.round(avg * 10) / 10)], [L('Meilleure semaine', 'Best week'), f(vals[bi]) + ' · ' + fmtDate(st.weeks[bi].start)]])};
+      m3wRows([[L('Moyenne par semaine', 'Weekly average'), isVol ? fmtT(avg) : nf(Math.round(avg * 10) / 10)], [L('Meilleure semaine', 'Best week'), f(vals[bi]) + ' · ' + fmtDate(st.weeks[bi].start)]])};
   }
   if(k === 'total'){
-    var perW = H.length ? H.length / Math.max(1, (Date.now() - H[0].date) / WEEKMS) : 0, pw = perW ? kg(Math.round(perW * 10) / 10) : '—';
+    var perW = H.length ? H.length / Math.max(1, (Date.now() - H[0].date) / WEEKMS) : 0, pw = perW ? nf(Math.round(perW * 10) / 10) : '—';
     if(S_) return {l:L('SÉANCES', 'SESSIONS'), m:String(st.total), s:L('depuis le début', 'since day one')};
     if(M_) return {l:L('SÉANCES', 'SESSIONS'), m:String(st.total), s:L('depuis le début', 'since day one'), x:m3wRows([[L('Ce mois-ci', 'This month'), c.month.length], [L('Cette semaine', 'This week'), st.thisN], [L('Par semaine', 'Per week'), pw]])};
     return {l:L('SÉANCES', 'SESSIONS'), m:String(st.total), s:H.length ? L('depuis le ', 'since ') + fmtDate(H[0].date) : '', x:m3wBars(st.weeks.map(function(w){ return w.n; })) + m3wLbls(st.weeks.map(function(w){ return String(w.n); })) + m3wEnds(ago8, thisWk) +
@@ -4905,8 +4919,8 @@ function m3wBody(k, z, c){
     var g = function(t){ return '+' + Math.round(t.g * 100) + ' %'; };
     if(S_) return {l:'PROGRESSION', m:g(t0), s:esc(exDisp(t0.n))};
     if(M_) return {l:'PROGRESSION', m:g(t0), s:esc(exDisp(t0.n)), x:m3wRows(st.top.map(function(t){ return [esc(exDisp(t.n)), g(t)]; }))};
-    return {l:L('PROGRESSION · 6 SEMAINES', 'PROGRESS · 6 WEEKS'), m:g(t0), s:esc(exDisp(t0.n)) + ' · ' + Math.round(t0.first) + ' → ' + Math.round(t0.last) + ' kg',
-      x:'<div class="m3w-rows m3w-sprows">' + st.top.map(function(t){ return '<div><span>' + esc(exDisp(t.n)) + '<em>' + Math.round(t.first) + ' → ' + Math.round(t.last) + ' kg</em></span>' + m3wSpark(t.pts) + '<b>' + g(t) + '</b></div>'; }).join('') + '</div><div class="m3w-foot">' + L('1RM estimé', 'Estimated 1RM') + '</div>'};
+    return {l:L('PROGRESSION · 6 SEMAINES', 'PROGRESS · 6 WEEKS'), m:g(t0), s:esc(exDisp(t0.n)) + ' · ' + Math.round(toU(t0.first)) + ' → ' + Math.round(toU(t0.last)) + (' ' + uLbl() + ''),
+      x:'<div class="m3w-rows m3w-sprows">' + st.top.map(function(t){ return '<div><span>' + esc(exDisp(t.n)) + '<em>' + Math.round(toU(t.first)) + ' → ' + Math.round(toU(t.last)) + (' ' + uLbl() + '</em></span>') + m3wSpark(t.pts) + '<b>' + g(t) + '</b></div>'; }).join('') + '</div><div class="m3w-foot">' + L('1RM estimé', 'Estimated 1RM') + '</div>'};
   }
   if(k === 'time'){
     var avgD = H.length ? c.dur / H.length : 0, mt2 = 0; c.month.forEach(function(h){ mt2 += h.dur || 0; });
@@ -5618,7 +5632,7 @@ function vFocus(){
     /* la série qu'on vient de valider se corrige ici, sans arrêter le repos */
     if(ui.fixLast && rs){
       h += '<div class="fx-fix"><span>' + fxSetLabel(rex, ri.r.set).split(' · ')[0] + ' · ' + esc(exDisp(rex.name)).toUpperCase() + '</span>';
-      h += fxFixRow('w', wLab(rex.name), kg(rs.w || 0) + ' kg') + fxFixRow('r', rt === 'time' ? L('DURÉE', 'TIME') : 'REPS', rs.r + (rt === 'time' ? ' s' : ''));
+      h += fxFixRow('w', wLab(rex.name), kg(rs.w || 0) + (' ' + uLbl() + '')) + fxFixRow('r', rt === 'time' ? L('DURÉE', 'TIME') : 'REPS', rs.r + (rt === 'time' ? ' s' : ''));
       h += '<button class="fx-fix-ok" data-a="fixok">' + L('C\'est corrigé', 'Done') + '</button></div>';
     } else {
       h += '<button class="fx-rest-done" data-a="fixlast"><i aria-hidden="true">✓</i><span>' + (rs ? fxSetLabel(rex, ri.r.set).split(' · ')[0] + L(' validée · ', ' logged · ') + '<b>' + fmtS(rex.name, rs.w, rs.r) + '</b>' : L('Série validée', 'Set logged')) + '</span><em>' + L('Corriger', 'Fix') + '</em></button>';
@@ -5642,14 +5656,14 @@ function vFocus(){
     return h + fxFoot(a, ex, sj);
   }
   var s = ex.sets[sj], last = fxLast(ex, sj), wv = s.w != null ? s.w : s.sw, pi = ssPartner(i);
-  var hint = s.w == null && s.sw != null && s.trend ? ({'▲':L('+' + kg(inc(ex.name)) + ' kg proposé', '+' + kg(inc(ex.name)) + ' kg suggested'), '+1':(xt === 'time' ? L('+5 s proposées', '+5 s suggested') : L('+1 rep proposée', '+1 rep suggested')), '▼':L('charge allégée', 'lighter weight'), '=':L('même charge', 'same weight')})[s.trend] || '' : (s.w == null && s.sw != null ? L('proposé', 'suggested') : '');
+  var hint = s.w == null && s.sw != null && s.trend ? ({'▲':L('+' + kg(inc(ex.name)) + (' ' + uLbl() + ' proposé'), '+' + kg(inc(ex.name)) + (' ' + uLbl() + ' suggested')), '+1':(xt === 'time' ? L('+5 s proposées', '+5 s suggested') : L('+1 rep proposée', '+1 rep suggested')), '▼':L('charge allégée', 'lighter weight'), '=':L('même charge', 'same weight')})[s.trend] || '' : (s.w == null && s.sw != null ? L('proposé', 'suggested') : '');
   var eye = (s.redo ? L('CORRECTION · ', 'FIXING · ') : '') + (pi != null ? 'SUPERSET ' + (pi > i ? 'A' : 'B') + ' · ' : '') + fxSetLabel(ex, sj) + (xt === 'time' ? ' s' : '');
   h += '<div class="fx-title"><div><span class="m3-eyebrow fx-eye">' + eye + '</span><h1>' + esc(exDisp(ex.name)) + '</h1></div><div class="fx-tbtns"><button class="fx-info" data-a="repl" aria-label="' + L('Remplacer l\'exercice', 'Replace the exercise') + '">⇄</button><button class="fx-info" data-a="fiche" data-n="' + esc(ex.name) + '" aria-label="' + L('Ouvrir la fiche', 'Open the info') + '">i</button></div></div>';
   h += '<input class="fx-note fx-note-top" data-f="note" value="' + esc(ex.note || '') + '" placeholder="' + L('+ Ajouter une note', '+ Add a note') + '" aria-label="' + L('Note sur l\'exercice', 'Exercise note') + '" autocomplete="off">';
   h += fxDots(ex, sj) + fxPrev(ex, sj);
   if(ri && ri.over) h += '<div class="fx-over">' + L('Repos terminé · ', 'Rest done · ') + '<b id="t-over">+' + mmss(-ri.left) + '</b></div>';
   h += '<section class="fx-card">';
-  h += '<div class="fx-row"><button class="fx-pm" data-a="w" data-d="-1" aria-label="' + L('Moins ', 'Minus ') + kg(inc(ex.name)) + ' kg">−</button><label class="fx-val"><span>' + wLab(ex.name) + '</span><input id="in-w" data-f="w" readonly data-pad="w" inputmode="none" value="' + (s.w != null ? kg(s.w) : '') + '" placeholder="' + (s.sw != null ? kg(s.sw) : xt !== 'w' ? '0' : '—') + '" class="' + (s.w == null ? 'sug' : '') + '"><small class="' + (hint ? 'hint' : '') + '">' + (hint || 'kg') + '</small></label><button class="fx-pm" data-a="w" data-d="1" aria-label="' + L('Plus ', 'Plus ') + kg(inc(ex.name)) + ' kg">+</button></div>';
+  h += '<div class="fx-row"><button class="fx-pm" data-a="w" data-d="-1" aria-label="' + L('Moins ', 'Minus ') + kg(inc(ex.name)) + (' ' + uLbl() + '">−</button><label class="fx-val"><span>') + wLab(ex.name) + '</span><input id="in-w" data-f="w" readonly data-pad="w" inputmode="none" value="' + (s.w != null ? kg(s.w) : '') + '" placeholder="' + (s.sw != null ? kg(s.sw) : xt !== 'w' ? '0' : '—') + '" class="' + (s.w == null ? 'sug' : '') + '"><small class="' + (hint ? 'hint' : '') + '">' + (hint || uLbl()) + '</small></label><button class="fx-pm" data-a="w" data-d="1" aria-label="' + L('Plus ', 'Plus ') + kg(inc(ex.name)) + (' ' + uLbl() + '">+</button></div>');
   h += '<div class="fx-sep"></div>';
   h += '<div class="fx-row"><button class="fx-pm" data-a="r" data-d="-1" aria-label="' + (xt === 'time' ? L('5 secondes de moins', '5 seconds less') : L('Une rep de moins', 'One rep less')) + '">−</button><label class="fx-val"><span>' + rLab(ex.name) + '</span><input id="in-r" data-f="r" readonly data-pad="r" inputmode="none" value="' + (s.r != null ? s.r : '') + '" placeholder="' + (s.sr != null ? s.sr : '—') + '" class="' + (s.r == null ? 'sug' : '') + '"><small>' + (xt === 'time' ? L('secondes', 'seconds') : 'reps') + '</small></label><button class="fx-pm" data-a="r" data-d="1" aria-label="' + (xt === 'time' ? L('5 secondes de plus', '5 seconds more') : L('Une rep de plus', 'One rep more')) + '">+</button></div>';
   h += '</section>';
@@ -5699,19 +5713,19 @@ function score(name, w, r){
 function fmtS(name, w, r){
   var t = exType(name), rr = r == null ? '—' : r;
   if(t === 'w') return kg(w) + '×' + rr;
-  if(t === 'time') return (w ? '+' + kg(w) + ' kg · ' : '') + rr + ' s';
+  if(t === 'time') return (w ? '+' + kg(w) + (' ' + uLbl() + ' · ') : '') + rr + ' s';
   return w ? '+' + kg(w) + '×' + rr : rr + ' reps';
 }
 function tgtTxt(name, w, lo, hi){
   var t = exType(name), rg = lo + (hi !== lo ? '–' + hi : '');
-  if(t === 'w') return (w != null ? kg(w) + ' kg × ' : '') + rg;
-  return (w ? '+' + kg(w) + ' kg · ' : '') + rg + (t === 'time' ? ' s' : ' reps');
+  if(t === 'w') return (w != null ? kg(w) + (' ' + uLbl() + ' × ') : '') + rg;
+  return (w ? '+' + kg(w) + (' ' + uLbl() + ' · ') : '') + rg + (t === 'time' ? ' s' : ' reps');
 }
 function wLab(name){ return exType(name) === 'w' ? L('CHARGE', 'WEIGHT') : L('LEST', 'EXTRA'); }
 function rLab(name){ return exType(name) === 'time' ? L('DURÉE', 'TIME') : L('RÉPÉTITIONS', 'REPS'); }
 
 /* ---------- barre et disques ---------- */
-function barW(){ return S.settings.barW || 20; }
+function barW(){ return isLb() ? (S.settings.barWLb || 45) : (S.settings.barW || 20); }
 function barOn(name){
   var v = m3map('exBar')[fold(name)]; if(typeof v === 'boolean') return v;
   var n = fold(name);
@@ -5720,12 +5734,12 @@ function barOn(name){
 }
 function platesTxt(name, W){
   if(!W || !barOn(name)) return '';
-  var bar = barW();
-  if(W < bar) return L('Moins que la barre seule (', 'Less than the empty bar (') + bar + ' kg)';
-  if(Math.abs(W - bar) < .01) return L('Barre seule · ', 'Empty bar · ') + bar + ' kg';
+  var bar = barW(); W = toU(W);
+  if(W < bar) return L('Moins que la barre seule (', 'Less than the empty bar (') + bar + (' ' + uLbl() + ')');
+  if(Math.abs(W - bar) < .01) return L('Barre seule · ', 'Empty bar · ') + bar + (' ' + uLbl() + '');
   var side = (W - bar) / 2, out = [];
-  [20, 10, 5, 2.5, 1.25].forEach(function(p){ while(side >= p - 1e-6){ out.push(p); side -= p; } });
-  return L('Par côté : ', 'Per side: ') + out.map(kg).join(' + ') + (side > .01 ? ' (≈)' : '') + L(' · barre ', ' · bar ') + bar + ' kg';
+  (isLb() ? [45, 35, 25, 10, 5, 2.5] : [20, 10, 5, 2.5, 1.25]).forEach(function(p){ while(side >= p - 0.05){ out.push(p); side -= p; } });
+  return L('Par côté : ', 'Per side: ') + out.map(nf).join(' + ') + (side > (isLb() ? .05 : .01) ? ' (≈)' : '') + L(' · barre ', ' · bar ') + bar + (' ' + uLbl() + '');
 }
 
 /* ---------- échauffement automatique ---------- */
@@ -5828,13 +5842,13 @@ function doReplace(name){
 function vPad(){
   var p = ui.pad, ex = cur(); if(!ex){ ui.pad = null; return ''; }
   var xt = exType(ex.name), isW = p.f === 'w', j = edIndex(ex), s = j != null ? ex.sets[j] : null;
-  var title = isW ? wLab(ex.name) : rLab(ex.name), unit = isW ? 'kg' : (xt === 'time' ? 's' : 'reps');
+  var title = isW ? wLab(ex.name) : rLab(ex.name), unit = isW ? uLbl() : (xt === 'time' ? 's' : 'reps');
   var ph = s ? (isW ? (s.w != null ? kg(s.w) : s.sw != null ? kg(s.sw) : (xt !== 'w' ? '0' : '')) : (s.r != null ? String(s.r) : s.sr != null ? String(s.sr) : '')) : '';
   var shown = p.v !== '' ? p.v : ph;
   var h = '<div class="pane m3pad" role="dialog" aria-label="' + esc(title) + '"><div class="m3f-grab"></div>';
   h += '<div class="m3pad-top"><span class="m3-eyebrow">' + esc(title) + ' · ' + esc(exDisp(ex.name)).toUpperCase() + '</span><button class="m3f-x" data-a="closesheet" aria-label="' + L('Fermer', 'Close') + '">✕</button></div>';
   h += '<div class="m3pad-val' + (p.v === '' ? ' sug' : '') + '"><b>' + esc(shown || '0') + '</b><small>' + unit + '</small></div>';
-  if(isW && xt === 'w' && barOn(ex.name)) h += '<p class="m3pad-plates">' + (platesTxt(ex.name, num(shown)) || '&nbsp;') + '</p>';
+  if(isW && xt === 'w' && barOn(ex.name)) h += '<p class="m3pad-plates">' + (platesTxt(ex.name, fromU(num(shown))) || '&nbsp;') + '</p>';
   var keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', isW ? (isEN() ? '.' : ',') : '', '0', '⌫'];
   h += '<div class="m3pad-keys">' + keys.map(function(k){ return k ? '<button data-a="padk" data-k="' + k + '"' + (k === '⌫' ? ' aria-label="' + L('Effacer', 'Delete') + '"' : '') + '>' + k + '</button>' : '<span></span>'; }).join('') + '</div>';
   return h + '<button class="m3pad-ok" data-a="padok">' + L('OK', 'OK') + '</button></div>';
@@ -5850,7 +5864,7 @@ function padOk(){
   var p = ui.pad, ex = cur(), j = ex ? edIndex(ex) : null; ui.pad = null;
   if(j == null || p.v === '') return;
   var s = ex.sets[j], n = num(p.v); if(n == null) return;
-  if(p.f === 'w') s.w = Math.round(n * 100) / 100; else s.r = Math.round(n);
+  if(p.f === 'w') s.w = rw(fromU(n)); else s.r = Math.round(n);
   s.trend = null; save();
 }
 
@@ -5863,7 +5877,7 @@ function kbApply(){
   var s = t.s, f = p.f;
   if(p.orig === undefined) p.orig = s[f];
   if(p.v === ''){ s[f] = p.orig; }
-  else { var n = num(p.v); if(n == null) return; s[f] = f === 'w' ? Math.round(n * 100) / 100 : Math.round(n); }
+  else { var n = num(p.v); if(n == null) return; s[f] = f === 'w' ? rw(fromU(n)) : Math.round(n); }
   s.trend = null; save();
 }
 function kbOnCls(f){ return ui.pad && kbOn() && ui.pad.f === f ? ' kb' : ''; }
@@ -5872,12 +5886,12 @@ function vKb(){
   var p = ui.pad, t = kbSet(); if(!t){ ui.pad = null; return ''; }
   var ex = t.ex, xt = exType(ex.name), isW = p.f === 'w';
   var h = '<div class="fl-kb" role="group" aria-label="' + L('Clavier numérique', 'Number pad') + '"><div class="fl-kb-top">';
-  h += '<button class="fl-kb-f' + (isW ? ' on' : '') + '" data-a="kbf" data-f="w">' + (xt === 'w' ? 'KG' : L('LEST', 'EXTRA')) + '</button>';
+  h += '<button class="fl-kb-f' + (isW ? ' on' : '') + '" data-a="kbf" data-f="w">' + (xt === 'w' ? uLblU() : L('LEST', 'EXTRA')) + '</button>';
   h += '<button class="fl-kb-f' + (!isW ? ' on' : '') + '" data-a="kbf" data-f="r">' + (xt === 'time' ? L('SEC', 'SEC') : 'REPS') + '</button>';
   h += '<button class="fl-kb-hide" data-a="kbhide" aria-label="' + L('Masquer le clavier', 'Hide the keypad') + '">' + L('Masquer', 'Hide') + ' <span aria-hidden="true">⌄</span></button></div>';
   var keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', isW ? (isEN() ? '.' : ',') : '', '0', '⌫'];
   /* 18.11.2026 : grands + et − à droite des chiffres (même pas que les −/+ de la série, appui long = défilement) */
-  var fa = isW ? 'w' : 'r', stp = isW ? kg(inc(ex.name)) : (xt === 'time' ? '5' : '1'), un = isW ? ' kg' : (xt === 'time' ? ' s' : '');
+  var fa = isW ? 'w' : 'r', stp = isW ? kg(inc(ex.name)) : (xt === 'time' ? '5' : '1'), un = isW ? (' ' + uLbl() + '') : (xt === 'time' ? ' s' : '');
   var pm = function(d){ return '<button class="fl-kb-pm" data-a="' + fa + '" data-d="' + d + '" data-kb="1" aria-label="' + (d > 0 ? L('Plus ', 'Plus ') : L('Moins ', 'Minus ')) + stp + un + '">' + (d > 0 ? '+' : '−') + '<small>' + stp + '</small></button>'; };
   h += '<div class="fl-kb-keys pm">' + keys.map(function(k, n){ var b = k ? '<button data-a="padk" data-k="' + k + '"' + (k === '⌫' ? ' aria-label="' + L('Effacer', 'Delete') + '"' : '') + '>' + k + '</button>' : '<span></span>'; return b + (n === 2 ? pm(1) : n === 8 ? pm(-1) : ''); }).join('') + '</div>';
   return h + '</div>';
@@ -5894,7 +5908,7 @@ var lp = null;
 function stepVal(a, d){
   var ex = cur(), j = ex ? edIndex(ex) : null; if(j == null) return;
   var s = ex.sets[j];
-  if(a === 'w'){ s.w = Math.max(0, Math.round(((s.w != null ? s.w : (s.sw || 0)) + d * inc(ex.name)) * 100) / 100); var iw = document.getElementById('in-w'); if(iw){ iw.value = kg(s.w); iw.classList.remove('sug'); } var iw2 = document.getElementById('in-w2'); if(iw2){ var xw = exType(ex.name); iw2.innerHTML = (xw === 'w' ? kg(s.w) : (s.w ? '+' + kg(s.w) : '0')) + '<i>kg</i>'; iw2.className = ''; } }
+  if(a === 'w'){ s.w = Math.max(0, rw((s.w != null ? s.w : (s.sw || 0)) + d * inc(ex.name))); var iw = document.getElementById('in-w'); if(iw){ iw.value = kg(s.w); iw.classList.remove('sug'); } var iw2 = document.getElementById('in-w2'); if(iw2){ var xw = exType(ex.name); iw2.innerHTML = (xw === 'w' ? kg(s.w) : (s.w ? '+' + kg(s.w) : '0')) + ('<i>' + uLbl() + '</i>'); iw2.className = ''; } }
   else { s.r = Math.max(0, (s.r != null ? s.r : (s.sr || 0)) + d * (exType(ex.name) === 'time' ? 5 : 1)); var ir = document.getElementById('in-r'); if(ir){ ir.value = s.r; ir.classList.remove('sug'); } var ir2 = document.getElementById('in-r2'); if(ir2){ ir2.innerHTML = s.r + (exType(ex.name) === 'time' ? '<i>s</i>' : ''); ir2.className = ''; } }
   s.trend = null;
 }
@@ -5964,7 +5978,7 @@ function histEditor(s){
   s.exercises.forEach(function(e, ei){
     var xt = exType(e.name), k = 0, ea = at + ' data-e="' + ei + '"';
     h += '<div class="m3he-ex"><div class="m3he-exh"><b>' + esc(exDisp(e.name)) + '</b><button data-a="hexdel"' + ea + '>' + L('Retirer', 'Remove') + '</button></div>';
-    h += '<div class="m3he-row m3he-lbl"><span></span><small>' + (xt === 'w' ? 'KG' : L('LEST (KG)', 'EXTRA (KG)')) + '</small><small>' + (xt === 'time' ? L('SECONDES', 'SECONDS') : 'REPS') + '</small><span></span></div>';
+    h += '<div class="m3he-row m3he-lbl"><span></span><small>' + (xt === 'w' ? uLblU() : L(('LEST (' + uLblU() + ')'), ('EXTRA (' + uLblU() + ')'))) + '</small><small>' + (xt === 'time' ? L('SECONDES', 'SECONDS') : 'REPS') + '</small><span></span></div>';
     e.sets.forEach(function(x, si){
       var sa = ea + ' data-s="' + si + '"';
       h += '<div class="m3he-row"><button class="m3he-tag' + (x.warm ? ' warm' : '') + '" data-a="hwarm"' + sa + ' aria-label="' + L('Échauffement ou série de travail', 'Warm-up or work set') + '">' + (x.warm ? 'W' : ++k) + '</button><input class="field" inputmode="decimal" data-he="w"' + sa + ' value="' + (x.w != null ? kg(x.w) : '') + '" placeholder="' + (xt === 'w' ? '—' : '0') + '" aria-label="' + (xt === 'w' ? L('Charge', 'Weight') : L('Lest', 'Extra weight')) + '"><input class="field" inputmode="numeric" data-he="r"' + sa + ' value="' + (x.r != null ? x.r : '') + '" placeholder="—" aria-label="' + (xt === 'time' ? L('Secondes', 'Seconds') : 'Reps') + '"><button class="m3he-x" data-a="hsdel"' + sa + ' aria-label="' + L('Supprimer la série', 'Delete set') + '">✕</button></div>';
@@ -6002,7 +6016,7 @@ document.addEventListener('change', function(ev){
   else if(f === 'dur'){ var mn = num(v); if(mn != null && mn > 0) rec.dur = Math.round(mn * 60); }
   else {
     var e = rec.exercises[+ev.target.getAttribute('data-e')], x = e && e.sets[+ev.target.getAttribute('data-s')]; if(!x) return;
-    var nv = num(v); if(f === 'w') x.w = nv == null ? null : Math.max(0, nv); else x.r = nv == null ? null : Math.max(0, Math.round(nv));
+    var nv = num(v); if(f === 'w') x.w = nv == null ? null : Math.max(0, rw(fromU(nv))); else x.r = nv == null ? null : Math.max(0, Math.round(nv));
   }
   recomputePRs(); save();
   if(f === 'date') render();
@@ -6073,7 +6087,7 @@ function m3fSettings(name){
   h += '<p class="m3s-note">' + (t === 'w' ? L('Charge × reps. En haut de la fourchette, la progression ajoute du poids.', 'Weight × reps. At the top of the range, progression adds weight.') : t === 'bw' ? L('Au poids du corps, avec un lest si tu veux. La progression ajoute des reps, jamais de poids d\'office. Les records comptent le lest, puis les reps.', 'Bodyweight, with extra weight if you like. Progression adds reps, never weight on its own. Records count the extra weight, then reps.') : L('En secondes, avec un lest si tu veux. La progression ajoute 5 s à chaque fois que tu tiens la durée visée.', 'In seconds, with extra weight if you like. Progression adds 5 s each time you hold the target.')) + '</p>';
   if(t === 'w'){
     h += '<div class="m3s-list">' + sw('exbar', L('Calcul des disques', 'Plate calculator'), L('Les disques à mettre de chaque côté de la barre, sous la charge', 'The plates to load on each side, under the weight'), barOn(name)) + sw('exwarm', L('Échauffement automatique', 'Automatic warm-up'), L('Une montée en charge avant la première série, à chaque séance', 'A ramp-up before the first set, every session'), autoWarmOn(name)) + '</div>';
-    if(barOn(name)) h += '<div class="m3-seg" role="group" aria-label="' + L('Poids de la barre', 'Bar weight') + '" style="margin-top:10px">' + [20, 15, 10].map(function(v){ return '<button class="' + (barW() === v ? 'on' : '') + '" data-a="barw" data-v="' + v + '">' + L('Barre ', 'Bar ') + v + ' kg</button>'; }).join('') + '</div>';
+    if(barOn(name)) h += '<div class="m3-seg" role="group" aria-label="' + L('Poids de la barre', 'Bar weight') + '" style="margin-top:10px">' + (isLb() ? [45, 35, 15] : [20, 15, 10]).map(function(v){ return '<button class="' + (barW() === v ? 'on' : '') + '" data-a="barw" data-v="' + v + '">' + L('Barre ', 'Bar ') + v + (' ' + uLbl() + '</button>'); }).join('') + '</div>';
   }
   return h + '</section>';
 }
@@ -6129,7 +6143,7 @@ document.addEventListener('click', function(ev){
     case 'fixok': ui.fixLast = false; toast(L('Série corrigée', 'Set corrected')); return stop();
     case 'fxw': case 'fxr':
       rr = S.active && S.active.rest; s = rr && S.active.exercises[rr.ex] && S.active.exercises[rr.ex].sets[rr.set]; if(!s) return stop();
-      if(a === 'fxw') s.w = Math.max(0, Math.round(((s.w || 0) + d * inc(S.active.exercises[rr.ex].name)) * 100) / 100);
+      if(a === 'fxw') s.w = Math.max(0, rw((s.w || 0) + d * inc(S.active.exercises[rr.ex].name)));
       else s.r = Math.max(0, (s.r || 0) + d * (exType(S.active.exercises[rr.ex].name) === 'time' ? 5 : 1));
       save(); return stop();
     case 'repl': if(!S.active) return; ui.picker = {ctx:'replace'}; ui.pickQ = ''; ui.sheet = null; return stop();
@@ -6142,7 +6156,7 @@ document.addEventListener('click', function(ev){
       recomputePRs(); save(); return stop();
     case 'exbar': m3map('exBar')[fold(el.getAttribute('data-n'))] = !barOn(el.getAttribute('data-n')); save(); return stop();
     case 'exwarm': var wk = fold(el.getAttribute('data-n')), aw = m3map('autoWarm'); if(aw[wk]) delete aw[wk]; else aw[wk] = true; save(); return stop();
-    case 'barw': S.settings.barW = +el.getAttribute('data-v'); save(); return stop();
+    case 'barw': S.settings[isLb() ? 'barWLb' : 'barW'] = +el.getAttribute('data-v'); save(); return stop();
     case 'exss':
       var tw = ui.edWk && prog(ui.edWk), ti = +el.getAttribute('data-i'), te = tw && tw.ex[ti]; if(!te) return stop();
       te.ss = !te.ss; tw.ssDone = true;
@@ -6634,7 +6648,7 @@ function doVariant(name){
 function flRows(e, i, open, ri){
   var a = S.active, sj = open ? selIndex(e) : null, k = 0, h = '', nextStep = '', ej = open ? flEdJ(e) : null;
   if(ej != null) sj = null; /* une seule ligne éditable à la fois */
-  h += '<div class="fl-cols" aria-hidden="true"><span>' + L('SÉRIE', 'SET') + '</span><span>' + L('PRÉC.', 'PREV.') + '</span><span>' + (exType(e.name) === 'w' ? 'KG' : L('LEST', 'EXTRA')) + '</span><span>' + (exType(e.name) === 'time' ? L('SEC', 'SEC') : 'REPS') + '</span><span></span></div>';
+  h += '<div class="fl-cols" aria-hidden="true"><span>' + L('SÉRIE', 'SET') + '</span><span>' + L('PRÉC.', 'PREV.') + '</span><span>' + (exType(e.name) === 'w' ? uLblU() : L('LEST', 'EXTRA')) + '</span><span>' + (exType(e.name) === 'time' ? L('SEC', 'SEC') : 'REPS') + '</span><span></span></div>';
   e.sets.forEach(function(s, j){
     var lab = s.warm ? 'W' : String(++k), isNext = open && j === sj && !s.done, lx = fxLast(e, j);
     if(j > 0){
@@ -6734,7 +6748,7 @@ function flRestOverlay(a, ri){
     h += '<div class="fx-rest-done fl-free-lbl"><i aria-hidden="true">⏱</i><span>' + L('Timer libre', 'Free timer') + '</span></div>';
   } else if(ui.fixLast && rs){
     h += '<div class="fx-fix"><span>' + fxSetLabel(rex, ri.r.set).split(' · ')[0] + ' · ' + esc(exDisp(rex.name)).toUpperCase() + '</span>';
-    h += fxFixRow('w', wLab(rex.name), kg(rs.w || 0) + ' kg') + fxFixRow('r', rt === 'time' ? L('DURÉE', 'TIME') : 'REPS', rs.r + (rt === 'time' ? ' s' : ''));
+    h += fxFixRow('w', wLab(rex.name), kg(rs.w || 0) + (' ' + uLbl() + '')) + fxFixRow('r', rt === 'time' ? L('DURÉE', 'TIME') : 'REPS', rs.r + (rt === 'time' ? ' s' : ''));
     h += '<button class="fx-fix-ok" data-a="fixok">' + L('C\'est corrigé', 'Done') + '</button></div>';
   } else {
     h += '<button class="fx-rest-done" data-a="fixlast"><i aria-hidden="true">✓</i><span>' + (rs ? fxSetLabel(rex, ri.r.set).split(' · ')[0] + L(' validée · ', ' logged · ') + '<b>' + fmtS(rex.name, rs.w, rs.r) + '</b>' : L('Série validée', 'Set logged')) + '</span><em>' + L('Corriger', 'Fix') + '</em></button>';
@@ -7320,7 +7334,7 @@ function aiCopyBtn(id){
 }
 function aiSetTxt(name, s){
   var t = fmtS(name, s.w, s.r).replace('×', ' × ');
-  if(exType(name) === 'w') t = t.replace(/^([\d,.]+) × /, '$1 kg × ');
+  if(exType(name) === 'w') t = t.replace(/^([\d,.]+) × /, ('$1 ' + uLbl() + ' × '));
   return t;
 }
 function aiSessionText(rec){
@@ -7427,15 +7441,15 @@ function vYear(){
   var r = yrCalc(y), hrs = Math.round(r.dur / 360) / 10;
   h += '<header class="yr-head"><span>' + L('BILAN DE L\'ANNÉE', 'YEAR IN REVIEW') + '</span><h1>' + y + '</h1><p>' + L('Ton année à la salle, en chiffres.', 'Your year in the gym, in numbers.') + '</p></header>';
   h += shYearBtn(y);
-  h += '<section class="yr-card yr-hero"><small>' + L('SÉANCES', 'SESSIONS') + '</small><b class="tnum">' + r.n + '</b><em>' + kg(hrs) + L(' heures d\'entraînement', ' hours of training') + '</em></section>';
+  h += '<section class="yr-card yr-hero"><small>' + L('SÉANCES', 'SESSIONS') + '</small><b class="tnum">' + r.n + '</b><em>' + nf(hrs) + L(' heures d\'entraînement', ' hours of training') + '</em></section>';
   h += '<section class="yr-grid">' +
     '<div class="yr-card"><small>' + L('SOULEVÉ', 'LIFTED') + '</small><b class="tnum">' + fmtT(r.vol) + '</b></div>' +
     '<div class="yr-card"><small>' + L('SÉRIES', 'SETS') + '</small><b class="tnum">' + r.sets.toLocaleString(en === 'en' ? 'en-GB' : 'fr-FR') + '</b></div>' +
     '<div class="yr-card"><small>' + L('RÉPÉTITIONS', 'REPS') + '</small><b class="tnum">' + r.reps.toLocaleString(en === 'en' ? 'en-GB' : 'fr-FR') + '</b></div>' +
     '<div class="yr-card"><small>' + L('RECORDS', 'RECORDS') + '</small><b class="tnum">' + r.prs + '</b></div></section>';
   if(r.top.length) h += '<section class="yr-card"><small>' + L('TES EXERCICES DE L\'ANNÉE', 'YOUR EXERCISES OF THE YEAR') + '</small><ol class="yr-top3">' + r.top.map(function(t){ return '<li><span>' + esc(exDisp(t.name)) + '</span><b class="tnum">' + t.n + L(' séries', ' sets') + '</b></li>'; }).join('') + '</ol></section>';
-  if(r.heavy) h += '<section class="yr-card"><small>' + L('TA SÉRIE LA PLUS LOURDE', 'YOUR HEAVIEST SET') + '</small><b class="tnum">' + kg(r.heavy.w) + ' kg × ' + r.heavy.r + '</b><em>' + esc(exDisp(r.heavy.name)) + '</em></section>';
-  if(r.prog) h += '<section class="yr-card"><small>' + L('TA PLUS GROSSE PROGRESSION', 'YOUR BIGGEST GAIN') + '</small><b class="tnum">+' + kg(r.prog.d) + ' kg</b><em>' + esc(exDisp(r.prog.name)) + L(' : de ', ': from ') + kg(r.prog.a) + L(' à ', ' to ') + kg(r.prog.b) + ' kg</em></section>';
+  if(r.heavy) h += '<section class="yr-card"><small>' + L('TA SÉRIE LA PLUS LOURDE', 'YOUR HEAVIEST SET') + '</small><b class="tnum">' + kg(r.heavy.w) + (' ' + uLbl() + ' × ') + r.heavy.r + '</b><em>' + esc(exDisp(r.heavy.name)) + '</em></section>';
+  if(r.prog) h += '<section class="yr-card"><small>' + L('TA PLUS GROSSE PROGRESSION', 'YOUR BIGGEST GAIN') + '</small><b class="tnum">+' + kg(r.prog.d) + (' ' + uLbl() + '</b><em>') + esc(exDisp(r.prog.name)) + L(' : de ', ': from ') + kg(r.prog.a) + L(' à ', ' to ') + kg(r.prog.b) + (' ' + uLbl() + '</em></section>');
   var facts = [];
   if(r.topG) facts.push([L('Muscle le plus travaillé', 'Most trained muscle'), trText(r.topG)]);
   if(r.bestMonth) facts.push([L('Mois le plus actif', 'Busiest month'), YR_MONTHS[en][r.bestMonth.i] + ' · ' + r.bestMonth.n + L(' séances', ' sessions')]);
@@ -7480,7 +7494,7 @@ function shBest(rec){
   });
   return pick ? {name:pick.name, s:pick.s, pr:isPR} : null;
 }
-function shSetBig(name, s){ return exType(name) === 'w' ? kg(s.w) + ' kg × ' + s.r : fmtS(name, s.w, s.r); }
+function shSetBig(name, s){ return exType(name) === 'w' ? kg(s.w) + (' ' + uLbl() + ' × ') + s.r : fmtS(name, s.w, s.r); }
 function shDraw(cv){
   var f = SH.kind === 'year' ? shYearAt : shDrawAt;
   var end = f(cv, 0), dy = Math.max(0, Math.round((1630 - end) / 2));
@@ -7628,7 +7642,7 @@ function shYearAt(cv, dy){
   shTxt(x, L('Séances', 'Sessions'), P + 50, y + 80, 40, 500, C.muted);
   shTxt(x, String(r.n), P + 50, y + 190, 120, 800, C.ink);
   x.font = '800 120px ' + SH_FONT; var nw = x.measureText(String(r.n)).width;
-  shTxt(x, kg(Math.round(r.dur / 360) / 10) + L(' h', ' h'), P + 50 + nw + 30, y + 190, 56, 700, C.hi);
+  shTxt(x, nf(Math.round(r.dur / 360) / 10) + L(' h', ' h'), P + 50 + nw + 30, y + 190, 56, 700, C.hi);
   y += 256;
   var loc = en ? 'en-GB' : 'fr-FR';
   var tiles = [[L('Soulevé', 'Lifted'), fmtT(r.vol)], [L('Séries', 'Sets'), r.sets.toLocaleString(loc)], [L('Records', 'Records'), String(r.prs)]];
@@ -7637,8 +7651,8 @@ function shYearAt(cv, dy){
   y += 206;
   var rows = [];
   if(r.top[0]) rows.push([L('Exercice n°1', 'No. 1 exercise'), exDisp(r.top[0].name)]);
-  if(r.heavy) rows.push([L('Série la plus lourde', 'Heaviest set'), kg(r.heavy.w) + ' kg × ' + r.heavy.r + ' · ' + exDisp(r.heavy.name)]);
-  if(r.prog) rows.push([L('Plus grosse progression', 'Biggest gain'), '+' + kg(r.prog.d) + ' kg · ' + exDisp(r.prog.name)]);
+  if(r.heavy) rows.push([L('Série la plus lourde', 'Heaviest set'), kg(r.heavy.w) + (' ' + uLbl() + ' × ') + r.heavy.r + ' · ' + exDisp(r.heavy.name)]);
+  if(r.prog) rows.push([L('Plus grosse progression', 'Biggest gain'), '+' + kg(r.prog.d) + (' ' + uLbl() + ' · ') + exDisp(r.prog.name)]);
   if(r.bestMonth) rows.push([L('Mois le plus actif', 'Busiest month'), YR_MONTHS[en ? 'en' : 'fr'][r.bestMonth.i]]);
   rows = rows.slice(0, 3);
   if(rows.length){
@@ -7728,7 +7742,7 @@ function wrDraw(cv, idx){
     wrT(x, F, 'b', 52, up(L('Tu t\'es entraîné', 'You trained')), P, 620, C.mu);
     wrT(x, F, 'n', 380, String(r.n), P - 10, 990, C.hi, 'left', mw);
     wrT(x, F, 't', 120, up(L('séances', 'sessions')), P, 1130, C.ink);
-    wrT(x, F, 'b', 52, kg(Math.round(r.dur / 360) / 10) + L(' heures sous la barre', ' hours under the bar'), P, 1280, C.ink, 'left', mw);
+    wrT(x, F, 'b', 52, nf(Math.round(r.dur / 360) / 10) + L(' heures sous la barre', ' hours under the bar'), P, 1280, C.ink, 'left', mw);
     if(r.bestMonth) wrWrap(x, F, 'l', 44, L('Mois le plus actif : ', 'Busiest month: ') + months[r.bestMonth.i] + ' (' + r.bestMonth.n + L(' séances)', ' sessions)'), mw).forEach(function(l, k){ wrT(x, F, 'l', 44, l, P, 1380 + k * 60, C.mu); });
   } else if(idx === 2){
     wrT(x, F, 'b', 52, up(L('Tu as soulevé', 'You lifted')), P, 620, C.mu);
@@ -7753,14 +7767,14 @@ function wrDraw(cv, idx){
     y = 1070;
     if(r.heavy){
       wrT(x, F, 'l', 42, L('Ta série la plus lourde', 'Your heaviest set'), P, y, C.mu);
-      wrT(x, F, 't', 100, kg(r.heavy.w) + ' kg × ' + r.heavy.r, P, y + 110, C.ink, 'left', mw);
+      wrT(x, F, 't', 100, kg(r.heavy.w) + (' ' + uLbl() + ' × ') + r.heavy.r, P, y + 110, C.ink, 'left', mw);
       wrT(x, F, 'b', 46, exDisp(r.heavy.name), P, y + 175, C.ink, 'left', mw);
       y += 260;
     }
     if(r.prog){
       wrT(x, F, 'l', 42, L('Ta plus grosse progression', 'Your biggest gain'), P, y, C.mu);
-      wrT(x, F, 't', 100, '+' + kg(r.prog.d) + ' kg', P, y + 110, C.hi, 'left', mw);
-      wrT(x, F, 'b', 46, exDisp(r.prog.name) + ' · ' + kg(r.prog.a) + ' → ' + kg(r.prog.b) + ' kg', P, y + 175, C.ink, 'left', mw);
+      wrT(x, F, 't', 100, '+' + kg(r.prog.d) + (' ' + uLbl() + ''), P, y + 110, C.hi, 'left', mw);
+      wrT(x, F, 'b', 46, exDisp(r.prog.name) + ' · ' + kg(r.prog.a) + ' → ' + kg(r.prog.b) + (' ' + uLbl() + ''), P, y + 175, C.ink, 'left', mw);
     }
   } else if(idx === 5){
     wrT(x, F, 'b', 52, up(L('Tes habitudes', 'Your habits')), P, 560, C.mu);
@@ -7774,7 +7788,7 @@ function wrDraw(cv, idx){
   } else {
     /* récap, la carte la plus partagée */
     wrT(x, F, 'b', 52, up(L('Mon année ', 'My ')) + WR.y + (en ? ' in lifting' : ''), P, 520, C.mu);
-    var cells = [[L('Séances', 'Sessions'), String(r.n)], [L('Heures', 'Hours'), kg(Math.round(r.dur / 360) / 10)], [L('Soulevé', 'Lifted'), fmtT(r.vol)], [L('Records', 'Records'), String(r.prs)]];
+    var cells = [[L('Séances', 'Sessions'), String(r.n)], [L('Heures', 'Hours'), nf(Math.round(r.dur / 360) / 10)], [L('Soulevé', 'Lifted'), fmtT(r.vol)], [L('Records', 'Records'), String(r.prs)]];
     var cw = (mw - 40) / 2;
     cells.forEach(function(c, k){ var X = P + (k % 2) * (cw + 40), Y = 640 + Math.floor(k / 2) * 250; wrT(x, F, 'l', 40, up(c[0]), X, Y, C.mu); wrT(x, F, 'n', 130, c[1], X, Y + 140, k === 0 ? C.hi : C.ink, 'left', cw); });
     y = 1180;
@@ -7895,7 +7909,7 @@ function fxRollSuggestion(){
   var ex = cur(), j = ex ? selIndex(ex) : null, s = j != null ? ex.sets[j] : null;
   if(!s || s.trend !== '▲' || s.w != null || s.sw == null) return;
   var key = a.start + '|' + ex.name + '|' + j; if(fxRolled[key]) return; fxRolled[key] = 1;
-  var pv = inp.closest('.fl-row').querySelector('.fl-prev'), from = pv ? parseFloat(String(pv.textContent).replace(',', '.')) : NaN, to = s.sw;
+  var pv = inp.closest('.fl-row').querySelector('.fl-prev'), from = pv ? fromU(parseFloat(String(pv.textContent).replace(',', '.'))) : NaN, to = s.sw;
   if(!(from < to)) return;
   var t0 = performance.now(), dur = 650, st = inc(ex.name) || 1;
   inp.classList.add('fx-up');
