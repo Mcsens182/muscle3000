@@ -817,6 +817,7 @@ button.lib-card.on{border:2px solid var(--m3-accent)!important}
 .lib-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.lib-top b{font-size:17px;letter-spacing:-.02em}.lib-top em{font-style:normal;font-size:11px;font-weight:800;color:var(--m3-accent);white-space:nowrap}
 .lib-d{font-size:12px;line-height:1.45;font-weight:600;color:var(--m3-muted)}
 .lib-dur{font-size:12px;font-weight:800}
+.fl-mvrow{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--m3-line)}.fl-mvrow button{border-bottom:0!important}.fl-mvrow button+button{border-left:1px solid var(--m3-line)!important}.fl-mvrow button[disabled]{opacity:.35}
 .fl-first{margin:2px 0 8px;padding:10px 12px;border-radius:12px;border:1px dashed var(--m3-line);font-size:13px;line-height:1.45;font-weight:600}
 .fl-adj{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 8px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--m3-accent) 10%,transparent);font-size:13px;font-weight:600}
 .fl-adj b{font-weight:800}.fl-adj button{flex:none;min-height:32px!important;padding:0 12px!important;border-radius:99px!important;font-size:12px!important;font-weight:800!important;background:var(--m3-card)!important;border:1px solid var(--m3-line)!important;color:var(--m3-ink)!important}
@@ -6952,7 +6953,12 @@ function vFlow(){
   }
   if(ui.flMenu != null && a.exercises[ui.flMenu]){
     var me = a.exercises[ui.flMenu];
-    h += '<div class="fl-menu"><button class="fl-scrim" data-a="flclose" aria-label="' + L('Fermer', 'Close') + '"></button><div class="fl-acts"><div class="fl-box"><span>' + esc(exDisp(me.name)) + '</span><button data-a="flrepl" data-i="' + ui.flMenu + '">' + L('Remplacer l\'exercice', 'Replace the exercise') + '<small>' + L('Note et séries gardées, pour cette séance', 'Note and sets kept, for this session') + '</small></button><button class="danger" data-a="flrm" data-i="' + ui.flMenu + '">' + L('Supprimer de la séance', 'Remove from the session') + '</button></div><button class="fl-cancel" data-a="flclose">' + L('Annuler', 'Cancel') + '</button></div></div>';
+    h += '<div class="fl-menu"><button class="fl-scrim" data-a="flclose" aria-label="' + L('Fermer', 'Close') + '"></button><div class="fl-acts"><div class="fl-box"><span>' + esc(exDisp(me.name)) + '</span>' + (function(){ var k = ui.flMenu, n = a.exercises.length, ss = !!me.ss;
+      /* 02.12.2026 : menu complet — fiche, note, superset, monter / descendre */
+      return '<button data-a="flfiche" data-i="' + k + '">' + L('Voir la fiche', 'See the exercise sheet') + '<small>' + L('Historique, records, technique', 'History, records, technique') + '</small></button>' +
+        '<button data-a="flnote" data-i="' + k + '">' + (me.note ? L('Modifier la note', 'Edit the note') : L('Ajouter une note', 'Add a note')) + '</button>' +
+        (k < n - 1 ? '<button data-a="flss" data-i="' + k + '">' + (ss ? L('Délier du suivant', 'Unlink from the next one') : L('Grouper en superset avec le suivant', 'Superset with the next one')) + '<small>' + esc(exDisp(a.exercises[k + 1].name)) + '</small></button>' : '') +
+        '<div class="fl-mvrow"><button data-a="flmv" data-i="' + k + '" data-d="-1"' + (k ? '' : ' disabled') + '>↑ ' + L('Monter', 'Move up') + '</button><button data-a="flmv" data-i="' + k + '" data-d="1"' + (k < n - 1 ? '' : ' disabled') + '>↓ ' + L('Descendre', 'Move down') + '</button></div>'; })() + '<button data-a="flrepl" data-i="' + ui.flMenu + '">' + L('Remplacer l\'exercice', 'Replace the exercise') + '<small>' + L('Note et séries gardées, pour cette séance', 'Note and sets kept, for this session') + '</small></button><button class="danger" data-a="flrm" data-i="' + ui.flMenu + '">' + L('Supprimer de la séance', 'Remove from the session') + '</button></div><button class="fl-cancel" data-a="flclose">' + L('Annuler', 'Cancel') + '</button></div></div>';
   }
   if(ui.pad) h += '<div class="fl-kb-space" aria-hidden="true"></div>'; /* 13.11.2026 : place pour le clavier posé en bas */
   if(ui.flIn || ui.flPop) setTimeout(function(){ ui.flIn = false; ui.flPop = false; }, 0);
@@ -7068,6 +7074,10 @@ document.addEventListener('click', function(ev){
       render(); setTimeout(function(){ flScrollTo(i); }, 60); return;
     case 'flmenu': stop(); ui.flMenu = i; render(); return;
     case 'flclose': stop(); ui.flMenu = null; render(); return;
+    case 'flfiche': stop(); ui.flMenu = null; render(); var fe = S.active.exercises[i]; if(fe){ var fb = document.createElement('button'); fb.setAttribute('data-a', 'fiche'); fb.setAttribute('data-n', fe.name); fb.style.display = 'none'; document.body.appendChild(fb); fb.click(); fb.remove(); } return;
+    case 'flnote': stop(); ui.flMenu = null; if(S.active.exercises[i]){ S.active.idx = i; save(); } render(); setTimeout(function(){ var ni = document.querySelector('.fl-ex.open .fl-note'); if(ni){ ni.scrollIntoView({block:'center'}); ni.focus(); } }, 80); return;
+    case 'flss': stop(); ui.flMenu = null; (function(x){ if(!x[i] || !x[i + 1]) return; var on = !x[i].ss; x[i].ss = on; if(on){ if(x[i - 1]) x[i - 1].ss = false; x[i + 1].ss = false; } save(); toast(on ? L('Superset : ', 'Superset: ') + exDisp(x[i].name) + ' ⇄ ' + exDisp(x[i + 1].name) : L('Superset défait', 'Superset unlinked')); })(S.active.exercises); render(); return;
+    case 'flmv': stop(); ui.flMenu = null; var md = +el.getAttribute('data-d'); if(S.active.exercises[i + md]) flMove(i, i + md); render(); setTimeout(function(){ flScrollTo(i + md); }, 60); return;
     case 'flrepl':
       stop(); ui.flMenu = null;
       if(S.active.exercises[i]){ S.active.idx = i; save(); }
