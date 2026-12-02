@@ -1474,6 +1474,13 @@ html.hud body .fl-top .fl-tbtn{border-color:var(--h-fill)!important;border-radiu
 html.club body .fl-top .fl-tbtn{border:2px solid var(--c-brown)!important}
 .fl-tsheet .m3s-seg{margin:0}
 .fl-free-lbl{cursor:default}
+.fl-free .fl-rtop span{flex:1;text-align:center;font-size:12px;letter-spacing:.14em}
+.fl-free-mid{flex:1;display:flex;align-items:center;justify-content:center;min-height:300px}
+.fl-free-adj{display:flex;justify-content:center;gap:48px;margin:8px auto 22px}
+body .fl-free-adj button{width:60px;height:60px;min-height:60px!important;padding:0!important;border-radius:50%!important;border:1px solid color-mix(in srgb,currentColor 30%,transparent)!important;background:transparent!important;color:inherit!important;font-size:15px!important;font-weight:700!important}
+.fl-free-dur{display:flex;justify-content:space-between;max-width:480px;width:100%;margin:0 auto;padding-top:12px;border-top:1px solid color-mix(in srgb,currentColor 20%,transparent)}
+body .fl-free-dur button{min-height:44px!important;min-width:44px;padding:0 2px!important;border:0!important;background:transparent!important;color:inherit!important;opacity:.6;font-size:15px!important;font-weight:600!important;font-variant-numeric:tabular-nums}
+body .fl-free-dur button.on{opacity:1;text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:2px}
 .fl-head{padding:14px 2px 16px}
 .fl-wrap.has-pill .fl-top{padding-top:56px;transition:padding-top .25s ease}
 /* 06.11.2026 : en séance, plus de grand vide sous « Abandonner la séance ». La marge du bas n'est gardée que si la barre fixe (Exercice suivant / Terminer) est affichée */
@@ -2442,6 +2449,8 @@ function validate(){
   ex.sel = null;
   /* série corrigée après coup : pas de nouveau repos, on reste où on en était */
   if(s.redo){ s.done = true; delete s.redo; save(); render(); toast(L('Série corrigée', 'Set corrected')); return; }
+  /* 02.12.2026 : un timer libre en cours garde la main, cocher une série ne le remplace pas */
+  var fri = restInfo(), keepFree = fri && fri.r.free && !fri.over ? fri.r : null, keepMin = ui.restMin;
   closeRest();
   s.done = true; s.doneAt = Date.now();
   var from = S.active.idx, lastOfEx = selIndex(ex) == null, n = S.active.exercises.length;
@@ -2453,6 +2462,7 @@ function validate(){
   else if(lastOfEx) label = 'EXERCICE SUIVANT';
   S.active.rest = {start:Date.now(), total:restSec, ex:from, set:j, label:label};
   ui.restMin = false; ui.flIn = true;
+  if(keepFree){ S.active.rest = keepFree; ui.restMin = keepMin; ui.flIn = false; }
   if(go != null){ S.active.idx = go; ui.gapEdit = null; }
   ui.fixLast = false;
   unlockAudio(); save(); render();
@@ -3640,7 +3650,7 @@ var CHANGELOG = [
     {t:'Repos', items:['L\'anneau et les barres se vident en continu, sans petits sauts.','10 dernières secondes : anneau, chiffres et barre en orange qui battent, halo aux couleurs du thème qui pulse derrière l\'anneau, petite vibration à l\'entrée.','« Réduire » : le plein écran se rétracte dans le bandeau du haut ; toucher le bandeau le fait ressortir.','Fin du repos : le bandeau en haut fait un flash.']},
     {t:'Données', items:['Courbes de progression et mini-graphiques tracés de gauche à droite.','Séries par muscle : la silhouette se colore et les barres se remplissent.','Chiffres des stats qui montent : en douceur en Édito, en défilement façon scanner en HUD, à la manière d\'un tableau mécanique en Club 78.']},
     {t:'Séance', items:['Ouvrir un exercice : la carte se soulève un instant et les séries arrivent l\'une après l\'autre.']},
-    {t:'Timer libre', items:['En séance, bouton « ⏱ Timer » en haut à côté du chrono : choisis 0:30, 1:00, 1:30, 2:00, 3:00 ou 5:00, le compte à rebours se lance sans cocher de série.','Même écran que le repos (±15 s, Réduire), bandeau « TIMER » une fois réduit. La dernière durée choisie est retenue.','Cocher une série pendant le timer le remplace par le repos normal.']},
+    {t:'Timer libre', items:['En séance, bouton « ⏱ Timer » en haut à côté du chrono : choisis 0:30, 1:00, 1:30, 2:00, 3:00 ou 5:00, le compte à rebours se lance sans cocher de série.','Écran épuré : l\'anneau habituel du repos, Réduire et Arrêter en haut, −15 / +15 en dessous, et les durées en bas pour relancer d\'un tap.','Réduit, il passe dans le bandeau du haut comme le repos (« TIMER 1:28 »). La dernière durée choisie est retenue.','Le timer libre garde la main : cocher une série pendant qu\'il tourne ne lance pas le repos de la série.']},
     {t:'Réglages', items:['Profil rangé en 4 familles, chacune dans sa carte : Apparence (style, coloris, fond clair ou sombre, langue, animations), En séance (paliers de charge, écran allumé, alerte de fin de repos), Mes données (sauvegarde, rappel, restauration, Excel, import CSV) et Aide (nouveautés, tutoriel, accueil).','Fond clair ou sombre : un bouton à part, plus besoin de toucher le coloris déjà choisi.','Paliers, langue et rappel de sauvegarde : la ligne affiche la valeur, un tap ouvre les choix.','Écran allumé : Toujours, En séance ou Jamais (le téléphone se verrouille selon ses réglages).','Quand la dernière sauvegarde date de plus de 30 jours, un rappel s\'affiche en haut du Profil. « Effacer toutes les données » est rangé tout en bas, à l\'écart.','Animations : un interrupteur pour tout couper. Elles sont aussi coupées si ton téléphone demande moins d\'animations.']}
    ]},
   {v:'1.19', d:'01.12.26', t:'Tutoriel guidé, bilan de l\'année',
@@ -7906,7 +7916,19 @@ function flNextLabel(a){
   if(j == null) return null;
   return {ex:ex, j:j, txt:exDisp(ex.name).split(' ')[0] + ' · ' + (ex.sets[j].warm ? L('échauffement', 'warm-up') : L('série ', 'set ') + (workIndex(ex, j) + 1))};
 }
+/* 02.12.2026 : écran du timer libre, piste « Anneau fin » choisie par Maxence, avec l'anneau habituel du repos.
+   Réduire → même bandeau en haut que le repos ; Arrêter coupe le timer ; les durées du bas relancent d'un tap */
+function flFreeOverlay(a, ri){
+  var circ = 854.5, curT = ri.r.total;
+  var h = '<section class="fx-rest fl-rest fl-free' + (ui.flIn ? ' fl-grow' : '') + '" id="rest-band" role="dialog" aria-label="' + L('Timer libre', 'Free timer') + '">';
+  h += '<div class="fl-rtop"><button data-a="flmin">' + FL_ICO.up + L('Réduire', 'Minimise') + '</button><span>' + L('TIMER LIBRE', 'FREE TIMER') + '</span><button data-a="flfstop">' + L('Arrêter', 'Stop') + '</button></div>';
+  h += '<div class="fl-free-mid"><div class="fx-ring"><svg viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="136" class="fx-ring-bg"/><circle cx="150" cy="150" r="136" class="fx-ring-fg" id="t-ring" stroke-dasharray="' + circ + '" stroke-dashoffset="' + (circ * ri.pct / 100).toFixed(1) + '" transform="rotate(-90 150 150)"/></svg><div><strong id="t-big">' + mmss(ri.left) + '</strong><small>' + L('sur ', 'of ') + mmss(curT) + '</small></div></div></div>';
+  h += '<div class="fl-free-adj"><button data-a="tadj" data-d="-15" aria-label="' + L('Retirer 15 secondes', 'Remove 15 seconds') + '">−15</button><button data-a="tadj" data-d="15" aria-label="' + L('Ajouter 15 secondes', 'Add 15 seconds') + '">+15</button></div>';
+  h += '<div class="fl-free-dur" role="group" aria-label="' + L('Relancer avec une autre durée', 'Restart with another duration') + '">' + FREE_T.map(function(v){ var on = v === (S.settings.freeT || 60); return '<button data-a="fltgo" data-v="' + v + '" class="' + (on ? 'on' : '') + '" aria-pressed="' + on + '">' + mmss(v) + '</button>'; }).join('') + '</div>';
+  return h + '</section>';
+}
 function flRestOverlay(a, ri){
+  if(ri.r.free) return flFreeOverlay(a, ri);
   var ex = cur(), rex = a.exercises[ri.r.ex] || ex, rs = rex.sets[ri.r.set], rt = exType(rex.name), nj = selIndex(ex), ns = nj != null ? ex.sets[nj] : null;
   var nw = ns ? (ns.w != null ? ns.w : ns.sw) : null, circ = 854.5;
   var h = '<section class="fx-rest fl-rest' + (ui.flIn ? ' fl-grow' : '') + '" id="rest-band" role="dialog" aria-label="' + L('Repos', 'Rest') + '">';
@@ -7947,6 +7969,7 @@ function flTimerSheet(){
   h += '<div class="m3s-seg" role="group">' + FREE_T.slice(0, 3).map(chip).join('') + '</div><div class="m3s-seg" role="group">' + FREE_T.slice(3).map(chip).join('') + '</div>';
   return h + '<button class="fl-cf-no" data-a="fltclose">' + L('Fermer', 'Close') + '</button></div>';
 }
+function a0free(){ return !!(S.active && S.active.rest && S.active.rest.free); }
 function startFreeTimer(sec){
   var a = S.active; if(!a) return;
   closeRest();
@@ -8083,6 +8106,7 @@ document.addEventListener('click', function(ev){
     case 'flopen': stop(); flOpen(i); return;
     case 'fltimer': stop(); ui.flTimer = true; ui.pad = null; render(); return;
     case 'fltclose': stop(); ui.flTimer = false; render(); return;
+    case 'flfstop': stop(); if(a0free()){ closeRest(); ui.restMin = false; save(); } render(); return;
     case 'fltgo': stop(); startFreeTimer(+el.getAttribute('data-v') || 60); return;
     case 'flwarm':
       stop(); if(!ex || !ex.sets[j]) return;
