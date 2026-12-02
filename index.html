@@ -91,6 +91,7 @@ button{color:var(--m3-ink)!important;border-color:var(--m3-line)!important;backg
 .m3-hero{display:flex;justify-content:space-between;align-items:flex-start;padding:22px 2px 12px}.m3-eyebrow{display:block;font-size:10px;font-weight:800;letter-spacing:.14em;color:var(--m3-muted)}
 .m3-hero h1,.m3-page-head h1{font-size:38px;line-height:.98;letter-spacing:-.055em;margin:9px 0 0;font-weight:800}.m3-hero h1 em,.m3-page-head h1 em{font-style:normal;color:var(--m3-accent)}
 .m3-avatar{width:42px;height:42px;border-radius:50%;background:var(--m3-ink)!important;color:#fff!important;border:0!important;font-weight:800}
+.m3-hometop{height:16px}
 .m3-next{background:var(--m3-ink);color:#fff;border-radius:28px;padding:24px;margin-bottom:18px;box-shadow:0 16px 36px rgba(23,49,39,.13)}
 .m3-kicker{font-size:10px;letter-spacing:.14em;font-weight:800;opacity:.65}.m3-title{font-size:34px;line-height:1;letter-spacing:-.05em;font-weight:800;margin:9px 0}.m3-meta{font-size:12px;opacity:.72;margin-bottom:18px}.m3-ex-list{display:flex;flex-direction:column;border-top:1px solid rgba(255,255,255,.15);margin:14px 0 18px}.m3-ex-list span{padding:8px 0;border-bottom:1px solid rgba(255,255,255,.15);font-size:12px;font-weight:700}.m3-ex-list i{font-style:normal;opacity:.45;margin-right:12px;font-variant-numeric:tabular-nums}.m3-primary{width:100%;min-height:54px;border:0!important;border-radius:16px;background:#fff!important;color:var(--m3-ink)!important;font-weight:800!important}.m3-primary span{float:right}.m3-section-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;font-size:10px;font-weight:800;letter-spacing:.13em;color:var(--m3-muted)}.m3-section-head button{border:0!important;padding:0;min-height:0;font-size:10px;font-weight:800;color:var(--m3-accent)!important}
 .m3-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:0 0 26px}.m3-grid>div{background:var(--m3-card);border:1px solid var(--m3-line);border-radius:16px;padding:13px;min-width:0}.m3-grid span,.m3-grid small{display:block;font-size:8px;font-weight:800;letter-spacing:.1em;color:var(--m3-muted)}.m3-grid strong{display:block;font-size:22px;letter-spacing:-.05em;margin:7px 0 2px;white-space:nowrap}.m3-grid small{letter-spacing:0;font-weight:600}
@@ -4646,7 +4647,7 @@ function homeWeekBand(st){
 function vHome(){
   var next=m3kTodayWorkout(), st=computeStats(), last=S.history[S.history.length-1], v=last?sessVol(last):0;
   var h=restBar();
-  h+='<header class="m3-hero"><div><span class="m3-eyebrow">'+(S.settings.name?esc(S.settings.name).toUpperCase()+' · ':'')+dayName(new Date().getDay()).toUpperCase()+' · '+fmtDate(Date.now())+'</span></div></header>';
+  h+='<div class="m3-hometop"></div>';
   h+='<section class="m3-next">';
   if(S.active){
     var done=0,tot=0; S.active.exercises.forEach(function(e){e.sets.forEach(function(s){tot++;if(s.done)done++;});});
