@@ -1857,6 +1857,73 @@ html.club.dark body .m3s-sw.on i{outline-color:var(--m3-ink)!important}
 <div id="sheet"></div>
 <div id="toast" class="toast" hidden></div>
 
+<style id="fx-v90">
+/* 02.12.2026 : animations (voir le bloc « ANIMATIONS » dans le script) */
+:root{--fx-warn:#C8641E;--fx-gold:#D4A12A}
+html.hud{--fx-warn:#FFB020}
+html.club{--fx-warn:#D9622B}
+/* série validée */
+.fx-rest-done.fx-pop{animation:fxRing .6s ease-out}
+.fx-rest-done.fx-pop i{animation:fxCheck .5s cubic-bezier(.2,1.7,.4,1)}
+@keyframes fxRing{from{box-shadow:0 0 0 0 color-mix(in srgb,var(--h-fill,var(--m3-accent)) 55%,transparent)}to{box-shadow:0 0 0 16px transparent}}
+@keyframes fxCheck{from{transform:scale(.2) rotate(-25deg);opacity:0}to{transform:none;opacity:1}}
+.fx-rest-done .fx-pr{display:inline-block!important;margin-left:4px;padding:2px 7px!important;border-radius:6px!important;background:var(--fx-gold)!important;color:#241803!important;border:0!important;font-style:normal;font-size:10px;font-weight:800;letter-spacing:.12em;vertical-align:1px;animation:fxPr .65s cubic-bezier(.2,1.6,.4,1) .1s both}
+@keyframes fxPr{from{transform:scale(2.4);opacity:0}to{transform:none;opacity:1}}
+.fx-flash{position:absolute;inset:0;background:var(--fx-gold);pointer-events:none;z-index:5;animation:fxFlash .8s ease-out forwards}
+@keyframes fxFlash{from{opacity:.38}to{opacity:0}}
+/* charge proposée qui monte */
+.fl-cell.fx-up::placeholder{color:var(--h-fill,var(--m3-accent))!important;opacity:1}
+.fl-cell.fx-up{border-color:var(--h-fill,var(--m3-accent))!important;transition:border-color .3s}
+/* 10 dernières secondes de repos */
+html.fx-l10 .fx-ring-fg{stroke:var(--fx-warn)!important;transition:stroke .4s,stroke-dashoffset .25s linear}
+html.hud.fx-l10 body .fx-ring-fg{filter:drop-shadow(0 0 7px var(--fx-warn))}
+html.fx-l10 #t-big{color:var(--fx-warn);display:inline-block;animation:fxBeat 1s ease-in-out infinite}
+html.fx-l10 #rb-f,html.fx-l10 #fl-sep-b,html.fx-l10 #t-left,html.fx-l10 #t-bar{background:var(--fx-warn)!important}
+html.fx-l10 .fl-rband{animation:fxBeat 1s ease-in-out infinite}
+@keyframes fxBeat{50%{transform:scale(1.07)}}
+html.fx-l10 .fl-rband{animation-name:fxBand}
+@keyframes fxBand{50%{transform:scale(1.015)}}
+.fxa-end{animation:fxEnd .7s ease-out}
+@keyframes fxEnd{0%{transform:scale(1)}30%{transform:scale(1.04);box-shadow:0 0 0 0 color-mix(in srgb,var(--h-fill,var(--m3-accent)) 60%,transparent)}100%{transform:scale(1);box-shadow:0 0 0 18px transparent}}
+/* données qui se dessinent */
+.fx-draw .m3f-area{animation:fxFade .9s ease-out .3s both}
+.fx-draw .m3f-dot{animation:fxDot .35s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes fxFade{from{opacity:0}}
+@keyframes fxDot{from{transform:scale(0);opacity:0}}
+.m3f-dot{transform-box:fill-box;transform-origin:center}
+.bm-svg.fx-draw [class*="bm-l"]{animation:fxFade .5s ease-out both}
+.bm-list.fx-draw em{animation:fxBar .7s cubic-bezier(.2,.8,.2,1) .15s both;transform-origin:left}
+@keyframes fxBar{from{transform:scaleX(0)}}
+html.club .fx-tick{display:inline-block;animation:fxTick .09s ease-out}
+@keyframes fxTick{from{transform:translateY(-35%);opacity:.4}}
+/* écran de fin */
+.dn.fx-done .dn-hero{animation:fxHero .55s cubic-bezier(.2,1.5,.4,1) .2s both}
+.dn.fx-done .dn-stats>div{animation:fxUp .45s cubic-bezier(.2,.8,.2,1) both}
+.dn.fx-done .dn-stats>div:nth-child(1){animation-delay:.4s}.dn.fx-done .dn-stats>div:nth-child(2){animation-delay:.5s}
+.dn.fx-done .dn-btns{animation:fxUp .45s cubic-bezier(.2,.8,.2,1) .6s both}
+@keyframes fxHero{from{transform:scale(.88);opacity:0}}
+@keyframes fxUp{from{transform:translateY(12px);opacity:0}}
+/* arrivée sur un écran : Édito (fondu + titres par masque) */
+#app.fx-in>*:not(.fl-rest):not(.fl-rband):not(.restbar):not(.fl-cta):not(.fl-undo):not(.fl-menu):not(.fl-cf):not(.fl-cf-bg):not(.nav){animation:fxEd .42s cubic-bezier(.2,.8,.2,1) backwards}
+#app.fx-in>*:nth-child(2){animation-delay:.04s!important}#app.fx-in>*:nth-child(3){animation-delay:.08s!important}#app.fx-in>*:nth-child(4){animation-delay:.12s!important}#app.fx-in>*:nth-child(5){animation-delay:.16s!important}#app.fx-in>*:nth-child(n+6){animation-delay:.2s!important}
+#app.fx-in h1{animation:fxMask .55s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes fxEd{from{opacity:0;transform:translateY(10px)}}
+@keyframes fxMask{from{clip-path:inset(0 0 100% 0);transform:translateY(35%)}to{clip-path:inset(0 0 -10% 0)}}
+/* HUD : balayage scanner + petit glitch */
+html.hud #app.fx-in>*:not(.fl-rest):not(.fl-rband):not(.restbar):not(.fl-cta):not(.fl-undo):not(.fl-menu):not(.fl-cf):not(.fl-cf-bg):not(.nav){animation:fxHud .42s steps(12,end) backwards}
+html.hud #app.fx-in h1{animation:fxGlitch .4s steps(2,end) .2s backwards}
+@keyframes fxHud{from{clip-path:inset(0 0 100% 0);opacity:.3}to{clip-path:inset(0 0 0 0);opacity:1}}
+@keyframes fxGlitch{0%{transform:translateX(3px)}33%{transform:translateX(-2px);opacity:.7}66%{transform:translateX(1px)}100%{transform:none}}
+.fx-scan{position:fixed;left:0;right:0;top:0;height:2px;background:var(--h-fill,#9CFF3C);box-shadow:0 0 12px var(--h-fill,#9CFF3C);z-index:60;pointer-events:none;animation:fxScan .5s linear forwards}
+@keyframes fxScan{from{transform:translateY(0);opacity:1}to{transform:translateY(100vh);opacity:.2}}
+/* Club 78 : rebond franc */
+html.club #app.fx-in>*:not(.fl-rest):not(.fl-rband):not(.restbar):not(.fl-cta):not(.fl-undo):not(.fl-menu):not(.fl-cf):not(.fl-cf-bg):not(.nav){animation:fxClub .5s cubic-bezier(.3,1.5,.5,1) backwards}
+html.club #app.fx-in h1{animation:fxClub .5s cubic-bezier(.3,1.5,.5,1) backwards}
+@keyframes fxClub{from{opacity:0;transform:translateY(16px) scale(.96)}}
+/* tout couper */
+html.fx-off .fx-pop,html.fx-off .fx-pop i,html.fx-off .fx-pr,html.fx-off .fx-draw *,html.fx-off .fx-draw,html.fx-off .dn.fx-done *,html.fx-off #app.fx-in *,html.fx-off #app.fx-in>*,html.fx-off .fxa-end,html.fx-off .fl-rband,html.fx-off #t-big{animation:none!important}
+html.fx-off .fx-flash,html.fx-off .fx-scan{display:none}
+</style>
 <script>
 (function(){
 'use strict';
@@ -3502,6 +3569,14 @@ function vHist(){
    anything added then removed the same day is left out. Hidden extras (double tap on a coloris,
    the shape button) stay out on purpose: they are meant to be found. */
 var CHANGELOG = [
+  {v:'1.20', d:'02.12.26', t:'Une appli plus vivante',
+   summary:['Valider une série donne un retour : la coche s\'anime, le téléphone vibre, et un badge RECORD s\'affiche quand tu bats ton meilleur niveau sur l\'exercice.','Sur les 10 dernières secondes de repos, l\'anneau et la barre passent en orange et battent.','Les chiffres montent, les courbes se tracent et la carte du corps se colore quand tu ouvres un écran.','Chaque style arrive à sa façon : fondu et titres par masque en Édito, balayage scanner en HUD, rebond en Club 78.'],
+   sections:[
+    {t:'Récompenses', items:['Série validée : la coche apparaît avec un rebond et un halo, petite vibration (Android).','Nouveau record : badge RECORD doré, flash bref et vibration plus marquée.','Charge proposée qui monte : le chiffre défile depuis ta charge de la dernière fois.','Écran de fin : le compteur monte, le bloc record arrive, puis les deux stats.']},
+    {t:'Repos', items:['10 dernières secondes : anneau, chiffres et barre en orange qui battent, petite vibration à l\'entrée.','Fin du repos : le bandeau en haut fait un flash.']},
+    {t:'Données', items:['Courbes de progression et mini-graphiques tracés de gauche à droite.','Séries par muscle : la silhouette se colore et les barres se remplissent.','Chiffres des stats qui montent : en douceur en Édito, en défilement façon scanner en HUD, à la manière d\'un tableau mécanique en Club 78.']},
+    {t:'Réglages', items:['Profil › Animations : un interrupteur pour tout couper. Elles sont aussi coupées si ton téléphone demande moins d\'animations.']}
+   ]},
   {v:'1.19', d:'01.12.26', t:'Tutoriel guidé, bilan de l\'année',
    summary:['Un tour guidé montre l\'appli en direct, écran par écran : la zone expliquée reste nette, avec un contour de ta couleur, le reste passe en flou.','Il s\'ouvre une fois après le premier lancement, et tu peux le refaire quand tu veux dans Profil › Revoir le tutoriel.','Le Coach quitte l\'appli : la barre du bas passe à quatre onglets, plus courte et centrée.','Nouveau dans le Journal : le bilan de ton année. Et sur chaque séance, deux boutons : « Partager en story » et « Copier pour une IA ».'],
    sections:[
@@ -5538,7 +5613,7 @@ function vSet(){
   h += '<section class="m3s-sec"><div class="m3s-lbl">' + L('PALIER DE CHARGE · HALTÈRES', 'WEIGHT STEP · DUMBBELLS') + '</div><div class="m3s-seg" role="group">' + [1, 1.25, 2, 2.5, 5].map(function(v){
     return '<button data-a="incdb" data-v="' + v + '" class="' + (incDb() === v ? 'on' : '') + '" aria-pressed="' + (incDb() === v) + '">' + kg(v) + ' kg</button>';
   }).join('') + '</div></section>';
-  h += m3PushRow();
+  h += m3PushRow() + fxRow();
   var nw = unreadLog();
   h += '<section class="m3s-sec"><div class="m3s-list"><button class="m3s-row" data-a="onbreplay"><span>' + L('Revoir l\'accueil', 'Replay the welcome') + '<small>' + L('Le parcours du premier lancement, en mode test', 'The first-launch flow, in test mode') + '</small></span><b>›</b></button><button class="m3s-row" data-a="tourgo"><span>' + L('Revoir le tutoriel', 'Replay the tour') + '<small>' + L('Le tour guidé de l\'appli, écran par écran', 'A guided tour of the app, screen by screen') + '</small></span><b>›</b></button></div></section>';
   h += '<section class="m3s-sec"><div class="m3s-list"><button class="m3s-row" data-a="news"><span>' + L('Nouveautés', 'What\'s new') + '<small>' + L('Version ', 'Version ') + CHANGELOG[0].v + ' · ' + esc(clOf(CHANGELOG[0]).t) + '</small></span>' + (nw ? '<span class="m3s-badge">' + L('NOUVEAU', 'NEW') + '</span>' : '<b>›</b>') + '</button></div></section>';
@@ -8802,6 +8877,166 @@ function wrShare(list){
   };
   next(0);
 }
+
+/* ================= 02.12.2026 : ANIMATIONS (récompenses, fin de repos, données qui se dessinent, signature par style) =================
+   Tout est posé après coup sur le DOM rendu : render() reste le même, on ajoute seulement des classes et quelques
+   compteurs. Coupé si l'utilisateur choisit « Animations : non » dans les réglages ou si le téléphone demande moins
+   d'animations (prefers-reduced-motion). */
+function fxOff(){ try{ return !!S.settings.fxOff || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }catch(e){ return !!S.settings.fxOff; } }
+function fxSkin(){ var c = document.documentElement.classList; return c.contains('hud') ? 'hud' : c.contains('club') ? 'club' : 'edito'; }
+function fxBuzz(p){ try{ if(navigator.vibrate){ navigator.vibrate(p); return; } }catch(e){} try{ m3Haptic(); }catch(e){} }
+function fxRow(){
+  var on = !S.settings.fxOff;
+  return '<section class="m3s-sec"><div class="m3s-lbl">' + L('ANIMATIONS', 'ANIMATIONS') + '</div><div class="m3s-list"><button class="m3s-row" data-a="fxtoggle" role="switch" aria-checked="' + on + '"><span>' + L('Animations', 'Animations') + '<small>' + L('Séries validées, records, chiffres et graphiques animés.', 'Logged sets, records, animated numbers and charts.') + '</small></span><span class="m3s-switch' + (on ? ' on' : '') + '"><i></i></span></button></div></section>';
+}
+document.addEventListener('click', function(ev){
+  var el = ev.target.closest && ev.target.closest('[data-a="fxtoggle"]'); if(!el) return;
+  ev.stopPropagation(); ev.preventDefault();
+  S.settings.fxOff = !S.settings.fxOff; save(); render();
+}, true);
+
+/* --- 1. série validée et record : on note ce qui vient de se passer, l'effet se pose après le rendu --- */
+var fxBaseValidate = validate;
+validate = function(){
+  var ex = cur(), j = ex ? selIndex(ex) : null, s = j != null ? ex.sets[j] : null, pr = false;
+  if(s && !s.redo && !s.warm){
+    var w = s.w != null ? s.w : s.sw, r = s.r != null ? s.r : s.sr;
+    if(w != null && r != null){
+      var before = bestFor(ex.name).e || 0, sess = 0;
+      ex.sets.forEach(function(x, k){ if(k !== j && x.done && !x.warm) sess = Math.max(sess, score(ex.name, x.w, x.r)); });
+      pr = before > 0 && score(ex.name, w, r) > Math.max(before, sess);
+    }
+  }
+  ui.fxv = s && !s.redo ? {pr:pr, t:Date.now()} : null;
+  fxBaseValidate();
+  if(s && !s.done) ui.fxv = null;
+};
+function fxAfterValidate(){
+  var v = ui.fxv; if(!v || Date.now() - v.t > 1500) return; ui.fxv = null;
+  fxBuzz(v.pr ? [25, 60, 25, 60, 70] : 18);
+  var d = document.querySelector('.fl-rest .fx-rest-done'), ov = document.querySelector('.fl-rest');
+  if(d){
+    d.classList.add('fx-pop');
+    if(v.pr){
+      var sp = d.querySelector('span'); if(sp) sp.insertAdjacentHTML('beforeend', ' <b class="fx-pr">' + L('RECORD', 'RECORD') + '</b>');
+      if(ov){ ov.insertAdjacentHTML('beforeend', '<i class="fx-flash" aria-hidden="true"></i>'); setTimeout(function(){ var f = document.querySelector('.fx-flash'); if(f) f.remove(); }, 900); }
+    }
+  } else if(v.pr) toast('🏆 ' + L('Nouveau record', 'New record'));
+}
+
+/* --- 1b. charge proposée qui monte (double progression) : le chiffre défile depuis la dernière fois --- */
+var fxRolled = {};
+function fxRollSuggestion(){
+  var a = S.active, inp = document.querySelector('.fl-row.next #in-w.sug'); if(!a || !inp) return;
+  var ex = cur(), j = ex ? selIndex(ex) : null, s = j != null ? ex.sets[j] : null;
+  if(!s || s.trend !== '▲' || s.w != null || s.sw == null) return;
+  var key = a.start + '|' + ex.name + '|' + j; if(fxRolled[key]) return; fxRolled[key] = 1;
+  var pv = inp.closest('.fl-row').querySelector('.fl-prev'), from = pv ? parseFloat(String(pv.textContent).replace(',', '.')) : NaN, to = s.sw;
+  if(!(from < to)) return;
+  var t0 = performance.now(), dur = 650, st = inc(ex.name) || 1;
+  inp.classList.add('fx-up');
+  (function f(now){
+    var p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 3), v = from + (to - from) * e;
+    inp.placeholder = kg(p < 1 ? Math.round(v / st) * st : to);
+    if(p < 1) requestAnimationFrame(f); else setTimeout(function(){ inp.classList.remove('fx-up'); }, 600);
+  })(t0);
+}
+
+/* --- 4. chiffres qui montent, courbes qui se tracent, carte du corps qui se colore --- */
+var FX_NUM = '.dn-count b, .dn-stats b, .m3-stats-strip b, .m3-grid strong, .m3f-kpi b, .bm-list b';
+var fxNums = {}, fxDrawn = {};
+function fxParse(t){
+  var m = /-?\d[\d   ]*(?:[.,]\d+)?/.exec(t); if(!m) return null;
+  var raw = m[0].trim(), dec = /[.,](\d+)$/.exec(raw), n = parseFloat(raw.replace(/[   ]/g, '').replace(',', '.'));
+  if(isNaN(n)) return null;
+  return {n:n, pre:t.slice(0, m.index), post:t.slice(m.index + m[0].length) + (m[0].length > raw.length && /\s$/.test(m[0]) ? '' : ''), dec:dec ? dec[1].length : 0, comma:raw.indexOf(',') >= 0, grp:/\d[   ]\d/.test(raw), sp:(raw.match(/[   ]/) || [' '])[0], raw:raw, tail:m[0].slice(raw.length)};
+}
+function fxFmt(p, v){
+  var s = Math.abs(v).toFixed(p.dec), ip = s.split('.')[0], fp = s.split('.')[1];
+  if(p.grp) ip = ip.replace(/\B(?=(\d{3})+(?!\d))/g, p.sp);
+  return (v < 0 ? '-' : '') + ip + (fp ? (p.comma ? ',' : '.') + fp : '');
+}
+function fxCount(el, from, p, delay){
+  var sk = fxSkin(), dur = sk === 'club' ? 800 : 700, t0 = performance.now() + (delay || 0), to = p.n, last = '';
+  var put = function(v){ el.textContent = p.pre + v + p.tail + p.post; };
+  put(fxFmt(p, from));
+  (function f(now){
+    if(!el.isConnected) return;
+    var q = Math.max(0, Math.min(1, (now - t0) / dur)), e = 1 - Math.pow(1 - q, 3), txt;
+    if(sk === 'club') e = Math.floor(e * 9) / 9;
+    txt = fxFmt(p, from + (to - from) * e);
+    if(sk === 'hud' && q < .55 && q > 0) txt = txt.replace(/\d/g, function(){ return Math.floor(Math.random() * 10); });
+    if(q >= 1) txt = p.raw;
+    if(txt !== last){ last = txt; put(txt); if(sk === 'club' && q > 0){ el.classList.remove('fx-tick'); void el.offsetWidth; el.classList.add('fx-tick'); } }
+    if(q < 1) requestAnimationFrame(f);
+  })(performance.now());
+}
+function fxData(){
+  var seen = {}, i = 0;
+  document.querySelectorAll(FX_NUM).forEach(function(el){
+    if(el.closest('.fl-rest')) return;
+    var t = el.textContent, p = fxParse(t); if(!p || p.n === 0) return;
+    var pos = ui.screen + '|' + (el.closest('#sheet') ? 's' : 'a') + '|' + el.className + '|' + (i++), old = fxNums[pos];
+    seen[pos] = p.n;
+    if(old === p.n) return;
+    fxCount(el, old != null ? old : 0, p, el.closest('.dn-stats') ? 380 : 0);
+  });
+  fxNums = seen;
+  var drawn = {};
+  document.querySelectorAll('.m3f-svg, .m3w-spark').forEach(function(svg){
+    var lines = svg.querySelectorAll('.m3f-w, .m3f-e, polyline'), key = 'c|' + Array.prototype.map.call(lines, function(l){ return l.getAttribute('d') || l.getAttribute('points'); }).join('/');
+    drawn[key] = 1; if(fxDrawn[key]) return;
+    lines.forEach(function(l, k){
+      var len = 0; try{ len = l.getTotalLength(); }catch(e){} if(!len) return;
+      l.style.strokeDasharray = len; l.style.strokeDashoffset = len;
+      l.getBoundingClientRect();
+      l.style.transition = 'stroke-dashoffset ' + (svg.classList.contains('m3w-spark') ? .6 : .9) + 's cubic-bezier(.4,0,.2,1) ' + (k * .12) + 's';
+      l.style.strokeDashoffset = 0;
+      setTimeout(function(){ l.style.strokeDasharray = ''; l.style.strokeDashoffset = ''; l.style.transition = ''; }, 1300);
+    });
+    svg.classList.add('fx-draw');
+    svg.querySelectorAll('.m3f-dot').forEach(function(c, k, all){ c.style.animationDelay = (.15 + .75 * k / Math.max(1, all.length - 1)) + 's'; });
+  });
+  document.querySelectorAll('.bm-svg').forEach(function(svg){
+    var parts = svg.querySelectorAll('[class*="bm-l"]'), key = 'b|' + Array.prototype.map.call(parts, function(x){ return x.getAttribute('class'); }).join(',');
+    drawn[key] = 1; if(fxDrawn[key]) return;
+    svg.classList.add('fx-draw');
+    parts.forEach(function(x){ var lv = +((/bm-l(\d)/.exec(x.getAttribute('class')) || [0, 0])[1]); x.style.animationDelay = (lv * .09) + 's'; });
+    var list = svg.parentNode && svg.parentNode.querySelector('.bm-list'); if(list) list.classList.add('fx-draw');
+  });
+  fxDrawn = drawn;
+}
+
+/* --- 5. chaque style a sa façon d'arriver sur un écran --- */
+var fxPrevScr = null;
+function fxScreen(){
+  var app = document.getElementById('app'), scr = ui.screen + (ui.screen === 'prog' ? ui.progTab || '' : '');
+  if(fxPrevScr === null){ fxPrevScr = scr; return; }
+  if(scr === fxPrevScr) return; fxPrevScr = scr;
+  app.classList.remove('fx-in'); void app.offsetWidth; app.classList.add('fx-in');
+  clearTimeout(fxScreen.t); fxScreen.t = setTimeout(function(){ app.classList.remove('fx-in'); }, 900);
+  if(fxSkin() === 'hud'){ var sc = document.createElement('i'); sc.className = 'fx-scan'; sc.setAttribute('aria-hidden', 'true'); document.body.appendChild(sc); setTimeout(function(){ sc.remove(); }, 600); }
+  if(ui.screen === 'done'){ var dn = document.querySelector('.dn'); if(dn) dn.classList.add('fx-done'); }
+}
+
+var fxBaseRender = render;
+render = function(){
+  fxBaseRender();
+  var off = fxOff();
+  document.documentElement.classList.toggle('fx-off', off);
+  if(off){ ui.fxv = null; fxPrevScr = ui.screen; return; }
+  try{ fxScreen(); fxAfterValidate(); fxRollSuggestion(); fxData(); }catch(e){}
+};
+
+/* --- 10 dernières secondes de repos : l'anneau et la barre passent en orange et battent, petite vibration à l'entrée --- */
+var fxL10 = false, fxWasOver = false;
+setInterval(function(){
+  var ri = S.active ? restInfo() : null, on = !!(ri && !ri.over && ri.left <= 10 && ri.r.total > 12) && !fxOff();
+  if(on !== fxL10){ fxL10 = on; document.documentElement.classList.toggle('fx-l10', on); if(on) fxBuzz(15); }
+  var over = !!(ri && ri.over);
+  if(over && !fxWasOver && !fxOff()) setTimeout(function(){ var b = document.querySelector('.fl-rband, .restbar'); if(b){ b.classList.remove('fxa-end'); void b.offsetWidth; b.classList.add('fxa-end'); } }, 60);
+  fxWasOver = over;
+}, 200);
 
 /* retour après le tutoriel ; le Coach IA est retiré : on efface sa clé et sa conversation de ce téléphone */
 try{ var trBack = sessionStorage.getItem('m3000.tourback'); if(trBack){ sessionStorage.removeItem('m3000.tourback'); if(!S.active) ui.screen = trBack; } }catch(e){}
