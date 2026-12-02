@@ -477,6 +477,79 @@ html.club body .m3g-card>.m3s-row,html.club body .m3g-card>.m3g-it{border-bottom
 html.club body .m3g-alert{border:2px solid var(--c-brown)!important;border-radius:18px!important}
 html.club.dark body .m3g-card>.m3s-row,html.club.dark body .m3g-card>.m3g-it{border-bottom-color:var(--m3-line)!important}
 </style>
+
+<style id="ed7-v116">
+/* 02.12.2026 : éditeur de séance au style de l'app */
+.ed7-warn{margin:8px 0 0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--m3-accent) 10%,transparent);font-size:13px;font-weight:600}
+.ed7-head{display:flex;flex-direction:column;gap:6px;padding:10px 2px 14px}
+body input.ed7-title{border:0!important;background:transparent!important;box-shadow:none!important;padding:0!important;min-height:0!important;font-size:34px!important;font-weight:800!important;line-height:1.1!important;letter-spacing:-.04em;color:var(--m3-ink)!important;width:100%;border-radius:0!important;outline:0}
+body input.ed7-title:focus{box-shadow:0 2px 0 var(--m3-accent)!important}
+.ed7-meta{margin:0;font-size:13px;font-weight:600;color:var(--m3-muted);font-variant-numeric:tabular-nums}
+.ed7-day{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--m3-muted)}
+body .ed7-day select{flex:1;min-height:42px!important;padding:0 12px!important;border-radius:12px!important;border:1px solid var(--m3-line)!important;background:var(--m3-card)!important;color:var(--m3-ink)!important;font-size:15px!important;font-weight:700!important;text-transform:none;letter-spacing:0}
+.ed7-free{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.ed7-list{display:flex;flex-direction:column}
+.ed7-ex{background:var(--m3-card);border:1px solid var(--m3-line);border-radius:18px;overflow:hidden}
+.ed7-ex.open{border:2px solid var(--m3-accent)}.ed7-ex.sel{box-shadow:0 0 0 3px color-mix(in srgb,var(--m3-accent) 35%,transparent)}
+body button.ed7-exh{display:flex!important;align-items:center;gap:12px;width:100%;min-height:64px!important;padding:12px 14px!important;border:0!important;background:transparent!important;text-align:left;border-radius:0!important;box-shadow:none!important;color:var(--m3-ink)!important}
+.ed7-n{flex:none;width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;background:var(--m3-tint,rgba(0,0,0,.06))}
+.ed7-nm{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.ed7-nm b{font-size:16px;font-weight:800;letter-spacing:-.01em;line-height:1.2}.ed7-nm small{font-size:12px;font-weight:600;color:var(--m3-muted)}
+.ed7-chev{flex:none;font-size:18px;color:var(--m3-muted)}
+.ed7-body{display:flex;flex-direction:column;gap:12px;padding:0 14px 14px}
+body input.ed7-in{min-height:40px!important;padding:0 10px!important;border-radius:10px!important;border:1px solid var(--m3-line)!important;background:var(--m3-bg,transparent)!important;color:var(--m3-ink)!important;font-size:15px!important;font-weight:700!important;width:100%;min-width:0;box-shadow:none!important}
+body input.ed7-name{font-size:17px!important;font-weight:800!important}
+.ed7-sets{display:flex;flex-direction:column;gap:6px}
+.ed7-row{display:grid;grid-template-columns:38px minmax(0,1fr) 128px 30px;gap:6px;align-items:center}
+.ed7-hd span{font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--m3-muted)}
+body button.ed7-t{min-height:38px!important;padding:0!important;border-radius:10px!important;border:0!important;background:var(--m3-ink)!important;color:var(--m3-card)!important;font-size:13px!important;font-weight:800!important}
+body button.ed7-t.w{background:#F3E2C3!important;color:#8A5A12!important}
+.ed7-rest{display:grid;grid-template-columns:30px 1fr 30px;gap:3px;align-items:center}
+body .ed7-rest button,body button.ed7-x{min-height:34px!important;padding:0!important;border-radius:9px!important;border:0!important;background:var(--m3-tint,rgba(0,0,0,.06))!important;color:var(--m3-ink)!important;font-size:15px!important;font-weight:800!important}
+body .ed7-rest input{text-align:center;padding:0 2px!important}
+body button.ed7-x{background:transparent!important;color:var(--m3-muted)!important;font-size:13px!important}
+.ed7-hint,.ed7-note{margin:0;font-size:12px;line-height:1.4;color:var(--m3-muted)}
+.ed7-add{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+body .ed7-add button{min-height:42px!important;border-radius:12px!important;border:1px dashed var(--m3-line)!important;background:transparent!important;color:var(--m3-ink)!important;font-size:14px!important;font-weight:800!important}
+body .ed7-add button.w{border-color:#D9A75A!important;color:#8A5A12!important}
+.ed7-f{display:flex;flex-direction:column;gap:6px}.ed7-lbl{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--m3-muted)}
+.ed7-chips{display:flex;flex-wrap:wrap;gap:6px}
+.ed7-chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 6px 0 12px;border-radius:99px;background:var(--m3-tint,rgba(0,0,0,.06));font-size:13px;font-weight:700}
+body .ed7-chip button{min-height:28px!important;width:28px;padding:0!important;border:0!important;background:transparent!important;font-size:12px!important;color:var(--m3-muted)!important}
+body button.ed7-chip.add{padding:0 12px!important;border:1px dashed var(--m3-line)!important;background:transparent!important;color:var(--m3-ink)!important;min-height:34px!important;font-size:13px!important}
+.ed7-acts{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;padding-top:4px;border-top:1px solid var(--m3-line)}
+body .ed7-acts button{white-space:nowrap;min-height:40px!important;padding:0 4px!important;border:0!important;border-radius:10px!important;background:transparent!important;color:var(--m3-ink)!important;font-size:12px!important;font-weight:800!important}
+body .ed7-acts button[disabled]{opacity:.35}
+body .ed7-acts button.del,body .ed7-end button.del{color:#B4483A!important}
+body button.ed7-ss{align-self:flex-start;min-height:36px!important;padding:0 12px!important;border-radius:99px!important;border:1px solid var(--m3-line)!important;background:transparent!important;color:var(--m3-ink)!important;font-size:12px!important;font-weight:800!important}
+body button.ed7-ss.on{background:var(--m3-ink)!important;color:var(--m3-card)!important;border-color:var(--m3-ink)!important}
+.ed7-link{height:10px}
+body button.ed7-link.ss{height:auto;min-height:30px!important;margin:2px 0;padding:0!important;border:0!important;background:transparent!important;color:var(--m3-accent)!important;font-size:11px!important;font-weight:800!important;letter-spacing:.06em}
+.ed7-ssbar{position:sticky;bottom:96px;z-index:7;display:flex;flex-direction:column;gap:8px;margin-top:10px;padding:12px;border-radius:16px;background:var(--m3-card);border:2px solid var(--m3-accent);box-shadow:0 8px 24px rgba(0,0,0,.12);font-size:13px;font-weight:700}
+.ed7-ssbar>div,.ed7-bar>div,.ed7-conf{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+body .ed7-ssbar button,body .ed7-bar button,body .ed7-conf button{min-height:42px!important;border-radius:12px!important;border:1px solid var(--m3-line)!important;background:var(--m3-card)!important;color:var(--m3-ink)!important;font-size:14px!important;font-weight:800!important}
+body .ed7-ssbar button.go,body .ed7-bar button.go{background:var(--m3-ink)!important;color:var(--m3-card)!important;border-color:var(--m3-ink)!important}
+body .ed7-conf button.del{background:#B4483A!important;color:#fff!important;border-color:#B4483A!important}
+body button.ed7-addex{margin-top:14px;min-height:56px!important;border-radius:16px!important;border:1px dashed var(--m3-line)!important;background:transparent!important;color:var(--m3-ink)!important;font-size:16px!important;font-weight:800!important}
+.ed7-help{margin-top:12px;font-size:13px;color:var(--m3-muted)}.ed7-help summary{cursor:pointer;font-weight:700}.ed7-help p{margin:8px 0 0;line-height:1.5}
+.ed7-end{display:flex;flex-direction:column;gap:6px;margin:18px 0 8px}
+body .ed7-end>button{min-height:44px!important;border:0!important;background:transparent!important;color:var(--m3-ink)!important;font-size:14px!important;font-weight:700!important;text-decoration:underline;box-shadow:none!important}
+.ed7-bar{position:sticky;top:8px;z-index:8;flex-direction:column;gap:8px;margin:8px 0;padding:12px;border-radius:16px;background:var(--m3-card);border:2px solid var(--m3-accent);box-shadow:0 8px 24px rgba(0,0,0,.14);font-size:13px;font-weight:800}
+/* HUD */
+html.hud .ed7-ex,html.hud .ed7-ssbar,html.hud .ed7-bar{border-radius:var(--h-r,6px)}
+html.hud .ed7-ex.open,html.hud .ed7-ssbar,html.hud .ed7-bar{border-color:var(--h-fill)}
+html.hud body button.ed7-t{background:var(--h-fill)!important;color:var(--h-on)!important;border-radius:4px!important}
+html.hud body .ed7-ssbar button.go,html.hud body .ed7-bar button.go,html.hud body .ed7-ss.on{background:var(--h-fill)!important;color:var(--h-on)!important;border-color:var(--h-fill)!important}
+html.hud body button.ed7-link.ss{color:var(--h-fill)!important}
+/* Club 78 */
+html.club .ed7-ex{border:2px solid var(--c-brown);box-shadow:4px 4px 0 var(--c-mus)}
+html.club .ed7-ex.open,html.club .ed7-ssbar,html.club .ed7-bar{border-color:var(--c-brown)}
+html.club body button.ed7-t{background:var(--c-brown)!important;color:var(--c-cream,#fff)!important}
+html.club body .ed7-ssbar button.go,html.club body .ed7-bar button.go,html.club body .ed7-ss.on{background:var(--c-brown)!important;color:var(--c-cream,#fff)!important;border-color:var(--c-brown)!important}
+html.club body button.ed7-link.ss{color:var(--c-rust,var(--c-brown))!important}
+html.hud body button.ed7-t.w{background:transparent!important;color:var(--h-fill)!important;border:1px dashed var(--h-fill)!important}
+html.club body button.ed7-t.w{background:var(--c-mus)!important;color:var(--c-brown)!important}
+html.club body input.ed7-title,html.hud body input.ed7-title{background:transparent!important;border:0!important;box-shadow:none!important}
+</style>
 </head><body>
 
 <style>
@@ -3641,49 +3714,64 @@ function dayOptions(sel){
 }
 /* 02.12.2026 : durée estimée d'après le modèle (séries × temps moyen + repos), mise à jour à chaque modification */
 function edDurSec(w){ var t = 0; w.ex.forEach(function(e, i){ e.s.forEach(function(x, j){ t += x.warm ? 30 : 45; if(j < e.s.length - 1 || i < w.ex.length - 1) t += x.rest || e.rest || 90; }); t += 45; }); return t; }
-function edDurTxt(w){ return L('DURÉE ESTIMÉE : ~', 'ESTIMATED LENGTH: ~') + Math.max(1, Math.round(edDurSec(w) / 60)) + ' MIN · ' + plural(w.ex.reduce(function(n, e){ return n + e.s.filter(function(x){ return !x.warm; }).length; }, 0), L('SÉRIE', 'SET')).toUpperCase(); }
+function edDurMin(w){ var o = null; try{ if(ui.edSnap && ui.edSnap.id === w.id) o = JSON.parse(ui.edSnap.json); }catch(e){} var base = o || w, k = edDurSec(base) ? estDur(base) / edDurSec(base) : 1; return Math.max(5, Math.round(edDurSec(w) * k / 300) * 5); }
+function edDurTxt(w){ return '~' + edDurMin(w) + ' min · ' + w.ex.length + L(' exercice', ' exercise') + (w.ex.length > 1 ? 's' : '') + ' · ' + plural(w.ex.reduce(function(n, e){ return n + e.s.filter(function(x){ return !x.warm; }).length; }, 0), L('série', 'set')); }
 function vProgEditor(){
   var h = restBar() + '<div class="top"><span>PROGRAMMES</span>' + (S.active ? '<span class="lbl">SÉANCE EN COURS : NE CHANGE PAS</span>' : '') + '</div>';
-  /* level 3: one séance */
+  /* level 3: one séance — 02.12.2026 : éditeur refait au style de l'app (cartes repliées, séries en tableau) */
   if(ui.edWk && prog(ui.edWk)){
-    var w = prog(ui.edWk), pw = wkProg(w.id);
-    h += '<button data-a="wback" style="align-self:flex-start;border-width:2px">← ' + esc(pw.name).toUpperCase() + '</button>';
-    h += '<div class="fl2"><label class="lbl" for="w-name">NOM DE LA SÉANCE</label><input class="field disp" id="w-name" data-ed="wname" value="' + esc(w.name) + '" style="font-size:28px;min-height:56px"></div>';
-    h += '<div class="lbl" id="ed-dur" style="margin:-2px 0 2px">' + edDurTxt(w) + '</div>';
-    if(!pw.free) h += '<div class="fl2"><label class="lbl" for="w-day">JOUR</label><select class="field" id="w-day" data-ed="wday">' + dayOptions(w.day == null ? null : w.day) + '</select></div>';
-    else h += '<div class="grid2"><button class="solid" data-a="start" data-p="' + w.id + '">DÉMARRER</button><select class="field" data-ed="wmove" aria-label="Déplacer vers un programme"><option value="">Ranger dans un programme…</option>' + realProgs().filter(function(q){ return !q.demo; }).map(function(q){ return '<option value="' + q.id + '">' + esc(q.name) + '</option>'; }).join('') + '</select></div>';
+    var w = prog(ui.edWk), pw = wkProg(w.id), op = ui.edOpen;
+    if(ui.edLen != null && w.ex.length > ui.edLen) op = ui.edOpen = w.ex.length - 1; /* exercice ajouté : on l'ouvre */
+    ui.edLen = w.ex.length;
+    h = restBar() + '<button class="m4-back" data-a="wback">← ' + esc(pw.free ? L('Séances libres', 'Free sessions') : trText(pw.name)) + '</button>';
+    if(S.active) h += '<p class="ed7-warn">' + L('Séance en cours : tes changements s\'appliqueront à la prochaine.', 'Session in progress: changes apply to the next one.') + '</p>';
+    h += '<header class="ed7-head"><span class="m3-eyebrow">' + L('SÉANCE', 'SESSION') + (pw.free ? '' : ' · ' + esc(trText(pw.name)).toUpperCase()) + '</span>' +
+      '<input class="ed7-title" id="w-name" data-ed="wname" value="' + esc(w.name) + '" aria-label="' + L('Nom de la séance', 'Session name') + '" autocomplete="off">' +
+      '<p class="ed7-meta" id="ed-dur">' + edDurTxt(w) + '</p>';
+    if(!pw.free) h += '<label class="ed7-day"><span>' + L('Jour', 'Day') + '</span><select id="w-day" data-ed="wday">' + dayOptions(w.day == null ? null : w.day) + '</select></label>';
+    else h += '<div class="ed7-free"><button class="m3-primary" data-a="start" data-p="' + w.id + '">' + L('DÉMARRER', 'START') + ' <span>→</span></button><label class="ed7-day"><span>' + L('Ranger dans', 'Move to') + '</span><select data-ed="wmove" aria-label="' + L('Déplacer vers un programme', 'Move to a program') + '"><option value="">' + L('Un programme…', 'A program…') + '</option>' + realProgs().filter(function(q){ return !q.demo; }).map(function(q){ return '<option value="' + q.id + '">' + esc(q.name) + '</option>'; }).join('') + '</select></label></div>';
+    h += '</header><div class="ed7-list">';
     w.ex.forEach(function(e, i){
-      h += '<div class="box" style="display:flex;flex-direction:column;gap:8px"><div class="row between"><span class="lbl">EXERCICE ' + ('0'+(i+1)).slice(-2) + '</span><span class="row" style="gap:4px"><button class="chip" data-a="exmv" data-i="' + i + '" data-d="-1" aria-label="Monter"' + (i ? '' : ' disabled') + ' style="min-height:36px">↑</button><button class="chip" data-a="exmv" data-i="' + i + '" data-d="1" aria-label="Descendre"' + (i < w.ex.length - 1 ? '' : ' disabled') + ' style="min-height:36px">↓</button><button class="chip" data-a="exrep" data-i="' + i + '" aria-label="Remplacer l\'exercice" style="min-height:36px">⇄ ' + L('REMPLACER', 'SWAP') + '</button><button class="chip" data-a="exdel" data-i="' + i + '" aria-label="Supprimer l\'exercice" style="min-height:36px">✕</button></span></div>';
-      h += '<input class="field disp" id="e-name-' + i + '" data-ed="exname" data-i="' + i + '" value="' + esc(exDisp(e.name)) + '" aria-label="Nom de l\'exercice" style="font-size:22px">';
-      var cols = 'display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:6px';
-      h += '<div class="lbl" style="' + cols + '"><span>TYPE</span><span>REPS</span><span></span></div>';
-      var kk = 0;
-      e.s.forEach(function(t, j){
-        var lab = t.warm ? 'W' : ('0' + (++kk)).slice(-2), last = j === e.s.length - 1;
-        h += '<div style="' + cols + ';align-items:stretch">' +
-          '<button class="' + (t.warm ? '' : 'solid') + '" data-a="settype" data-i="' + i + '" data-j="' + j + '" aria-label="Basculer échauffement ou série de travail" style="padding:0;' + (t.warm ? 'border-style:dashed' : '') + '">' + lab + '</button>' +
-          '<input class="field" id="s-r-' + i + '-' + j + '" data-ed="setrange" data-i="' + i + '" data-j="' + j + '" value="' + esc(t.lo + (t.hi !== t.lo ? '-' + t.hi : '') + (t.sp ? ' (' + trText(t.sp) + ')' : '')) + '" placeholder="8-12" aria-label="Répétitions de la série ' + (j + 1) + '">' +
-          '<button data-a="setdel" data-i="' + i + '" data-j="' + j + '" aria-label="Supprimer la série ' + (j + 1) + '" style="padding:0;border-width:2px">✕</button></div>' +
-          '<div class="row" style="gap:6px;margin:-2px 0 6px 50px"><span class="lbl" style="flex:1;min-width:0">' + (last ? 'REPOS AVANT L\'EXO SUIVANT' : 'REPOS APRÈS') + '</span>' +
-          '<button class="chip" data-a="srest" data-i="' + i + '" data-j="' + j + '" data-d="-15" aria-label="Retirer 15 secondes" style="min-height:40px;min-width:48px;justify-content:center">−15</button>' +
-          '<input class="field tnum" id="s-t-' + i + '-' + j + '" data-ed="setrest" data-i="' + i + '" data-j="' + j + '" value="' + restIn(t.rest) + '" placeholder="1:30" aria-label="Repos après la série ' + (j + 1) + '" style="text-align:center;padding:0 4px;width:72px;min-height:40px;font-weight:700">' +
-          '<button class="chip" data-a="srest" data-i="' + i + '" data-j="' + j + '" data-d="15" aria-label="Ajouter 15 secondes" style="min-height:40px;min-width:48px;justify-content:center">+15</button></div>';
-      });
-      h += '<div class="grid2"><button data-a="setadd" data-i="' + i + '">+ SÉRIE</button><button data-a="setaddw" data-i="' + i + '" style="border-style:dashed">+ ÉCHAUFFEMENT</button></div>';
-      /* 26.11.2026 : alternatives (plusieurs possibles), choisies dans la bibliothèque ; en séance, on bascule de l'une à l'autre d'un tap */
-      var alts = (e.v || []).filter(function(x){ return fold(x) !== fold(e.name); });
-      h += '<div class="fl2 ed-alts"><span class="lbl">' + L('ALTERNATIVES', 'ALTERNATIVES') + '</span><div class="row" style="flex-wrap:wrap;gap:6px">' + alts.map(function(x){ return '<span class="chip ed-alt" style="min-height:40px;gap:8px;text-transform:none;letter-spacing:0">⇄ ' + esc(exDisp(x)) + '<button data-a="exaltdel" data-i="' + i + '" data-v="' + esc(x) + '" aria-label="' + L('Retirer l\'alternative ', 'Remove alternative ') + esc(exDisp(x)) + '" style="min-height:28px;width:28px;padding:0;border:0;background:transparent;font-size:14px">✕</button></span>'; }).join('') + '<button class="chip" data-a="exaltadd" data-i="' + i + '" style="min-height:40px;border-style:dashed">+ ' + L('ALTERNATIVE', 'ALTERNATIVE') + '</button></div>' + (alts.length ? '' : '<span class="lbl" style="opacity:.7;text-transform:none;letter-spacing:0;font-weight:600">' + L('Un exercice à faire à la place si la machine est prise. Même cible, même note.', 'An exercise to do instead if the machine is taken. Same target, same note.') + '</span>') + '</div>';
-      h += '<div class="fl2"><label class="lbl" for="e-cue-' + i + '">NOTE</label><input class="field" id="e-cue-' + i + '" data-ed="excue" data-i="' + i + '" value="' + esc(trText(e.cue || '')) + '" placeholder="Ex. Tempo 3-1-1-0"></div>' + (w.ex.length > 1 && !e.ss && !(w.ex[i - 1] && w.ex[i - 1].ss) ? '<button class="chip' + ((ui.edSel || []).indexOf(i) >= 0 ? ' on' : '') + '" data-a="exsel" data-i="' + i + '" aria-pressed="' + ((ui.edSel || []).indexOf(i) >= 0) + '" style="align-self:flex-start;min-height:40px">' + ((ui.edSel || []).indexOf(i) >= 0 ? '☑ ' : '☐ ') + L('CHOISIR POUR UN SUPERSET', 'PICK FOR A SUPERSET') + '</button>' : '') + (i < w.ex.length - 1 && e.ss ? '<button class="chip' + (e.ss ? ' on' : '') + '" data-a="exss" data-i="' + i + '" style="align-self:flex-start;min-height:40px">⇄ ' + L('EN SUPERSET AVEC LE SUIVANT · TOUCHER POUR DÉLIER', 'SUPERSET WITH THE NEXT ONE · TAP TO UNLINK') + '</button>' : '') + '</div>';
+      var open = op === i, work = e.s.filter(function(x){ return !x.warm; }), nw = e.s.length - work.length;
+      var rg = work.map(function(x){ return x.lo + (x.hi !== x.lo ? '–' + x.hi : ''); }), same = rg.every(function(x){ return x === rg[0]; });
+      var sub = (work.length ? (same ? work.length + ' × ' + rg[0] : rg.join(' · ')) + L(' reps', ' reps') : L('Aucune série', 'No sets')) + (work[0] ? ' · ' + restLbl(work[0].rest || e.rest || 90) : '') + (nw ? ' · ' + nw + ' W' : '');
+      var sel = (ui.edSel || []).indexOf(i) >= 0;
+      h += '<section class="ed7-ex' + (open ? ' open' : '') + (sel ? ' sel' : '') + '">';
+      h += '<button class="ed7-exh" data-a="edopen" data-i="' + i + '" aria-expanded="' + open + '"><span class="ed7-n">' + ('0' + (i + 1)).slice(-2) + '</span><span class="ed7-nm"><b>' + esc(exDisp(e.name)) + '</b><small>' + sub + '</small></span><span class="ed7-chev" aria-hidden="true">' + (open ? '⌃' : '⌄') + '</span></button>';
+      if(open){
+        h += '<div class="ed7-body">';
+        h += '<input class="ed7-in ed7-name" id="e-name-' + i + '" data-ed="exname" data-i="' + i + '" value="' + esc(exDisp(e.name)) + '" aria-label="' + L('Nom de l\'exercice', 'Exercise name') + '" autocomplete="off">';
+        h += '<div class="ed7-sets"><div class="ed7-row ed7-hd"><span>' + L('SÉRIE', 'SET') + '</span><span>REPS</span><span>' + L('REPOS', 'REST') + '</span><span></span></div>';
+        var kk = 0;
+        e.s.forEach(function(t, j){
+          var lab = t.warm ? 'W' : String(++kk);
+          h += '<div class="ed7-row"><button class="ed7-t' + (t.warm ? ' w' : '') + '" data-a="settype" data-i="' + i + '" data-j="' + j + '" aria-label="' + L('Basculer échauffement ou série de travail', 'Toggle warm-up or work set') + '">' + lab + '</button>' +
+            '<input class="ed7-in" id="s-r-' + i + '-' + j + '" data-ed="setrange" data-i="' + i + '" data-j="' + j + '" value="' + esc(t.lo + (t.hi !== t.lo ? '-' + t.hi : '') + (t.sp ? ' (' + trText(t.sp) + ')' : '')) + '" placeholder="8-12" inputmode="text" aria-label="' + L('Répétitions de la série ', 'Reps for set ') + (j + 1) + '">' +
+            '<span class="ed7-rest"><button data-a="srest" data-i="' + i + '" data-j="' + j + '" data-d="-15" aria-label="' + L('Retirer 15 secondes', 'Remove 15 seconds') + '">−</button><input class="ed7-in tnum" id="s-t-' + i + '-' + j + '" data-ed="setrest" data-i="' + i + '" data-j="' + j + '" value="' + restIn(t.rest) + '" placeholder="1:30" aria-label="' + L('Repos après la série ', 'Rest after set ') + (j + 1) + '"><button data-a="srest" data-i="' + i + '" data-j="' + j + '" data-d="15" aria-label="' + L('Ajouter 15 secondes', 'Add 15 seconds') + '">+</button></span>' +
+            '<button class="ed7-x" data-a="setdel" data-i="' + i + '" data-j="' + j + '" aria-label="' + L('Supprimer la série ', 'Delete set ') + (j + 1) + '">✕</button></div>';
+        });
+        h += '</div><p class="ed7-hint">' + L('Le repos de la dernière série est celui avant l\'exercice suivant. Touche le numéro pour passer une série en échauffement (W).', 'The last set\'s rest is the one before the next exercise. Tap the number to make a set a warm-up (W).') + '</p>';
+        h += '<div class="ed7-add"><button data-a="setadd" data-i="' + i + '">+ ' + L('Série', 'Set') + '</button><button class="w" data-a="setaddw" data-i="' + i + '">+ ' + L('Échauffement', 'Warm-up') + '</button></div>';
+        var alts = (e.v || []).filter(function(x){ return fold(x) !== fold(e.name); });
+        h += '<div class="ed7-f"><span class="ed7-lbl">' + L('Alternatives', 'Alternatives') + '</span><div class="ed7-chips">' + alts.map(function(x){ return '<span class="ed7-chip">⇄ ' + esc(exDisp(x)) + '<button data-a="exaltdel" data-i="' + i + '" data-v="' + esc(x) + '" aria-label="' + L('Retirer l\'alternative ', 'Remove alternative ') + esc(exDisp(x)) + '">✕</button></span>'; }).join('') + '<button class="ed7-chip add" data-a="exaltadd" data-i="' + i + '">+ ' + L('Alternative', 'Alternative') + '</button></div>' + (alts.length ? '' : '<small class="ed7-note">' + L('À faire à la place si la machine est prise : même cible, même note.', 'To do instead if the machine is taken: same target, same note.') + '</small>') + '</div>';
+        h += '<div class="ed7-f"><label class="ed7-lbl" for="e-cue-' + i + '">' + L('Note', 'Note') + '</label><input class="ed7-in" id="e-cue-' + i + '" data-ed="excue" data-i="' + i + '" value="' + esc(trText(e.cue || '')) + '" placeholder="' + L('Ex. Tempo 3-1-1-0', 'E.g. Tempo 3-1-1-0') + '" autocomplete="off"></div>';
+        h += '<div class="ed7-acts"><button data-a="exmv" data-i="' + i + '" data-d="-1"' + (i ? '' : ' disabled') + '>↑ ' + L('Monter', 'Up') + '</button><button data-a="exmv" data-i="' + i + '" data-d="1"' + (i < w.ex.length - 1 ? '' : ' disabled') + '>↓ ' + L('Descendre', 'Down') + '</button><button data-a="exrep" data-i="' + i + '">⇄ ' + L('Remplacer', 'Replace') + '</button><button class="del" data-a="exdel" data-i="' + i + '">' + L('Supprimer', 'Delete') + '</button></div>';
+        if(w.ex.length > 1 && !e.ss && !(w.ex[i - 1] && w.ex[i - 1].ss)) h += '<button class="ed7-ss' + (sel ? ' on' : '') + '" data-a="exsel" data-i="' + i + '" aria-pressed="' + sel + '">' + (sel ? '☑ ' : '☐ ') + L('Choisir pour un superset', 'Pick for a superset') + '</button>';
+        h += '</div>';
+      }
+      h += '</section>';
+      if(i < w.ex.length - 1) h += e.ss ? '<button class="ed7-link ss" data-a="exss" data-i="' + i + '" aria-label="' + L('Délier le superset', 'Unlink the superset') + '">⇄ SUPERSET · ' + L('toucher pour délier', 'tap to unlink') + '</button>' : '<div class="ed7-link"></div>';
     });
-    if(!w.ex.length) h += '<div class="empty">Aucun exercice dans cette séance. Ajoute le premier ci-dessous.</div>';
+    h += '</div>';
+    if(!w.ex.length) h += '<p class="ed7-empty">' + L('Aucun exercice dans cette séance. Ajoute le premier ci-dessous.', 'No exercises in this session yet. Add the first one below.') + '</p>';
     var esl = ui.edSel || [];
-    if(esl.length) h += '<div class="box ed-ssbar" style="position:sticky;bottom:96px;z-index:7;display:flex;flex-direction:column;gap:8px"><span class="lbl">' + (esl.length < 2 ? L('Choisis un 2e exercice pour le superset', 'Pick a 2nd exercise for the superset') : L('2 exercices choisis', '2 exercises picked')) + '</span><div class="grid2"><button data-a="exselno">' + L('ANNULER', 'CANCEL') + '</button><button class="solid" data-a="exssgo"' + (esl.length < 2 ? ' disabled' : '') + '>⇄ ' + L('GROUPER EN SUPERSET', 'MAKE A SUPERSET') + '</button></div></div>';
-    h += '<button class="solid" data-a="exadd" style="min-height:56px">+ AJOUTER UN EXERCICE</button>';
-    if(isEN()) h += '<div class="empty" style="border-style:solid">Tap <b>01</b> or <b>W</b> to switch a set between warm-up and work set. Reps: <b>4-6</b> for a range, <b>8</b> for a fixed number, <b>6-10 (AMRAP drop set)</b> for a special technique. Rest: <b>1:30</b> or <b>90</b>. The rest on the last set is the one before the next exercise. Warm-ups don\'t count toward progression. Changes apply from the next session.</div>';
-    else h += '<div class="empty" style="border-style:solid">Touche <b>01</b> ou <b>W</b> pour passer une série en échauffement ou en série de travail. Reps : <b>4-6</b> pour une fourchette, <b>8</b> pour un nombre fixe, <b>6-10 (dégressive AMRAP)</b> pour une technique spéciale. Repos : <b>1:30</b> ou <b>90</b>. Le repos de la dernière série est celui avant l\'exercice suivant. Les échauffements ne comptent pas dans la progression. Les changements s\'appliquent dès la prochaine séance.</div>';
-    h += '<button data-a="wdup">⧉ ' + L('DUPLIQUER CETTE SÉANCE', 'DUPLICATE THIS SESSION') + '</button>';
-    if(ui.confirm === 'wdel') h += '<div class="grid2"><button data-a="noconfirm">ANNULER</button><button class="solid" data-a="wdel">SUPPRIMER</button></div>';
-    else h += '<button data-a="askwdel" style="border-style:dashed">SUPPRIMER CETTE SÉANCE</button>';
+    if(esl.length) h += '<div class="ed7-ssbar"><span>' + (esl.length < 2 ? L('Choisis un 2e exercice pour le superset', 'Pick a 2nd exercise for the superset') : L('2 exercices choisis', '2 exercises picked')) + '</span><div><button data-a="exselno">' + L('Annuler', 'Cancel') + '</button><button class="go" data-a="exssgo"' + (esl.length < 2 ? ' disabled' : '') + '>⇄ ' + L('Grouper en superset', 'Make a superset') + '</button></div></div>';
+    h += '<button class="ed7-addex" data-a="exadd">+ ' + L('Ajouter un exercice', 'Add an exercise') + '</button>';
+    h += '<details class="ed7-help"><summary>' + L('Comment écrire les reps et le repos', 'How to write reps and rest') + '</summary><p>' + L('Reps : <b>4-6</b> pour une fourchette, <b>8</b> pour un nombre fixe, <b>6-10 (dégressive AMRAP)</b> pour une technique spéciale. Repos : <b>1:30</b> ou <b>90</b>. Les échauffements ne comptent pas dans la progression. Les changements s\'appliquent dès la prochaine séance.', 'Reps: <b>4-6</b> for a range, <b>8</b> for a fixed number, <b>6-10 (AMRAP drop set)</b> for a special technique. Rest: <b>1:30</b> or <b>90</b>. Warm-ups don\'t count toward progression. Changes apply from the next session.') + '</p></details>';
+    h += '<div class="ed7-end"><button data-a="wdup">⧉ ' + L('Dupliquer cette séance', 'Duplicate this session') + '</button>';
+    if(ui.confirm === 'wdel') h += '<div class="ed7-conf"><button data-a="noconfirm">' + L('Annuler', 'Cancel') + '</button><button class="del" data-a="wdel">' + L('Supprimer', 'Delete') + '</button></div>';
+    else h += '<button class="del" data-a="askwdel">' + L('Supprimer cette séance', 'Delete this session') + '</button>';
+    h += '</div>';
     return h + nav('prog');
   }
   /* level 2: one programme */
@@ -6277,6 +6365,7 @@ document.addEventListener('click', function(ev){
     case 'exbar': m3map('exBar')[fold(el.getAttribute('data-n'))] = !barOn(el.getAttribute('data-n')); save(); return stop();
     case 'exwarm': var wk = fold(el.getAttribute('data-n')), aw = m3map('autoWarm'); if(aw[wk]) delete aw[wk]; else aw[wk] = true; save(); return stop();
     case 'barw': S.settings[isLb() ? 'barWLb' : 'barW'] = +el.getAttribute('data-v'); save(); return stop();
+    case 'edopen': var eo = +el.getAttribute('data-i'); ui.edOpen = ui.edOpen === eo ? null : eo; return stop();
     case 'exsel':
       var sx = +el.getAttribute('data-i'), sl = ui.edSel = ui.edSel || [], sk = sl.indexOf(sx);
       if(sk >= 0) sl.splice(sk, 1); else { if(sl.length >= 2) sl.shift(); sl.push(sx); }
@@ -7252,9 +7341,7 @@ save = function(){
 };
 function edBar(){
   var on = edDirty();
-  return '<div id="ed-bar" style="display:' + (on ? 'flex' : 'none') + ';position:sticky;top:8px;z-index:6;flex-direction:column;gap:8px;padding:10px;border:2px solid currentColor;background:var(--bg, #fff)">' +
-    '<span class="lbl">' + L('MODIFICATIONS NON ENREGISTRÉES', 'UNSAVED CHANGES') + '</span>' +
-    '<div class="grid2"><button data-a="eddrop">' + L('ANNULER LES MODIFS', 'DISCARD CHANGES') + '</button><button class="solid" data-a="edsave">' + L('ENREGISTRER', 'SAVE') + '</button></div></div>';
+  return '<div id="ed-bar" class="ed7-bar" style="display:' + (on ? 'flex' : 'none') + '"><span>' + L('Modifications non enregistrées', 'Unsaved changes') + '</span><div><button data-a="eddrop">' + L('Annuler', 'Discard') + '</button><button class="go" data-a="edsave">' + L('Enregistrer', 'Save') + '</button></div></div>';
 }
 legacyProgView = function(){
   var h = edBaseView();
