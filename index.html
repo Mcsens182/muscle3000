@@ -460,6 +460,34 @@ html.club #sh .sh-go{background:var(--c-or)!important;color:#FFF6E4!important}
 .yr-share svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 html.hud .yr-share{border-radius:var(--h-r,6px)!important;border-color:var(--h-fill)!important}html.club .yr-share{border:3px solid var(--c-brown)!important}
 </style>
+<style id="set-v94">
+/* 02.12.2026 : réglages rangés en familles, chaque famille dans une carte */
+.m3g{padding-bottom:22px!important}
+.m3g .m3s-lbl{margin-bottom:10px}
+.m3g-card{background:var(--m3-card);border:1px solid var(--m3-line);border-radius:16px;overflow:hidden}
+.m3g-card>.m3s-row,.m3g-card>.m3g-it{padding:14px 14px!important;border-bottom:1px solid var(--m3-line)!important;box-sizing:border-box;width:100%}
+.m3g-card>:last-child{border-bottom:0!important}
+.m3g-t{font-size:14px;font-weight:600;color:var(--m3-ink);margin:0 0 9px;letter-spacing:-.01em}
+.m3g-it .m3s-note{margin:9px 0 0}
+.m3g-it .m3s-swatches{gap:6px}
+.m3g-it .m3s-confirm{margin:0}
+.m3g-card>.m3g-fold{padding:0!important}
+.m3g-card>.m3g-fold>.m3s-row{padding:14px 14px!important;border-bottom:0!important}
+.m3g-fold .m3g-body{padding:0 14px 14px}
+.m3g-val{display:inline-flex!important;flex-direction:row!important;align-items:center;gap:8px;flex:none;color:var(--m3-muted);font-size:13px;font-weight:600}
+.m3g-val b{font-size:17px;color:var(--m3-muted)}
+.m3g-alert{display:flex;justify-content:space-between;align-items:center;gap:10px;width:calc(100% - 4px);margin:0 2px 24px;padding:12px 14px!important;border-radius:14px!important;text-align:left;font-size:13px!important;font-weight:600!important;color:var(--m3-ink)!important;background:color-mix(in srgb,var(--fx-warn,#D9862B) 14%,var(--m3-card))!important;border:1px solid color-mix(in srgb,var(--fx-warn,#D9862B) 45%,transparent)!important;min-height:0!important;cursor:pointer;box-sizing:border-box}
+.m3g-alert b{flex:none;color:var(--m3-ink);font-weight:800}
+.m3g-end{padding-top:6px!important}
+.m3g-end>.m3s-row.danger{justify-content:center;border:0!important;padding:14px 2px!important}
+html.hud body .m3g-card{border-color:color-mix(in srgb,var(--m3-accent) 32%,var(--m3-line));border-radius:var(--h-r)}
+html.hud body .m3g-alert{border-radius:var(--h-r)!important}
+html.hud.neg body .m3g-card{border:2px solid var(--m3-ink)}
+html.club body .m3g-card{border:2px solid var(--c-brown);border-radius:18px;box-shadow:4px 4px 0 var(--c-mus)}
+html.club body .m3g-card>.m3s-row,html.club body .m3g-card>.m3g-it{border-bottom-color:color-mix(in srgb,var(--c-brown) 22%,transparent)!important}
+html.club body .m3g-alert{border:2px solid var(--c-brown)!important;border-radius:18px!important}
+html.club body .m3g-section{margin-bottom:4px}
+</style>
 </head><body>
 
 <style>
@@ -3606,14 +3634,14 @@ function vHist(){
    the shape button) stay out on purpose: they are meant to be found. */
 var CHANGELOG = [
   {v:'1.20', d:'02.12.26', t:'Une appli plus vivante',
-   summary:['Valider une série donne un retour : la coche s\'anime, le téléphone vibre, et un badge RECORD s\'affiche quand tu bats ton meilleur niveau sur l\'exercice.','Le repos se vide en continu, avec un halo aux couleurs du thème qui pulse sur les 10 dernières secondes ; réduit, il se rétracte dans le bandeau du haut.','Ouvrir un exercice en séance : la carte se soulève et les séries arrivent en cascade.','Les chiffres montent, les courbes se tracent et la carte du corps se colore quand tu ouvres un écran.','Chaque style arrive à sa façon : fondu et titres par masque en Édito, balayage scanner en HUD, rebond en Club 78.','En séance, un bouton « Timer » lance un chrono à la durée de ton choix, sans cocher de série.','Profil › Verrouillage de l\'écran : tu choisis si l\'écran reste allumé tout le temps, seulement en séance, ou se verrouille normalement.'],
+   summary:['Valider une série donne un retour : la coche s\'anime, le téléphone vibre, et un badge RECORD s\'affiche quand tu bats ton meilleur niveau sur l\'exercice.','Le repos se vide en continu, avec un halo aux couleurs du thème qui pulse sur les 10 dernières secondes ; réduit, il se rétracte dans le bandeau du haut.','Ouvrir un exercice en séance : la carte se soulève et les séries arrivent en cascade.','Les chiffres montent, les courbes se tracent et la carte du corps se colore quand tu ouvres un écran.','Chaque style arrive à sa façon : fondu et titres par masque en Édito, balayage scanner en HUD, rebond en Club 78.','En séance, un bouton « Timer » lance un chrono à la durée de ton choix, sans cocher de série.','Profil › Verrouillage de l\'écran : tu choisis si l\'écran reste allumé tout le temps, seulement en séance, ou se verrouille normalement.','Le Profil est rangé en 4 familles (Apparence, En séance, Mes données, Aide), avec un bouton fond clair ou sombre à part.'],
    sections:[
     {t:'Récompenses', items:['Série validée : la coche apparaît avec un rebond et un halo, petite vibration (Android).','Nouveau record : badge RECORD doré, flash bref et vibration plus marquée.','Charge proposée qui monte : le chiffre défile depuis ta charge de la dernière fois.','Écran de fin : le compteur monte, le bloc record arrive, puis les deux stats.']},
     {t:'Repos', items:['L\'anneau et les barres se vident en continu, sans petits sauts.','10 dernières secondes : anneau, chiffres et barre en orange qui battent, halo aux couleurs du thème qui pulse derrière l\'anneau, petite vibration à l\'entrée.','« Réduire » : le plein écran se rétracte dans le bandeau du haut ; toucher le bandeau le fait ressortir.','Fin du repos : le bandeau en haut fait un flash.']},
     {t:'Données', items:['Courbes de progression et mini-graphiques tracés de gauche à droite.','Séries par muscle : la silhouette se colore et les barres se remplissent.','Chiffres des stats qui montent : en douceur en Édito, en défilement façon scanner en HUD, à la manière d\'un tableau mécanique en Club 78.']},
     {t:'Séance', items:['Ouvrir un exercice : la carte se soulève un instant et les séries arrivent l\'une après l\'autre.']},
     {t:'Timer libre', items:['En séance, bouton « ⏱ Timer » en haut à côté du chrono : choisis 0:30, 1:00, 1:30, 2:00, 3:00 ou 5:00, le compte à rebours se lance sans cocher de série.','Même écran que le repos (±15 s, Réduire), bandeau « TIMER » une fois réduit. La dernière durée choisie est retenue.','Cocher une série pendant le timer le remplace par le repos normal.']},
-    {t:'Réglages', items:['Profil › Animations : un interrupteur pour tout couper. Elles sont aussi coupées si ton téléphone demande moins d\'animations.','Profil › Verrouillage de l\'écran : Jamais (écran toujours allumé dans l\'appli, comme avant), Hors séance (allumé seulement pendant une séance) ou Automatique (le téléphone se verrouille selon ses réglages).']}
+    {t:'Réglages', items:['Profil rangé en 4 familles, chacune dans sa carte : Apparence (style, coloris, fond clair ou sombre, langue, animations), En séance (paliers de charge, écran allumé, alerte de fin de repos), Mes données (sauvegarde, rappel, restauration, Excel, import CSV) et Aide (nouveautés, tutoriel, accueil).','Fond clair ou sombre : un bouton à part, plus besoin de toucher le coloris déjà choisi.','Paliers, langue et rappel de sauvegarde : la ligne affiche la valeur, un tap ouvre les choix.','Écran allumé : Toujours, En séance ou Jamais (le téléphone se verrouille selon ses réglages).','Quand la dernière sauvegarde date de plus de 30 jours, un rappel s\'affiche en haut du Profil. « Effacer toutes les données » est rangé tout en bas, à l\'écart.','Animations : un interrupteur pour tout couper. Elles sont aussi coupées si ton téléphone demande moins d\'animations.']}
    ]},
   {v:'1.19', d:'01.12.26', t:'Tutoriel guidé, bilan de l\'année',
    summary:['Un tour guidé montre l\'appli en direct, écran par écran : la zone expliquée reste nette, avec un contour de ta couleur, le reste passe en flou.','Il s\'ouvre une fois après le premier lancement, et tu peux le refaire quand tu veux dans Profil › Revoir le tutoriel.','Le Coach quitte l\'appli : la barre du bas passe à quatre onglets, plus courte et centrée.','Nouveau dans le Journal : le bilan de ton année. Et sur chaque séance, deux boutons : « Partager en story » et « Copier pour une IA ».'],
@@ -5638,60 +5666,94 @@ function m3NewsRow(nw){
 function m3sConfirm(text, action, label){
   return '<div class="m3s-confirm"><p>' + text + '</p><div><button data-a="noconfirm">' + L('Annuler', 'Cancel') + '</button><button class="danger" data-a="' + action + '">' + label + '</button></div></div>';
 }
+/* 02.12.2026 : réglages rangés en 4 familles (Apparence, En séance, Mes données, Aide) — maquette « A » choisie par Maxence */
+function m3gSeg(a, cur, opts){
+  return '<div class="m3s-seg" role="group">' + opts.map(function(o){ var on = cur === o[0]; return '<button data-a="' + a + '" data-v="' + o[0] + '" class="' + (on ? 'on' : '') + '" aria-pressed="' + on + '">' + o[1] + '</button>'; }).join('') + '</div>';
+}
+/* ligne repliée qui affiche la valeur, et s'ouvre sur ses choix quand on la touche */
+function m3gFold(key, title, val, body){
+  var op = ui.setOpen === key;
+  return '<div class="m3g-it m3g-fold' + (op ? ' open' : '') + '"><button class="m3s-row" data-a="setopen" data-v="' + key + '" aria-expanded="' + op + '"><span>' + title + '</span><span class="m3g-val">' + val + '<b>' + (op ? '⌃' : '›') + '</b></span></button>' + (op ? '<div class="m3g-body">' + body + '</div>' : '') + '</div>';
+}
 function vSet(){
-  var en = isEN(), cur = m3Theme(), h = restBar();
+  var en = isEN(), cur = m3Theme(), h = restBar(), sk = m3Skin(), dk = m3Dark();
   h += '<header class="m3-page-head"><span class="m3-eyebrow">' + L('PROFIL', 'PROFILE') + '</span><h1>' + L('Tes', 'Your') + '<br><em>' + L('réglages.', 'settings.') + '</em></h1></header>';
-  /* 02.12.2026 : la pastille du Profil (barre du bas) se retrouve ici, sur la ligne Nouveautés, remontée en haut tant qu'elle n'est pas lue */
-  if(unreadLog()) h += m3NewsRow(true);
-  var sk = m3Skin();
-  h += '<section class="m3s-sec"><div class="m3s-lbl">' + L('STYLE', 'STYLE') + '</div><div class="m3s-seg" role="group"><button data-a="m3skin" data-v="edito" class="' + (sk === 'edito' ? 'on' : '') + '" aria-pressed="' + (sk === 'edito') + '">' + L('Édito', 'Edito') + '</button><button data-a="m3skin" data-v="hud" class="' + (sk === 'hud' ? 'on' : '') + '" aria-pressed="' + (sk === 'hud') + '">HUD</button><button data-a="m3skin" data-v="club" class="' + (sk === 'club' ? 'on' : '') + '" aria-pressed="' + (sk === 'club') + '">Club 78</button></div>';
-  h += '</section>';
-  h += '<section class="m3s-sec"><div class="m3s-lbl">' + L('COLORIS', 'COLOR') + '</div><div class="m3s-swatches" role="group">' + Object.keys(M3_THEMES).map(function(k){
-    var t = m3Pal(k), dk = m3Dark();
-    return '<button class="m3s-sw' + (k === cur ? ' on' : '') + '" data-a="m3theme" data-t="' + k + '" aria-pressed="' + (k === cur) + '"' + (k === cur ? ' aria-label="' + (en ? t.en : t.fr) + ' · ' + (dk ? L('fond noir, touche pour passer en fond blanc', 'black background, tap for white') : L('fond blanc, touche pour passer en fond noir', 'white background, tap for black')) + '"' : '') + '><i style="background:' + (t.fill || t.accent) + '">' + (k === cur ? '<u class="m3s-flip" aria-hidden="true"></u>' : '') + '</i><span>' + (en ? t.en : t.fr) + '</span></button>';
-  }).join('') + '</div></section>';
-  h += '<section class="m3s-sec"><div class="m3s-lbl">' + L('LANGUE', 'LANGUAGE') + '</div><div class="m3s-seg" role="group"><button data-a="lang" data-v="fr" class="' + (en ? '' : 'on') + '" aria-pressed="' + !en + '">Français</button><button data-a="lang" data-v="en" class="' + (en ? 'on' : '') + '" aria-pressed="' + en + '">English</button></div></section>';
-  h += '<section class="m3s-sec"><div class="m3s-lbl">' + L('PALIER DE CHARGE · BARRE, MACHINE, POULIE', 'WEIGHT STEP · BARBELL, MACHINE, CABLE') + '</div><div class="m3s-seg" role="group">' + [1, 1.25, 2, 2.5, 5].map(function(v){
-    return '<button data-a="inc" data-v="' + v + '" class="' + (inc() === v ? 'on' : '') + '" aria-pressed="' + (inc() === v) + '">' + kg(v) + ' kg</button>';
-  }).join('') + '</div></section>';
-  h += '<section class="m3s-sec"><div class="m3s-lbl">' + L('PALIER DE CHARGE · HALTÈRES', 'WEIGHT STEP · DUMBBELLS') + '</div><div class="m3s-seg" role="group">' + [1, 1.25, 2, 2.5, 5].map(function(v){
-    return '<button data-a="incdb" data-v="' + v + '" class="' + (incDb() === v ? 'on' : '') + '" aria-pressed="' + (incDb() === v) + '">' + kg(v) + ' kg</button>';
-  }).join('') + '</div></section>';
-  var wm = wakeMode();
-  h += '<section class="m3s-sec"><div class="m3s-lbl">' + L('VERROUILLAGE DE L\'ÉCRAN', 'SCREEN LOCK') + '</div><div class="m3s-seg" role="group">' + [['on', L('Jamais', 'Never')], ['session', L('Hors séance', 'Outside sessions')], ['auto', L('Automatique', 'Automatic')]].map(function(o){
-    return '<button data-a="wakemode" data-v="' + o[0] + '" class="' + (wm === o[0] ? 'on' : '') + '" aria-pressed="' + (wm === o[0]) + '">' + o[1] + '</button>';
-  }).join('') + '</div><p class="m3s-note" style="margin-top:8px">' + (wm === 'on' ? L('L\'écran reste allumé tant que l\'appli est ouverte.', 'The screen stays on while the app is open.') : wm === 'session' ? L('L\'écran reste allumé pendant une séance, et se verrouille normalement le reste du temps.', 'The screen stays on during a session and locks normally the rest of the time.') : L('Le téléphone se verrouille selon ses propres réglages, même en séance.', 'Your phone locks with its own settings, even during a session.')) + '</p></section>';
-  h += m3PushRow() + fxRow();
+  /* la pastille du Profil (barre du bas) se retrouve ici, sur la ligne Nouveautés, remontée en haut tant qu'elle n'est pas lue */
   var nw = unreadLog();
-  h += '<section class="m3s-sec"><div class="m3s-list"><button class="m3s-row" data-a="onbreplay"><span>' + L('Revoir l\'accueil', 'Replay the welcome') + '<small>' + L('Le parcours du premier lancement, en mode test', 'The first-launch flow, in test mode') + '</small></span><b>›</b></button><button class="m3s-row" data-a="tourgo"><span>' + L('Revoir le tutoriel', 'Replay the tour') + '<small>' + L('Le tour guidé de l\'appli, écran par écran', 'A guided tour of the app, screen by screen') + '</small></span><b>›</b></button></div></section>';
-  if(!nw) h += m3NewsRow(false);
+  if(nw) h += m3NewsRow(true);
   var nH = S.history.length, last = S.settings.lastExport, ago = last ? Math.floor((Date.now() - last) / DAYMS) : null, und = undoInfo();
   var when = !last ? L('aucune sauvegarde pour l\'instant', 'no backup yet') : ago < 1 ? L('aujourd\'hui', 'today') : ago === 1 ? L('hier', 'yesterday') : L('il y a ' + ago + ' jours', ago + ' days ago');
-  h += '<section class="m3s-sec"><div class="m3s-lbl">' + L('SAUVEGARDE', 'BACKUP') + '</div>';
-  h += '<p class="m3s-note">' + L('Tes ' + nH + ' séances sont enregistrées sur ce téléphone. Garde une sauvegarde ailleurs (mail, Drive) pour tout récupérer en cas de besoin.', 'Your ' + nH + ' sessions are stored on this phone. Keep a backup somewhere else (email, Drive) to get everything back if needed.') + '</p>';
-  h += '<div class="m3s-sub">' + L('Me la proposer en fin de séance', 'Offer it after a session') + '</div><div class="m3s-seg" role="group" style="margin-bottom:14px">' + [[5, L('5 séances', '5 sessions')], [10, L('10 séances', '10 sessions')], [20, L('20 séances', '20 sessions')], [0, L('Jamais', 'Never')]].map(function(o){ var on = m3BkEvery() === o[0]; return '<button data-a="bkevery" data-v="' + o[0] + '" class="' + (on ? 'on' : '') + '" aria-pressed="' + on + '">' + o[1] + '</button>'; }).join('') + '</div>';
-  h += '<div class="m3s-list">';
-  h += '<button class="m3s-row" data-a="bknow"><span>' + L('Exporter une sauvegarde', 'Export a backup') + '<small>' + L('Dernière : ', 'Last: ') + when + '</small></span>' + (!last || ago >= 30 ? '<span class="m3s-badge">' + L('À FAIRE', 'TO DO') + '</span>' : '<b>›</b>') + '</button>';
-  h += '<label class="m3s-row" for="restorefile"><span>' + L('Restaurer une sauvegarde', 'Restore a backup') + '<small>' + L('Remplace les données actuelles, annulable', 'Replaces current data, can be undone') + '</small></span><b>›</b></label><input type="file" id="restorefile" hidden>';
-  if(ui.restore) h += m3sConfirm(L('Remplacer tes ' + nH + ' séances par les ' + ui.restore.history.length + ' du fichier ? Une copie de tes données actuelles est gardée.', 'Replace your ' + nH + ' sessions with the ' + ui.restore.history.length + ' in the file? A copy of your current data is kept.'), 'restoreok', L('Remplacer', 'Replace')).replace('data-a="noconfirm"', 'data-a="restorecancel"');
+  /* rappel de sauvegarde en haut, seulement quand il y a lieu */
+  if(nH && (!last || ago >= 30)) h += '<button class="m3g-alert" data-a="bknow"><span>' + (!last ? L('Aucune sauvegarde de tes ' + nH + ' séances', 'No backup of your ' + nH + ' sessions yet') : L('Dernière sauvegarde il y a ' + ago + ' jours', 'Last backup ' + ago + ' days ago')) + '</span><b>' + L('Sauvegarder ›', 'Back up ›') + '</b></button>';
+
+  /* ---------- APPARENCE ---------- */
+  h += '<section class="m3s-sec m3g"><div class="m3s-lbl">' + L('APPARENCE', 'APPEARANCE') + '</div><div class="m3g-card">';
+  h += '<div class="m3g-it"><div class="m3g-t">' + L('Style', 'Style') + '</div>' + m3gSeg('m3skin', sk, [['edito', L('Édito', 'Edito')], ['hud', 'HUD'], ['club', 'Club 78']]) + '</div>';
+  h += '<div class="m3g-it"><div class="m3g-t">' + L('Coloris', 'Color') + '</div><div class="m3s-swatches" role="group">' + Object.keys(M3_THEMES).map(function(k){
+    var t = m3Pal(k);
+    return '<button class="m3s-sw' + (k === cur ? ' on' : '') + '" data-a="m3theme" data-t="' + k + '" aria-pressed="' + (k === cur) + '"><i style="background:' + (t.fill || t.accent) + '"></i><span>' + (en ? t.en : t.fr) + '</span></button>';
+  }).join('') + '</div></div>';
+  h += '<div class="m3g-it"><div class="m3g-t">' + L('Fond', 'Background') + '</div>' + m3gSeg('m3bg', dk ? 'dark' : 'light', [['light', L('Clair', 'Light')], ['dark', L('Sombre', 'Dark')]]) + '</div>';
+  h += m3gFold('lang', L('Langue', 'Language'), en ? 'English' : 'Français', m3gSeg('lang', en ? 'en' : 'fr', [['fr', 'Français'], ['en', 'English']]));
+  h += fxRow(true);
+  h += '</div></section>';
+
+  /* ---------- EN SÉANCE ---------- */
+  var steps = [1, 1.25, 2, 2.5, 5].map(function(v){ return [v, kg(v)]; });
+  var wm = wakeMode();
+  h += '<section class="m3s-sec m3g"><div class="m3s-lbl">' + L('EN SÉANCE', 'IN SESSION') + '</div><div class="m3g-card">';
+  h += m3gFold('inc', L('Palier barre, machine, poulie', 'Step · barbell, machine, cable'), kg(inc()) + ' kg', m3gSeg('inc', inc(), steps));
+  h += m3gFold('incdb', L('Palier haltères', 'Step · dumbbells'), kg(incDb()) + ' kg', m3gSeg('incdb', incDb(), steps));
+  h += '<div class="m3g-it"><div class="m3g-t">' + L('Écran allumé', 'Screen stays on') + '</div>' + m3gSeg('wakemode', wm, [['on', L('Toujours', 'Always')], ['session', L('En séance', 'In session')], ['auto', L('Jamais', 'Never')]]) +
+    '<p class="m3s-note">' + (wm === 'on' ? L('L\'écran reste allumé tant que l\'appli est ouverte.', 'The screen stays on while the app is open.') : wm === 'session' ? L('L\'écran reste allumé pendant une séance, et se verrouille normalement le reste du temps.', 'The screen stays on during a session and locks normally the rest of the time.') : L('Le téléphone se verrouille selon ses propres réglages, même en séance.', 'Your phone locks with its own settings, even during a session.')) + '</p></div>';
+  h += m3PushRow(true);
+  h += '</div></section>';
+
+  /* ---------- MES DONNÉES ---------- */
+  h += '<section class="m3s-sec m3g"><div class="m3s-lbl">' + L('MES DONNÉES', 'MY DATA') + '</div><div class="m3g-card">';
+  h += '<button class="m3s-row" data-a="bknow"><span>' + L('Exporter une sauvegarde', 'Export a backup') + '<small>' + L(nH + ' séances sur ce téléphone · dernière : ', nH + ' sessions on this phone · last: ') + when + '</small></span>' + (!last || ago >= 30 ? '<span class="m3s-badge">' + L('À FAIRE', 'TO DO') + '</span>' : '<b>›</b>') + '</button>';
+  var be = m3BkEvery();
+  h += m3gFold('bkevery', L('Rappel de sauvegarde', 'Backup reminder'), be ? L('Toutes les ' + be + ' séances', 'Every ' + be + ' sessions') : L('Jamais', 'Never'),
+    '<p class="m3s-note" style="margin:0 0 8px">' + L('Te proposer une sauvegarde en fin de séance.', 'Offer a backup after a session.') + '</p>' + m3gSeg('bkevery', be, [[5, L('5 séances', '5 sessions')], [10, L('10 séances', '10 sessions')], [20, L('20 séances', '20 sessions')], [0, L('Jamais', 'Never')]]));
+  h += '<label class="m3s-row" for="restorefile"><span>' + L('Restaurer une sauvegarde', 'Restore a backup') + '<small>' + L('Remplace les données actuelles, annulable', 'Replaces current data, can be undone') + '</small></span><b>›</b></label>';
+  if(ui.restore) h += '<div class="m3g-it">' + m3sConfirm(L('Remplacer tes ' + nH + ' séances par les ' + ui.restore.history.length + ' du fichier ? Une copie de tes données actuelles est gardée.', 'Replace your ' + nH + ' sessions with the ' + ui.restore.history.length + ' in the file? A copy of your current data is kept.'), 'restoreok', L('Remplacer', 'Replace')).replace('data-a="noconfirm"', 'data-a="restorecancel"') + '</div>';
   if(und) h += '<button class="m3s-row" data-a="restoreundo"><span>' + (und.kind === 'strong' ? L('Annuler le dernier import', 'Undo the last import') : L('Annuler la dernière restauration', 'Undo the last restore')) + '<small>' + fmtDate(und.at) + '</small></span><b>↺</b></button>';
   h += '<button class="m3s-row" data-a="exportcsv"><span>' + L('Tableau Excel de mes séances', 'My sessions as an Excel sheet') + '</span><b>›</b></button>';
-  h += '<label class="m3s-row" for="strongfile"><span>' + L('Importer depuis une autre appli', 'Import from another app') + '<small>' + L('Fichier CSV exporté depuis ton ancienne appli', 'CSV file exported from your previous app') + '</small></span><b>›</b></label><input type="file" id="strongfile" accept=".csv,text/csv,text/comma-separated-values,text/plain" hidden>';
-  h += '</div>';
+  h += '<label class="m3s-row" for="strongfile"><span>' + L('Importer des données (CSV)', 'Import data (CSV)') + '<small>' + L('Fichier exporté depuis ton ancienne appli', 'File exported from your previous app') + '</small></span><b>›</b></label>';
+  if(S.programs.some(function(p){ return p.demo; }) || S.history.some(function(x){ return x.demo; })){
+    var nd = S.history.filter(function(x){ return x.demo; }).length;
+    h += ui.confirm === 'demo' ? '<div class="m3g-it">' + m3sConfirm(L('Supprimer le programme démo et ses séances ?', 'Delete the demo program and its sessions?'), 'deldemo', L('Supprimer', 'Delete')) + '</div>'
+      : '<button class="m3s-row" data-a="askdemo"><span>' + L('Supprimer les données de démo', 'Delete the demo data') + '<small>' + L('Programme « Démo 4 jours » et ses ' + nd + ' séances d\'exemple', '“4-day demo” program and its ' + nd + ' sample sessions') + '</small></span><b>›</b></button>';
+  }
+  h += '</div><input type="file" id="restorefile" hidden><input type="file" id="strongfile" accept=".csv,text/csv,text/comma-separated-values,text/plain" hidden>';
   h += strongBox();
   if(ui.importErr) h += '<p class="m3s-note" style="margin-top:10px;word-break:break-word">' + L('Import impossible', 'Import failed') + ' : ' + esc(ui.importErr.name) + ' · ' + esc(ui.importErr.msg) + '</p>';
   h += '</section>';
-  if(S.programs.some(function(p){ return p.demo; }) || S.history.some(function(x){ return x.demo; })){
-    var nd = S.history.filter(function(x){ return x.demo; }).length;
-    h += '<section class="m3s-sec"><div class="m3s-lbl">' + L('DÉMO', 'DEMO') + '</div><p class="m3s-note">' + L('Le programme « Démo 4 jours » et ses ' + nd + ' séances d\'exemple montrent l\'appli remplie. Supprime-les avant de t\'en servir pour de vrai.', 'The “4-day demo” program and its ' + nd + ' sample sessions show the app filled in. Delete them before using it for real.') + '</p><div class="m3s-list">';
-    h += ui.confirm === 'demo' ? m3sConfirm(L('Supprimer le programme démo et ses séances ?', 'Delete the demo program and its sessions?'), 'deldemo', L('Supprimer', 'Delete')) : '<button class="m3s-row" data-a="askdemo"><span>' + L('Supprimer les données de démo', 'Delete the demo data') + '</span><b>›</b></button>';
-    h += '</div></section>';
-  }
-  h += '<section class="m3s-sec"><div class="m3s-list">';
-  h += ui.confirm === 'reset' ? m3sConfirm(L('Effacer tout ton historique ? Tes programmes sont gardés. Exporte une sauvegarde avant si tu veux pouvoir revenir en arrière.', 'Erase your whole history? Your programs are kept. Export a backup first if you want to be able to go back.'), 'reset', L('Tout effacer', 'Erase all')) : '<button class="m3s-row danger" data-a="askreset"><span>' + L('Effacer toutes les données', 'Erase all data') + '</span></button>';
+
+  /* ---------- AIDE ---------- */
+  h += '<section class="m3s-sec m3g"><div class="m3s-lbl">' + L('AIDE', 'HELP') + '</div><div class="m3g-card">';
+  if(!nw) h += '<button class="m3s-row" data-a="news"><span>' + L('Nouveautés', 'What\'s new') + '<small>' + L('Version ', 'Version ') + CHANGELOG[0].v + ' · ' + esc(clOf(CHANGELOG[0]).t) + '</small></span><b>›</b></button>';
+  h += '<button class="m3s-row" data-a="tourgo"><span>' + L('Revoir le tutoriel', 'Replay the tour') + '<small>' + L('Le tour guidé de l\'appli, écran par écran', 'A guided tour of the app, screen by screen') + '</small></span><b>›</b></button>';
+  h += '<button class="m3s-row" data-a="onbreplay"><span>' + L('Revoir l\'accueil', 'Replay the welcome') + '<small>' + L('Le parcours du premier lancement, en mode test', 'The first-launch flow, in test mode') + '</small></span><b>›</b></button>';
   h += '</div></section>';
+
+  /* ---------- tout en bas, à l'écart ---------- */
+  h += '<section class="m3s-sec m3g-end">';
+  h += ui.confirm === 'reset' ? '<div class="m3g-card"><div class="m3g-it">' + m3sConfirm(L('Effacer tout ton historique ? Tes programmes sont gardés. Exporte une sauvegarde avant si tu veux pouvoir revenir en arrière.', 'Erase your whole history? Your programs are kept. Export a backup first if you want to be able to go back.'), 'reset', L('Tout effacer', 'Erase all')) + '</div></div>' : '<button class="m3s-row danger" data-a="askreset"><span>' + L('Effacer toutes les données', 'Erase all data') + '</span></button>';
+  h += '</section>';
   return h + nav('set');
 }
+document.addEventListener('click', function(ev){
+  var el = ev.target.closest && ev.target.closest('[data-a="setopen"]'); if(!el) return;
+  ev.stopPropagation(); ev.preventDefault();
+  var k = el.getAttribute('data-v'); ui.setOpen = ui.setOpen === k ? null : k; render();
+}, true);
+document.addEventListener('click', function(ev){
+  var el = ev.target.closest && ev.target.closest('[data-a="m3bg"]'); if(!el) return;
+  ev.stopPropagation(); ev.preventDefault();
+  if((el.getAttribute('data-v') === 'dark') !== m3Dark()){ m3ToggleBg(); save(); }
+  render();
+}, true);
 
 
 /* ================= WIDGETS (Aujourd'hui) =================
@@ -6199,15 +6261,15 @@ window.addEventListener('scroll', function(){ m3PinCheck(); }, {passive:true});
 var PUSH_URL = 'https://muscle3000-push.maxence-minebois.workers.dev';
 function m3PushReady(){ return !!PUSH_URL && 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window; }
 function m3Standalone(){ try{ return window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; }catch(e){ return false; } }
-function m3PushRow(){
+function m3PushRow(item){
   if(!PUSH_URL) return '';
   var on = !!(S.settings.pushOn && S.settings.pushSub), sub;
   if(!m3PushReady()) sub = m3Standalone() ? L('Ce téléphone ne permet pas les notifications web (iOS 16.4 minimum).', 'This phone does not allow web notifications (iOS 16.4 or later).') : L('Ouvre l\'appli depuis son icône sur l\'écran d\'accueil pour l\'activer.', 'Open the app from its home screen icon to turn it on.');
   else if(Notification.permission === 'denied') sub = L('Bloquées : Réglages iPhone › Notifications › Muscle 3000.', 'Blocked: iPhone Settings › Notifications › Muscle 3000.');
   else sub = on ? L('Un ding quand le repos se termine et que tu n\'es pas sur l\'appli.', 'A ding when rest ends and you are not in the app.') : L('Sois prévenu à la fin du repos, même sur une autre appli.', 'Get notified when rest ends, even in another app.');
-  var h = '<section class="m3s-sec"><div class="m3s-lbl">' + L('NOTIFICATIONS', 'NOTIFICATIONS') + '</div><div class="m3s-list">';
-  h += '<button class="m3s-row" data-a="pushtoggle" role="switch" aria-checked="' + on + '"' + (m3PushReady() ? '' : ' disabled') + '><span>' + L('Fin de repos', 'End of rest') + '<small>' + sub + '</small></span><span class="m3s-switch' + (on ? ' on' : '') + '"><i></i></span></button>';
-  return h + '</div></section>';
+  var row = '<button class="m3s-row" data-a="pushtoggle" role="switch" aria-checked="' + on + '"' + (m3PushReady() ? '' : ' disabled') + '><span>' + (item ? L('Alerte fin de repos', 'End of rest alert') : L('Fin de repos', 'End of rest')) + '<small>' + sub + '</small></span><span class="m3s-switch' + (on ? ' on' : '') + '"><i></i></span></button>';
+  if(item) return row;
+  return '<section class="m3s-sec"><div class="m3s-lbl">' + L('NOTIFICATIONS', 'NOTIFICATIONS') + '</div><div class="m3s-list">' + row + '</div></section>';
 }
 function m3B64(s){ s = s.replace(/-/g, '+').replace(/_/g, '/'); while(s.length % 4) s += '='; var b = atob(s), u = new Uint8Array(b.length); for(var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
 function m3PushToggle(){
@@ -8958,9 +9020,11 @@ function wrShare(list){
 function fxOff(){ try{ return !!S.settings.fxOff || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }catch(e){ return !!S.settings.fxOff; } }
 function fxSkin(){ var c = document.documentElement.classList; return c.contains('hud') ? 'hud' : c.contains('club') ? 'club' : 'edito'; }
 function fxBuzz(p){ try{ if(navigator.vibrate){ navigator.vibrate(p); return; } }catch(e){} try{ m3Haptic(); }catch(e){} }
-function fxRow(){
+function fxRow(item){
   var on = !S.settings.fxOff;
-  return '<section class="m3s-sec"><div class="m3s-lbl">' + L('ANIMATIONS', 'ANIMATIONS') + '</div><div class="m3s-list"><button class="m3s-row" data-a="fxtoggle" role="switch" aria-checked="' + on + '"><span>' + L('Animations', 'Animations') + '<small>' + L('Séries validées, records, chiffres et graphiques animés.', 'Logged sets, records, animated numbers and charts.') + '</small></span><span class="m3s-switch' + (on ? ' on' : '') + '"><i></i></span></button></div></section>';
+  var row = '<button class="m3s-row" data-a="fxtoggle" role="switch" aria-checked="' + on + '"><span>' + L('Animations', 'Animations') + '<small>' + L('Séries validées, records, chiffres et graphiques animés.', 'Logged sets, records, animated numbers and charts.') + '</small></span><span class="m3s-switch' + (on ? ' on' : '') + '"><i></i></span></button>';
+  if(item) return row;
+  return '<section class="m3s-sec"><div class="m3s-lbl">' + L('ANIMATIONS', 'ANIMATIONS') + '</div><div class="m3s-list">' + row + '</div></section>';
 }
 document.addEventListener('click', function(ev){
   var el = ev.target.closest && ev.target.closest('[data-a="wakemode"]'); if(!el) return;
