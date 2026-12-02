@@ -506,7 +506,7 @@ body{background:var(--ground);color:var(--ink);font-family:var(--mono);font-size
 #app{max-width:480px;margin:0 auto;padding-inline:16px;padding-block:0 24px;min-height:100%;display:flex;flex-direction:column;gap:10px}
 #app:has(> .nav){padding-bottom:0}
 /* accent: only the forward action of each screen */
-body.acc .go[data-a=start],body.acc [data-a=validate],body.acc [data-a=askfinish],body.acc .welcome-act .go{background:var(--acc)!important;color:var(--acc-ink)!important;border-color:var(--acc)!important}
+body.acc .go[data-a=start],body.acc [data-a=validate],body.acc [data-a=askfinish]{background:var(--acc)!important;color:var(--acc-ink)!important;border-color:var(--acc)!important}
 body.acc .acc-prog{--ground:var(--acc-ink);background:var(--acc)!important;color:var(--acc-ink)!important;border-color:var(--acc)!important}
 body.acc .hc.on{background:var(--acc)!important;border-color:var(--acc)!important}
 .accrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
@@ -649,7 +649,6 @@ body.round .sheet .pane{border-radius:28px 28px 0 0}
 body.round .nav{border-radius:24px 24px 0 0;padding:6px 6px calc(env(safe-area-inset-bottom,0px) + 6px);gap:4px}
 body.round .nav button{border-right:0}
 body.round .bars div,body.round .spark span{border-radius:6px 6px 0 0}
-body.round .welcome-in{border-top:0}
 body.round .shapebtn{border-radius:99px}
 /* flat mode: no outlines, structure carried by tinted fills (rounded corners come from .round) */
 body.flat{--tint:color-mix(in srgb,var(--ink) 10%,transparent);--tint-lo:color-mix(in srgb,var(--ink) 5%,transparent);--tint-hi:color-mix(in srgb,var(--ink) 17%,transparent)}
@@ -716,13 +715,6 @@ body.flat .fig{background:var(--tint)}
 body.round .dayjump.off{border-radius:22px}
 body.flat .dayjump{background:var(--ink)!important}
 body.flat .dayjump.off{background:var(--tint-lo)!important}
-/* daily welcome */
-.welcome{position:fixed;inset:0;z-index:40;background:var(--ground);display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:0;overflow:auto;padding:24px 16px calc(env(safe-area-inset-bottom,0px) + 24px);animation:wIn .35s ease-out}
-.welcome-in{width:100%;max-width:480px;display:flex;flex-direction:column;gap:14px;border-top:6px solid var(--ink);padding-top:16px;margin:auto 0}
-/* the buttons sit apart at the bottom, well away from the message */
-.welcome-act{width:100%;max-width:480px;display:flex;flex-direction:column;gap:8px;flex:none;padding-top:32px}
-@keyframes wIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.welcome{animation:none}}
 /* unread update: badge + pulsing ring */
 .badge{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--ink);color:var(--ground);font-size:10px;font-weight:700;line-height:1}
 .nav button.on .badge,.inv .badge{background:var(--ground);color:var(--ink)}
@@ -825,7 +817,6 @@ body.calm .toast{background:var(--surf2);color:var(--ink);border-radius:14px}
 body.calm .badge{background:var(--hi);color:var(--hi-ink)}
 body.calm .dayjump{background:var(--surf2);color:var(--ink);border-radius:16px}
 body.calm .dayjump.off{background:transparent;opacity:.35}
-body.calm .welcome-in{border-top:0}
 body.calm .logo-n{background:var(--hi);color:var(--hi-ink)}
 /* shape button in Lisible: round corners or square corners (no borders either way) */
 body.calm .shapebtn{background:var(--surf2);border-radius:99px!important}
@@ -1167,7 +1158,6 @@ html.hud body .badge{background:#FF3B6B!important}
 /* champs et fenêtres du bas */
 html.hud body .field,html.hud body input,html.hud body textarea,html.hud body select{background:var(--m3-card)!important;border-color:var(--m3-line)!important;color:var(--m3-ink)!important;border-radius:6px!important}
 html.hud body .sheet .pane{background:var(--m3-bg)!important;border-top:1px solid var(--m3-accent)!important;box-shadow:0 -10px 40px var(--h-soft)!important}
-html.hud body .welcome-in{border-top-color:var(--m3-accent)!important}
 html.hud body .toast{background:var(--h-fill)!important;color:var(--h-on)!important}
 @media (prefers-reduced-motion:reduce){html.hud body *{text-shadow:none!important}}
 
@@ -3658,6 +3648,7 @@ var CHANGELOG = [
     {t:'Données', items:['Courbes de progression et mini-graphiques tracés de gauche à droite.','Séries par muscle : la silhouette se colore et les barres se remplissent.','Chiffres des stats qui montent : en douceur en Édito, en défilement façon scanner en HUD, à la manière d\'un tableau mécanique en Club 78.']},
     {t:'Séance', items:['Ouvrir un exercice : la carte se soulève un instant et les séries arrivent l\'une après l\'autre.']},
     {t:'Timer libre', items:['En séance, bouton « ⏱ Timer » en haut à côté du chrono : choisis 0:30, 1:00, 1:30, 2:00, 3:00 ou 5:00, le compte à rebours se lance sans cocher de série.','Écran épuré : l\'anneau habituel du repos, Réduire et Arrêter en haut, −15 / +15 en dessous, et les durées en bas pour relancer d\'un tap.','Réduit, il passe dans le bandeau du haut comme le repos (« TIMER 1:28 »). La dernière durée choisie est retenue.','Le timer libre garde la main : cocher une série pendant qu\'il tourne ne lance pas le repos de la série.']},
+    {t:'Accueil', items:['Le mot du matin qui s\'ouvrait en plein écran à la première ouverture de la journée est retiré : l\'appli arrive directement sur l\'accueil.']},
     {t:'Réglages', items:['Profil rangé en 4 familles, chacune dans sa carte : Apparence (style, coloris, langue, animations), En séance (paliers de charge, écran allumé, alerte de fin de repos), Mes données (sauvegarde, rappel, restauration, Excel, import CSV) et Aide (nouveautés, tutoriel, accueil).','Fond clair ou sombre : touche le coloris déjà choisi, un petit rond moitié blanc, moitié noir le signale.','Paliers, langue et rappel de sauvegarde : la ligne affiche la valeur, un tap ouvre les choix.','Écran allumé : Toujours, En séance ou Jamais (le téléphone se verrouille selon ses réglages).','Quand la dernière sauvegarde date de plus de 30 jours, un rappel s\'affiche en haut du Profil. « Effacer toutes les données » est rangé tout en bas, à l\'écart.','Animations : un interrupteur pour tout couper. Elles sont aussi coupées si ton téléphone demande moins d\'animations.']}
    ]},
   {v:'1.19', d:'01.12.26', t:'Tutoriel guidé, bilan de l\'année',
@@ -3834,53 +3825,6 @@ function vNewsDay(i){
 function logoHTML(){
   return '<div class="logo" role="img" aria-label="Muscle 3000"><span class="logo-w" aria-hidden="true">MUSCLE</span><span class="logo-n" aria-hidden="true"><span>3</span><span>0</span><span>0</span><span>0</span></span></div>';
 }
-/* ---------- daily welcome (once a day, read from the history) ---------- */
-function pickOf(list){ var d = new Date(); return list[(d.getDate() + d.getMonth()) % list.length]; }
-function welcomeData(){
-  var now = Date.now(), H = S.history;
-  if(!H.length) return wmsg('first', {tag:'PREMIER JOUR', title:'Bienvenue', line:'Aucune séance au compteur. Tout le monde commence à zéro, même les monstres.'});
-  var st = computeStats(), last = H[H.length - 1], gap = Math.floor((dayKey(now) - dayKey(last.date)) / DAYMS);
-  var prs7 = 0; H.forEach(function(h){ if(now - h.date < 7 * DAYMS) prs7 += (h.prs || []).length; });
-  var n14 = H.filter(function(h){ return now - h.date < 14 * DAYMS; }).length;
-  /* how the last two séances went: share of work sets under the bottom of the range */
-  var under = 0, tot = 0;
-  H.slice(-2).forEach(function(h){ h.exercises.forEach(function(e){ e.sets.forEach(function(s){ if(s.warm || !s.lo) return; tot++; if(s.r < s.lo) under++; }); }); });
-  var weak = tot >= 6 && under / tot >= 0.35;
-  /* a planned séance skipped in the last 2 weeks while the others were done */
-  var skipped = null, wids = workouts().map(function(w){ return w.id; });
-  var nP = H.filter(function(h){ return wids.indexOf(h.pid) >= 0 && now - h.date < 15 * DAYMS; }).length;
-  workouts().forEach(function(w){
-    if(w.day == null || skipped) return;
-    var due = 0, done = 0;
-    for(var b = 1; b <= 14; b++){ if(new Date(now - b * DAYMS).getDay() === w.day) due++; }
-    H.forEach(function(h){ if(h.pid === w.id && now - h.date < 15 * DAYMS) done++; });
-    if(due >= 2 && done < due - 1 && nP >= 2) skipped = w;
-  });
-  /* an exercise going backwards: best set of the last time vs the time before */
-  var slip = null;
-  last.exercises.forEach(function(e){
-    if(slip) return;
-    var p = pastEntries(e.name); if(p.length < 2) return;
-    var b0 = 0, b1 = 0;
-    p[0].sets.forEach(function(s){ b0 = Math.max(b0, score(e.name, s.w, s.r)); });
-    p[1].sets.forEach(function(s){ b1 = Math.max(b1, score(e.name, s.w, s.r)); });
-    if(b1 && b0 < b1 * 0.95) slip = e.name;
-  });
-  /* upper / lower balance over 30 days */
-  var sp = splitData('zone'), up = 0, low = 0;
-  sp.rows.forEach(function(r){ if(r.k === 'Haut du corps') up = r.n; if(r.k === 'Bas du corps') low = r.n; });
-  var legless = sp.total >= 20 && (low === 0 || up / low > 2.5);
-
-  if(gap >= 10) return wmsg('gone', {tag:gap + ' JOURS SANS SÉANCE', title:'Tiens, un revenant', line:pickOf(['On a failli lancer un avis de recherche. Ta barre aussi.','Ta carte de salle a demandé si tu étais toujours vivant.','Bon. On ne dit rien. On charge la barre et on fait comme si de rien n\'était.'])}, {gap:gap});
-  if(weak) return wmsg('weak', {tag:'PETITE FORME', title:'Ça forçait pas, hein', line:pickOf(['Quelques reps sont restées dans le vestiaire la dernière fois. On va les chercher ?','Ton fantôme de la semaine dernière te regarde. Il a l\'air un peu déçu.','Les reps manquantes ne sont pas perdues, elles sont juste en retard. Comme toi au réveil.'])});
-  if(skipped) return wmsg('skip', {tag:skipped.name.toUpperCase() + ' ZAPPÉ', title:'On a vu ça', line:pickOf(['« ' + skipped.name + ' » t\'attendait. Il a cru à un lapin.','Tu fais toutes tes séances. Enfin, presque toutes. « ' + skipped.name + ' » te passe le bonjour.','« ' + skipped.name + ' » se demande ce qu\'il t\'a fait.'])}, {n:skipped.name});
-  if(legless) return wmsg('legs', {tag:'HAUT ' + Math.round(up / Math.max(1, sp.total) * 100) + ' % · BAS ' + Math.round(low / Math.max(1, sp.total) * 100) + ' %', title:'Et les jambes ?', line:pickOf(['Haut du corps de déménageur, jambes de flamant rose. On rééquilibre ?','Tes cuisses ont demandé un syndicat.','Personne ne saute le leg day. Sauf toi, visiblement.'])}, {up:Math.round(up / Math.max(1, sp.total) * 100), low:Math.round(low / Math.max(1, sp.total) * 100)});
-  if(slip) return wmsg('slip', {tag:slip.toUpperCase() + ' EN BAISSE', title:'Petit coup de mou', line:pickOf(['« ' + slip + ' » a reculé la dernière fois. Ça a dû te voir arriver.','« ' + slip + ' » fait la tête. Une bonne série et c\'est oublié.','Sur « ' + slip + ' », ton fantôme t\'a mis une petite raclée. Revanche aujourd\'hui.'])}, {n:slip});
-  if(prs7 >= 2) return wmsg('prs', {tag:prs7 + ' RECORDS CETTE SEMAINE', title:'Salut, recordman', line:pickOf(['Tes anciens records ont demandé une ordonnance restrictive.','À ce rythme, il va falloir racheter des disques. Et un sol.','Même ton fantôme n\'arrive plus à suivre. Il a pris un abonnement ailleurs.'])}, {k:prs7});
-  if(st.streak >= 4 && n14 >= Math.max(3, st.planned * 2 - 1)) return wmsg('machine', {tag:st.streak + ' SEMAINES D\'AFFILÉE', title:'Salut, la machine', line:pickOf(['Tu ne rates rien. Ta salle devrait te verser un loyer.','Tu sais que les jours de repos existent, hein ? On demande juste.','Les haltères commencent à te reconnaître. Certains ont peur.'])}, {k:st.streak});
-  if(gap >= 4) return wmsg('lazy', {tag:'DERNIÈRE SÉANCE IL Y A ' + gap + ' JOURS', title:'On s\'y remet ?', line:pickOf(['Quelques jours de repos, c\'est bien. Là, ça commence à ressembler à des vacances.','Le canapé t\'a gardé au chaud. Il peut te rendre maintenant.','Tes muscles ont fini de récupérer. Ils s\'ennuient ferme.'])}, {gap:gap});
-  return wmsg('base', {tag:st.streak > 1 ? st.streak + ' SEMAINES D\'AFFILÉE' : 'EN ROUTE', title:'Salut, champion', line:pickOf(['On continue comme ça. Une rep de plus que la dernière fois, c\'est tout ce qu\'on demande.','Rien d\'héroïque aujourd\'hui. Juste battre le toi de la semaine dernière.','La régularité bat le talent. Surtout quand le talent est resté au lit.'])}, {k:st.streak});
-}
 /* ---------- "pas pour les fragiles" mode ----------
    Same app, same information, ruder voice. Labels are swapped on the rendered text only (never attributes),
    toasts and the morning message have their own harsh versions. */
@@ -3901,18 +3845,6 @@ var HARD_TOAST = {
   'Indique la charge et les reps':'Tu soulèves du vent ? Mets une charge et des reps.', 'Image enregistrée':'Image enregistrée. Frime bien.',
   'Sauvegarde exportée':'Sauvegarde exportée. Au moins ça, c\'est solide.', 'Toutes les séries sont validées':'Tout est fait. Même toi, t\'y croyais pas.',
   'Exercice ajouté':'Ajouté. Maintenant, assume.', 'Séance mise à jour':'Séance mise à jour. On verra si tu tiens.', 'Programme activé':'Programme activé. Plus d\'excuses.'
-};
-var HARD_WELCOME = {
-  first:{t:'Bienvenue, recrue', l:['Zéro séance au compteur. Zéro excuse non plus.']},
-  gone:{t:'Tiens, un fantôme', l:['Tes muscles ont porté plainte pour abandon.','On pensait que t\'avais pris ta retraite. Le canapé aussi.','La salle a donné ton casier à quelqu\'un de plus motivé.']},
-  weak:{t:'C\'était quoi, ça ?', l:['Tes dernières séries, ta grand-mère les aurait finies.','Le fantôme de la semaine dernière te regarde. Il rigole.','Les reps manquantes ont démissionné. On les comprend.']},
-  skip:{t:'Déserteur', l:['« {n} » t\'a attendu toute la séance. Seul.','Tu sautes « {n} » ? Ton miroir, lui, n\'oublie rien.','« {n} » a vu ta story en terrasse. Il est déçu.']},
-  legs:{t:'Des jambes ? Où ça ?', l:['Haut du corps de gladiateur, jambes de poussin. Magnifique.','Tes cuisses ont demandé une adoption ailleurs.','Le leg day existe. Tes jambes l\'ont lu sur Internet.']},
-  slip:{t:'Ça recule', l:['« {n} » descend. Toi aussi, apparemment.','Sur « {n} », ton toi de la semaine dernière t\'a mis une claque.','Même ton ombre soulève plus sur « {n} ».']},
-  prs:{t:'Bon. Pas mal.', l:['Records battus. Calme-toi, t\'es pas encore sur l\'affiche.','T\'es pas complètement à la ramasse. Pas complètement.','Ton ancien toi pleure dans un coin. Continue.']},
-  machine:{t:'Machine (ou mytho ?)', l:['Tu ne rates rien. C\'est suspect.','Même la clim de la salle te salue maintenant.','Garde le rythme. Ou retourne pleurer, au choix.']},
-  lazy:{t:'Ça traîne', l:['Des jours de repos ? Tu prépares les JO de la sieste ?','Le canapé a pris la forme de tes fesses.','Tes muscles fondent. Bon, presque. Mais quand même.']},
-  base:{t:'Debout', l:['Encore toi. Prouve que c\'était pas un accident.','Personne ne viendra soulever à ta place.','Une rep de plus. C\'est pas la mer à boire. Enfin, un peu.']}
 };
 /* more of the "sans filtre" voice: labels everywhere, a jab at the top of each main screen, a remark after each set */
 (function(){
@@ -3998,24 +3930,6 @@ HARD_QUIPS = {
   ov:['Inspection de la mission : il reste du travail, recrue.','Tu admires le plan ? EXÉCUTE-LE.']
 };
 HARD_SET = ['JE N\'AI RIEN ENTENDU ! UNE AUTRE !','Une de plus. On n\'applaudit pas, on continue.','Correct. À peine.','Le fer a bougé. Toi aussi, enfin.','Je ne t\'ai pas dit de souffler. SÉRIE SUIVANTE.','C\'est noté dans ton dossier. Pour l\'instant.','Pas mal pour une recrue. Garde ta grosse tête au vestiaire.','Encore. Plus fort. Plus propre.'];
-HARD_WELCOME = {
-  first:{t:'Bienvenue, recrue', l:['Ton dossier est vide. Je vais le remplir de sueur.']},
-  gone:{t:'Absent sans permission', l:['Où étais-tu, soldat ? Ton poste est resté vide.','Désertion constatée. Retour immédiat au front.','J\'ai cru que tu avais rejoint l\'armée du canapé.']},
-  weak:{t:'C\'est quoi, ce travail ?', l:['Ces séries ? Même en pantoufles, on fait mieux, soldat.','Tu appelles ça un effort ? Moi, j\'appelle ça une sieste.','Les reps manquantes, tu me les dois. Avec les intérêts.']},
-  skip:{t:'Désertion', l:['« {n} » t\'attendait au rapport. Tu n\'es jamais venu.','Personne ne saute « {n} » dans MON unité.','« {n} » : absence constatée. C\'est noté au dossier.']},
-  legs:{t:'Des jambes, soldat !', l:['Un buste de char d\'assaut sur des jambes de poussin. INACCEPTABLE.','Tes jambes réclament l\'asile politique.','Le leg day n\'est pas une option. C\'est un ORDRE.']},
-  slip:{t:'Recul constaté', l:['« {n} » recule. Dans mon unité, on ne recule pas.','Sur « {n} », tu as perdu du terrain. Reprends-le.','« {n} » en baisse. Explique-toi. Non, en fait : soulève.']},
-  prs:{t:'Promotion ?', l:['Des médailles. Bien. Ne prends pas la grosse tête, soldat.','Tu gagnes des médailles. Ça ne fait pas de toi un général.','Ton ancien toi vient d\'être dégradé. Continue.']},
-  machine:{t:'Soldat modèle (pour l\'instant)', l:['Aucune mission ratée. Je te surveille quand même.','Discipline exemplaire. Ne t\'avise pas de flancher.','Même les instructeurs te regardent. Ne les déçois pas.']},
-  lazy:{t:'Ça traîne, soldat', l:['Ton repos a assez duré. GARDE-À-VOUS !','On n\'est pas en colonie de vacances.','Le canapé n\'est pas une base militaire.']},
-  base:{t:'Garde-à-vous !', l:['Debout, recrue. Aujourd\'hui, on ne négocie pas.','Je veux de la sueur, pas des excuses.','Tu crois que les muscles poussent tout seuls ? NÉGATIF.']}
-};
-function hardWelcome(id, w, n){
-  var HW = isEN() ? HARD_WELCOME_EN : HARD_WELCOME;
-  if(!S.settings.hardcore || !HW[id]) return w;
-  var h = HW[id];
-  return {tag:w.tag, title:h.t, line:pickOf(h.l).replace(/\{n\}/g, n || '')};
-}
 function hardify(html){
   if(!S.settings.hardcore || !html) return html;
   var HT = isEN() ? HARD_EN : HARD_TEXT, HR = isEN() ? HARD_RE_EN : HARD_RE;
@@ -4026,55 +3940,6 @@ function hardify(html){
     return m;
   });
 }
-/* a personal fact for the welcome: today's séance vs last time, else the last séance */
-function whenTxt(t){
-  var d = Math.round((dayKey(Date.now()) - dayKey(t)) / DAYMS);
-  if(isEN()){ if(d <= 0) return 'today'; if(d === 1) return 'yesterday'; if(d < 7) return dayName(new Date(t).getDay()).toLowerCase(); if(d < 14) return 'last ' + dayName(new Date(t).getDay()).toLowerCase(); return d + ' days ago'; }
-  if(d <= 0) return 'aujourd\'hui'; if(d === 1) return 'hier';
-  if(d < 7) return DAYNAMES[new Date(t).getDay()].toLowerCase();
-  if(d < 14) return DAYNAMES[new Date(t).getDay()].toLowerCase() + ' dernier';
-  return 'il y a ' + d + ' jours';
-}
-function welcomeStat(today){
-  var H = S.history; if(!H.length) return null;
-  if(today){
-    var prev = null; for(var i = H.length - 1; i >= 0; i--){ if(H[i].pid === today.id){ prev = H[i]; break; } }
-    if(prev){
-      /* first exercise of the séance: what was lifted last time, what the progression asks today */
-      for(var x = 0; x < today.ex.length; x++){
-        var e = today.ex[x], past = pastEntries(e.name)[0], tpl = e.s.filter(function(t){ return !t.warm; })[0];
-        if(!past || !past.sets[0] || !tpl) continue;
-        var top = past.sets[0], sg = suggest(e.name, 0, {lo:tpl.lo, hi:tpl.hi, special:tpl.sp});
-        var ask = sg ? kg(sg.w) + ' kg × ' + sg.r + (sg.trend === '▲' ? (isEN() ? ', the weight goes up' : ', la charge monte') : sg.trend === '▼' ? (isEN() ? ', a step back to bounce back' : ', on recule pour mieux repartir') : '') : null;
-        if(isEN()) return {lbl:'YOUR ' + today.name.toUpperCase() + ' · ' + whenTxt(prev.date).toUpperCase(),
-          main:exDisp(e.name) + ': ' + kg(top.w) + ' kg × ' + top.r + ' last time.',
-          sub:ask ? 'Today, double progression asks for ' + ask + '.' : 'Your ghost is waiting on the first set.'};
-        return {lbl:'TON ' + today.name.toUpperCase() + ' · ' + whenTxt(prev.date).toUpperCase(),
-          main:e.name + ' : ' + kg(top.w) + ' kg × ' + top.r + ' la dernière fois.',
-          sub:ask ? 'Aujourd\'hui, la double progression te demande ' + ask + '.' : 'Le fantôme t\'attend sur la première série.'};
-      }
-    }
-  }
-  var r = H[H.length - 1], vol = sessVol(r), ff = funFact(vol), bs = bestSet(r);
-  if(isEN()) return {lbl:'YOUR LAST SESSION · ' + trText(r.name).toUpperCase() + ' · ' + whenTxt(r.date).toUpperCase(),
-    main:fmtT(vol) + ' lifted in ' + Math.round(r.dur / 60) + ' min' + (ff ? ', that\'s ' + ff.count + ' ' + ff.name : '') + '.',
-    sub:bs ? 'Your best set: ' + exDisp(bs.n) + ', ' + kg(bs.w) + ' kg × ' + bs.r + '.' : ''};
-  return {lbl:'TA DERNIÈRE SÉANCE · ' + r.name.toUpperCase() + ' · ' + whenTxt(r.date).toUpperCase(),
-    main:fmtT(vol) + ' soulevés en ' + Math.round(r.dur / 60) + ' min' + (ff ? ', soit ' + ff.count + ' ' + ff.name : '') + '.',
-    sub:bs ? 'Ta meilleure série : ' + bs.n + ', ' + kg(bs.w) + ' kg × ' + bs.r + '.' : ''};
-}
-function vWelcome(){
-  var w = ui.welcome, dow = new Date().getDay(), today = workouts().filter(function(p){ return p.day === dow; })[0];
-  return '<div class="welcome" role="dialog" aria-modal="true" aria-label="Bienvenue">' +
-    '<div class="welcome-in">' +
-    '<span class="lbl">' + esc(w.tag) + '</span>' +
-    '<span class="disp" style="font-size:76px">' + esc(w.title) + '</span>' +
-    '<span style="font-size:15px;line-height:1.5;font-weight:700">' + esc(w.line) + '</span>' +
-    (function(){ var s = null; try{ s = welcomeStat(today); }catch(e){} return s ? '<div class="box inv" style="display:flex;flex-direction:column;gap:6px"><span class="lbl">' + esc(s.lbl) + '</span><span class="disp" style="font-size:26px;line-height:1">' + esc(s.main) + '</span>' + (s.sub ? '<span style="font-size:12px;line-height:1.5;font-weight:700">' + esc(s.sub) + '</span>' : '') + '</div>' : ''; })() +
-    '</div><div class="welcome-act">' +
-    (today && !S.active ? '<button class="go solid" data-a="welcomego" data-p="' + today.id + '">' + esc(today.name).toUpperCase() + ' <span>→</span></button><button data-a="welcomeok" style="min-height:52px">PLUS TARD</button>' : '<button class="go solid" data-a="welcomeok">C\'EST PARTI <span>→</span></button>') +
-    '</div></div>';
-}
 
 function vSet(){
   var h = restBar() + '<div class="top"><span>RÉGLAGES</span></div>';
@@ -4082,7 +3947,6 @@ function vSet(){
   h += '<button class="box' + (nw ? ' inv notif' : '') + ' exrow" data-a="news" style="flex-direction:row;justify-content:space-between;align-items:center;min-height:64px"><span style="display:flex;flex-direction:column;gap:2px"><span class="disp" style="font-size:24px">Nouveautés</span><span class="lbl">MAJ ' + CHANGELOG[0].v + ' · ' + esc(clOf(CHANGELOG[0]).t).toUpperCase() + '</span></span><span class="lbl row" style="gap:6px">' + (nw ? '<span class="badge">NOUVEAU</span>' : '') + '▸</span></button>';
   var hc = !!S.settings.hardcore;
   h += '<button class="box exrow' + (hc ? ' inv' : '') + '" data-a="hardcore" aria-pressed="' + hc + '" style="flex-direction:row;justify-content:space-between;align-items:center;min-height:64px;gap:10px"><span style="display:flex;flex-direction:column;gap:2px;text-align:left"><span class="disp" style="font-size:22px">Sans filtre</span><span class="lbl">' + (hc ? 'ACTIVÉ · LE SERGENT INSTRUCTEUR A PRIS LE COMMANDEMENT' : 'UN SERGENT INSTRUCTEUR PREND LE COMMANDEMENT') + '</span></span><span class="chip' + (hc ? '' : ' on') + '" style="flex:none;min-height:34px' + (hc ? ';border-color:var(--ground);color:var(--ground)' : '') + '">' + (hc ? 'ON' : 'OFF') + '</span></button>';
-  h += '<button data-a="welcomeshow" style="min-height:48px">REVOIR LE MOT DU JOUR</button>';
   /* each option is written in its own language, so it can be found from either side */
   var en = isEN();
   h += '<span class="lbl">LANGUE · LANGUAGE</span><div class="stylepick" role="group" aria-label="Langue · Language">' +
@@ -4947,37 +4811,6 @@ var HARD_QUIPS_EN = {
   ov:['Mission inspection: there\'s work left, recruit.','Admiring the plan? EXECUTE IT.']
 };
 var HARD_SET_EN = ['I CAN\'T HEAR YOU! ANOTHER ONE!','One more. No applause, keep going.','Acceptable. Barely.','The iron moved. So did you, finally.','Did I say you could catch your breath? NEXT SET.','It\'s in your file. For now.','Not bad for a recruit. Leave the big head in the locker room.','Again. Harder. Cleaner.'];
-var HARD_WELCOME_EN = {
-  first:{t:'Welcome, recruit', l:['Your file is empty. I\'m going to fill it with sweat.']},
-  gone:{t:'Absent without leave', l:['Where were you, soldier? Your post stayed empty.','Desertion noted. Report back to the front immediately.','I thought you\'d joined the couch army.']},
-  weak:{t:'What is this work?', l:['Those sets? We do better in slippers, soldier.','You call that effort? I call it a nap.','You owe me those missing reps. With interest.']},
-  skip:{t:'Desertion', l:['“{n}” was waiting for your report. You never showed.','Nobody skips “{n}” in MY unit.','“{n}”: absence noted. It\'s in your file.']},
-  legs:{t:'Legs, soldier!', l:['A tank\'s chest on chicken legs. UNACCEPTABLE.','Your legs are requesting political asylum.','Leg day is not an option. It\'s an ORDER.']},
-  slip:{t:'Retreat noted', l:['“{n}” is going backwards. In my unit, we don\'t retreat.','On “{n}”, you lost ground. Take it back.','“{n}” is down. Explain yourself. No, actually: lift.']},
-  prs:{t:'Promotion?', l:['Medals. Good. Don\'t get a big head, soldier.','You\'re winning medals. That doesn\'t make you a general.','Your old self just got demoted. Keep going.']},
-  machine:{t:'Model soldier (for now)', l:['Not a single mission missed. I\'m watching you anyway.','Exemplary discipline. Don\'t you dare falter.','Even the instructors are watching you. Don\'t let them down.']},
-  lazy:{t:'Dragging, soldier', l:['Your rest has lasted long enough. ATTENTION!','This is not summer camp.','The couch is not a military base.']},
-  base:{t:'Attention!', l:['On your feet, recruit. Today, we don\'t negotiate.','I want sweat, not excuses.','You think muscles grow on their own? NEGATIVE.']}
-};
-/* the morning message, in English */
-var WELCOME_EN = {
-  first:{tag:function(){ return 'DAY ONE'; }, t:'Welcome', l:['No sessions on the clock yet. Everyone starts at zero, even the monsters.']},
-  gone:{tag:function(p){ return p.gap + ' DAYS WITHOUT A SESSION'; }, t:'Look who\'s back', l:['We almost filed a missing person report. Your barbell too.','Your gym card asked if you were still alive.','Right. Nobody says a word. Load the bar and act like nothing happened.']},
-  weak:{tag:function(){ return 'OFF DAY'; }, t:'Not feeling it, huh', l:['A few reps stayed in the locker room last time. Shall we go get them?','Last week\'s ghost is watching you. He looks a bit disappointed.','Missing reps aren\'t lost, just late. Like you in the morning.']},
-  skip:{tag:function(p){ return p.n.toUpperCase() + ' SKIPPED'; }, t:'We saw that', l:['“{n}” was waiting for you. It thought you stood it up.','You do all your sessions. Well, almost all. “{n}” says hi.','“{n}” wonders what it ever did to you.']},
-  legs:{tag:function(p){ return 'UPPER ' + p.up + '% · LOWER ' + p.low + '%'; }, t:'What about legs?', l:['Mover\'s upper body, flamingo legs. Shall we rebalance?','Your thighs have started a union.','Nobody skips leg day. Except you, apparently.']},
-  slip:{tag:function(p){ return p.n.toUpperCase() + ' DOWN'; }, t:'Small dip', l:['“{n}” went backwards last time. It must have seen you coming.','“{n}” is sulking. One good set and it\'s forgotten.','On “{n}”, your ghost gave you a little beating. Revenge today.']},
-  prs:{tag:function(p){ return p.k + ' RECORDS THIS WEEK'; }, t:'Hey, record breaker', l:['Your old records have filed for a restraining order.','At this rate you\'ll need new plates. And a new floor.','Even your ghost can\'t keep up. It joined another gym.']},
-  machine:{tag:function(p){ return p.k + ' WEEKS IN A ROW'; }, t:'Hey, machine', l:['You never miss. Your gym should pay you rent.','You know rest days exist, right? Just asking.','The dumbbells are starting to recognize you. Some of them are scared.']},
-  lazy:{tag:function(p){ return 'LAST SESSION ' + p.gap + ' DAYS AGO'; }, t:'Back at it?', l:['A few rest days is good. This is starting to look like a holiday.','The couch kept you warm. It can give you back now.','Your muscles are done recovering. They\'re bored stiff.']},
-  base:{tag:function(p){ return p.k > 1 ? p.k + ' WEEKS IN A ROW' : 'ON TRACK'; }, t:'Hey, champ', l:['Keep it up. One more rep than last time is all we ask.','Nothing heroic today. Just beat last week\'s you.','Consistency beats talent. Especially when talent stayed in bed.']}
-};
-/* same message in the current language: French as written in welcomeData, or its English twin */
-function wmsg(id, fr, p){
-  p = p || {};
-  if(isEN() && WELCOME_EN[id]){ var e = WELCOME_EN[id], n = exDisp(p.n || ''); p.n = n; fr = {tag:e.tag(p), title:e.t, line:pickOf(e.l).replace(/\{n\}/g, n)}; }
-  return hardWelcome(id, fr, exDisp(p.n || ''));
-}
 /* real-world weights for the share card, in English */
 var EQUIV_EN = ['6-bottle water pack|6-bottle water packs','full checked suitcase|full checked suitcases','washing machine|washing machines','male gorilla|male gorillas',
   'big cruiser motorbike|big cruiser motorbikes','concert grand piano|concert grand pianos','dairy cow|dairy cows','Fiat 500|Fiat 500s','VW Golf|VW Golfs','hippo|hippos',
@@ -5014,7 +4847,7 @@ function render(){
   ui.lastScr = ui.screen;
   var sh = document.getElementById('sheet');
   if(ui.screen === 'done') buildShare();
-  sh.innerHTML = trHTML(hardify(staleOn() ? '<div class="sheet">' + vStale() + '</div>' : ui.pad ? (kbOn() ? vKb() : '<div class="sheet" data-a="closesheet">' + vPad() + '</div>') : ui.addPast ? '<div class="sheet" data-a="closesheet">' + vAddPast() + '</div>' : ui.welcome ? vWelcome() : ui.storyId ? '<div class="sheet" data-a="closesheet">' + vStory(ui.storyId) + '</div>' : ui.newsDay != null ? '<div class="sheet" data-a="closesheet">' + vNewsDay(ui.newsDay) + '</div>' : ui.wSheet ? '<div class="sheet" data-a="closesheet">' + vWidgetSheet() + '</div>' : ui.otherSheet ? '<div class="sheet" data-a="closesheet">' + m6OtherSheet() + '</div>' : ui.histSheet ? '<div class="sheet" data-a="closesheet">' + m6HistSheet() + '</div>' : ui.daySheet ? '<div class="sheet" data-a="closesheet">' + vDay(ui.daySheet) + '</div>' : ui.picker ? '<div class="sheet" data-a="closesheet">' + vPicker() + '</div>' : ui.sheet ? '<div class="sheet" data-a="closesheet">' + vFiche(ui.sheet) + '</div>' : ''));
+  sh.innerHTML = trHTML(hardify(staleOn() ? '<div class="sheet">' + vStale() + '</div>' : ui.pad ? (kbOn() ? vKb() : '<div class="sheet" data-a="closesheet">' + vPad() + '</div>') : ui.addPast ? '<div class="sheet" data-a="closesheet">' + vAddPast() + '</div>' : ui.storyId ? '<div class="sheet" data-a="closesheet">' + vStory(ui.storyId) + '</div>' : ui.newsDay != null ? '<div class="sheet" data-a="closesheet">' + vNewsDay(ui.newsDay) + '</div>' : ui.wSheet ? '<div class="sheet" data-a="closesheet">' + vWidgetSheet() + '</div>' : ui.otherSheet ? '<div class="sheet" data-a="closesheet">' + m6OtherSheet() + '</div>' : ui.histSheet ? '<div class="sheet" data-a="closesheet">' + m6HistSheet() + '</div>' : ui.daySheet ? '<div class="sheet" data-a="closesheet">' + vDay(ui.daySheet) + '</div>' : ui.picker ? '<div class="sheet" data-a="closesheet">' + vPicker() + '</div>' : ui.sheet ? '<div class="sheet" data-a="closesheet">' + vFiche(ui.sheet) + '</div>' : ''));
   if(ui.storyId) buildStory();
   if(ui.pad && kbOn()) kbReveal();
   if(typeof m3PinCheck === 'function') m3PinCheck();
@@ -5283,8 +5116,6 @@ document.addEventListener('click', function(ev){
         else { ui.dl = null; var b = document.getElementById('savecard'); if(b) b.hidden = true; toast('Fais un appui long sur l\'image'); }
       });
       return;
-    case 'welcomeok': ui.welcome = null; break;
-    case 'welcomeshow': ui.welcome = welcomeData(); break;
     case 'statcycle': var sk = el.getAttribute('data-k'); if(!S.settings.statModes) S.settings.statModes = {}; S.settings.statModes[sk] = ((S.settings.statModes[sk] || 0) + 1) % (+el.getAttribute('data-n') || 2); save(); break;
     case 'hardcore': S.settings.hardcore = !S.settings.hardcore; save(); render(); toast(isEN() ? (S.settings.hardcore ? 'ATTENTION, RECRUIT! The sergeant takes command.' : 'At ease, soldier. The coach is nice again.') : S.settings.hardcore ? 'GARDE-À-VOUS, RECRUE ! Le sergent prend le commandement.' : 'Repos, soldat. Le coach redevient gentil.'); return;
     case 'style': S.settings.style = el.getAttribute('data-v') === 'calm' ? 'calm' : 'brutal'; save(); render(); toast(calmOn() ? 'Mode Lisible activé. Tes données ne bougent pas.' : 'Retour au mode Brutal.'); return;
@@ -5293,7 +5124,6 @@ document.addEventListener('click', function(ev){
       toast(isEN() ? 'The app is now in English. Your data stays the same.' : 'L\'appli repasse en français. Tes données ne bougent pas.'); return;
     case 'calmshape': S.settings.calmShape = S.settings.calmShape === 'square' ? 'round' : 'square'; ui.morph = true; save(); break;
     case 'shape': S.settings.shape = SHAPE_NEXT[shapeOf()]; delete S.settings.round; ui.morph = true; save(); break;
-    case 'welcomego': ui.welcome = null; startSession(el.getAttribute('data-p')); return;
     case 'askrmex':
       if(S.active.exercises.length < 2){ toast('Une séance garde au moins un exercice'); return; }
       ui.confirm = 'rmex'; break;
@@ -5467,11 +5297,6 @@ document.addEventListener('touchend', function(ev){
   }
 }, {passive:true});
 
-/* once a day, on the first opening */
-(function(){
-  var k = String(dayKey(Date.now()));
-  if(S.settings.welcomeDay !== k){ try{ ui.welcome = welcomeData(); }catch(e){ ui.welcome = null; } S.settings.welcomeDay = k; save(); }
-})();
 
 /* ================= MUSCLE 3000 V2 — DEEP UX REVAMP =================
    The data model and event engine remain intact. This layer changes hierarchy,
