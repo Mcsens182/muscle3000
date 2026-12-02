@@ -815,6 +815,7 @@ button.lib-card.on{border:2px solid var(--m3-accent)!important}
 .lib-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.lib-top b{font-size:17px;letter-spacing:-.02em}.lib-top em{font-style:normal;font-size:11px;font-weight:800;color:var(--m3-accent);white-space:nowrap}
 .lib-d{font-size:12px;line-height:1.45;font-weight:600;color:var(--m3-muted)}
 .lib-dur{font-size:12px;font-weight:800}
+.fl-first{margin:2px 0 8px;padding:10px 12px;border-radius:12px;border:1px dashed var(--m3-line);font-size:13px;line-height:1.45;font-weight:600}
 .sv7{min-height:calc(100vh - 80px);display:flex;flex-direction:column;justify-content:center;gap:10px;padding:24px 4px}
 .sv7-ok{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;background:var(--m3-accent);color:var(--m3-card);margin-bottom:8px}
 html.hud .sv7-ok{background:var(--h-fill);color:var(--h-on);border-radius:var(--h-r,6px)}html.club .sv7-ok{background:var(--c-brown);color:var(--c-mus)}
@@ -3057,6 +3058,7 @@ var CHANGELOG = [
     {t:'Données', items:['Courbes de progression et mini-graphiques tracés de gauche à droite.','Séries par muscle : la silhouette se colore et les barres se remplissent.','Chiffres des stats qui montent : en douceur en Édito, en défilement façon scanner en HUD, à la manière d\'un tableau mécanique en Club 78.']},
     {t:'Séance', items:['Ouvrir un exercice : la carte se soulève un instant et les séries arrivent l\'une après l\'autre.']},
     {t:'Timer libre', items:['En séance, bouton « ⏱ Timer » en haut à côté du chrono : choisis 0:30, 1:00, 1:30, 2:00, 3:00 ou 5:00, le compte à rebours se lance sans cocher de série.','Écran épuré : l\'anneau habituel du repos, Réduire et Arrêter en haut, −15 / +15 en dessous, et les durées en bas pour relancer d\'un tap.','Réduit, il passe dans le bandeau du haut comme le repos (« TIMER 1:28 »). La dernière durée choisie est retenue.','Le timer libre garde la main : cocher une série pendant qu\'il tourne ne lance pas le repos de la série.']},
+    {t:'Prise en main', items:['Le tutoriel du premier lancement va à l\'essentiel en 7 étapes : prochaine séance, cocher une série, clavier, repos, terminer.','Nouveau « Tutoriel complet » dans Profil › Aide : 29 étapes sur toutes les fonctions (bande de la semaine, alternatives, timer libre, bibliothèque, bilan, unité, sauvegarde…).','Le reste arrive en astuces, une seule fois chacune, la première fois que tu croises la fonction (glisser pour supprimer, repos réduit, carte du corps, filtres de la bibliothèque).','Toute première séance : une ligne t\'aide à choisir ta charge sur chaque nouvel exercice.','Les réponses du parcours d\'accueil (jours, lieu, niveau) pré-règlent les filtres de la bibliothèque, et tes filtres restent d\'une fois sur l\'autre.']},
     {t:'Choisir un exercice', items:['Quand tu ajoutes, remplaces ou choisis une alternative, une rangée « Matériel » filtre la liste : barre, haltères, machine, Smith, poulie ou poids du corps. Pratique quand une machine est prise ou quand tu t\'entraînes ailleurs.']},
     {t:'Éditeur de séance', items:['La durée estimée et le nombre de séries s\'affichent sous le nom de la séance et suivent chaque modification.','Superset : coche « Choisir pour un superset » sur deux exercices, puis « Grouper en superset ». Le second vient se placer juste après le premier.','Renommer un exercice ne touche plus ton historique tant que tu n\'as pas touché « Enregistrer » ; « Annuler les modifs » remet tout comme avant.']},
     {t:'Fin de séance', items:['Une fois la séance enregistrée, un dernier écran propose « Partager en story » et « Copier pour une IA », puis « Terminer » pour revenir à l\'accueil.']},
@@ -4763,7 +4765,8 @@ function vSet(){
   /* ---------- AIDE ---------- */
   h += '<section class="m3s-sec m3g"><div class="m3s-lbl">' + L('AIDE', 'HELP') + '</div><div class="m3g-card">';
   if(!nw) h += '<button class="m3s-row" data-a="news"><span>' + L('Nouveautés', 'What\'s new') + '<small>' + L('Version ', 'Version ') + CHANGELOG[0].v + ' · ' + esc(clOf(CHANGELOG[0]).t) + '</small></span><b>›</b></button>';
-  h += '<button class="m3s-row" data-a="tourgo"><span>' + L('Revoir le tutoriel', 'Replay the tour') + '<small>' + L('Le tour guidé de l\'appli, écran par écran', 'A guided tour of the app, screen by screen') + '</small></span><b>›</b></button>';
+  h += '<button class="m3s-row" data-a="tourgo"><span>' + L('Revoir le tutoriel', 'Replay the tour') + '<small>' + L('Les bases en une minute', 'The basics in one minute') + '</small></span><b>›</b></button>';
+  h += '<button class="m3s-row" data-a="tourfull"><span>' + L('Tutoriel complet', 'Full tour') + '<small>' + L('Toutes les fonctions, écran par écran (5 min)', 'Every feature, screen by screen (5 min)') + '</small></span><b>›</b></button>';
   if(S.settings.dev) h += '<button class="m3s-row" data-a="onbreplay"><span>' + L('Revoir l\'accueil', 'Replay the welcome') + '<small>' + L('Le parcours du premier lancement, en mode test', 'The first-launch flow, in test mode') + '</small></span><b>›</b></button>';
   h += '</div></section>';
 
@@ -5493,14 +5496,14 @@ function libDur(lp){
 }
 /* filtres de la bibliothèque : jours par semaine, lieu, niveau (ui.libF) */
 function libFOk(lp){
-  var f = ui.libF || {};
+  var f = S.settings.libF || {};
   if(f.d && (f.d === '5' ? lp.days < 5 : lp.days !== +f.d)) return false;
   if(f.g && (f.g === 'home' ? lp.gear.indexOf('home') < 0 : lp.gear.indexOf('gym') < 0 && lp.gear.indexOf('bar') < 0)) return false;
   if(f.l && lp.lv.indexOf(f.l) < 0) return false;
   return true;
 }
 function libFilters(){
-  var f = ui.libF || {}, any = f.d || f.g || f.l;
+  var f = S.settings.libF || {}, any = f.d || f.g || f.l;
   var seg = function(k, opts){ return '<div class="m3s-seg lib-fseg" role="group">' + opts.map(function(o){ var on = (f[k] || '') === o[0]; return '<button data-a="libf" data-k="' + k + '" data-v="' + o[0] + '" class="' + (on ? 'on' : '') + '" aria-pressed="' + on + '">' + o[1] + '</button>'; }).join('') + '</div>'; };
   var all = L('Tous', 'All');
   return '<div class="lib-flt">' +
@@ -5662,6 +5665,8 @@ document.addEventListener('click', function(ev){
   else if(a === 'onbimport'){ S.settings.onboarded = true; ui.onb = null; ui.welcome = null; ui.screen = 'set'; save(); render(); toast(L('Importe ton fichier dans Sauvegarde', 'Import your file under Backup')); return; }
   else if(a === 'onbpick'){
     var id = el.getAttribute('data-id'), lp = libById(id);
+    /* 02.12.2026 : les réponses du parcours d'accueil pré-règlent les filtres de la bibliothèque */
+    S.settings.libF = {d:o.days >= 5 ? '5' : String(o.days), g:o.gear === 'home' ? 'home' : 'gym', l:o.level || ''};
     var p = libInstall(id, o.dayset.length === libWorkouts(lp).length ? o.dayset : null);
     if(id !== 'ascension' && !S.history.some(function(x){ return !x.demo; })) S.programs = S.programs.filter(function(x){ return x.id !== 'zth'; });
     onbFinish(); toast(L('Programme ', 'Program ') + trText(p.name) + L(' prêt', ' ready')); return;
@@ -6699,7 +6704,7 @@ document.addEventListener('click', function(ev){
   var el = ev.target.closest && ev.target.closest('[data-a]'); if(!el) return;
   var a = el.getAttribute('data-a');
   var stop = function(){ ev.stopPropagation(); ev.preventDefault(); render(); };
-  if(a === 'libf'){ var fk = el.getAttribute('data-k'), fv = el.getAttribute('data-v') || ''; if(fk === '*') ui.libF = {}; else { ui.libF = ui.libF || {}; ui.libF[fk] = fv; } return stop(); }
+  if(a === 'libf'){ var fk = el.getAttribute('data-k'), fv = el.getAttribute('data-v') || ''; if(fk === '*') S.settings.libF = {}; else { S.settings.libF = S.settings.libF || {}; S.settings.libF[fk] = fv; } save(); return stop(); }
   if(a === 'ptab'){ ui.progTab = el.getAttribute('data-t'); ui.pvP = null; ui.pvW = null; window.scrollTo(0, 0); return stop(); }
   if(a === 'pvsw'){ ui.pvP = el.getAttribute('data-p'); ui.pvW = el.getAttribute('data-id'); ui.confirm = null; window.scrollTo(0, 0); return stop(); }
   if(a === 'scr' && el.getAttribute('data-s') === 'glo'){ ui.screen = 'prog'; ui.progTab = 'ex'; ui.pvP = null; ui.pvW = null; window.scrollTo(0, 0); return stop(); }
@@ -6840,6 +6845,9 @@ function flCard(e, i, ri){
   var fmain = flMain(e), falts = flAlts(e);
   if(e.variants && fold(e.name) !== fold(fmain)) h += '<span class="fl-tag fl-tag-alt">' + FL_ICO.swap + L('Alternative à ', 'Alternative to ') + esc(exDisp(fmain)) + '</span>';
   if(open && falts.length && e.sets.some(function(s){ return !s.done && !s.warm; })) h += '<div class="fl-alts" role="group" aria-label="' + L('Changer d\'exercice', 'Switch exercise') + '">' + falts.map(function(n){ var back = fold(n) === fold(fmain); return '<button class="fl-alt' + (back ? ' back' : '') + '" data-a="flvar" data-v="' + esc(n) + '" aria-label="' + (back ? L('Revenir à ', 'Back to ') : L('Passer à ', 'Switch to ')) + esc(exDisp(n)) + '">' + (back ? '<i aria-hidden="true">↩</i>' : FL_ICO.swap) + '<span>' + esc(exDisp(n)) + '</span></button>'; }).join('') + '</div>';
+  /* 02.12.2026 : toute première séance, exercice jamais fait : une seule ligne d'aide pour choisir la charge */
+  if(open && exType(e.name) === 'w' && !dnReal().length && !pastEntries(e.name).length){ var fw0 = e.sets.filter(function(x){ return !x.warm; })[0];
+    if(fw0 && !fw0.done && fw0.w == null) h += '<p class="fl-first">' + L('Première fois : prends une charge que tu peux soulever ' + (fw0.hi || fw0.lo || 10) + ' fois proprement, sans forcer. L\'appli ajustera ensuite toute seule.', 'First time: pick a load you can lift ' + (fw0.hi || fw0.lo || 10) + ' times cleanly, without straining. The app adjusts from there.') + '</p>'; }
   /* 02.12.2026 : charge redescendue par la double progression → proposition claire, un toucher pour garder l'ancienne */
   if(open){ var adj = e.sets.filter(function(x){ return !x.done && !x.warm && x.w == null && x.trend === '▼' && x.sfrom != null; })[0];
     if(adj) h += '<div class="fl-adj"><span>' + L('Charge ajustée : ', 'Adjusted load: ') + kg(adj.sfrom) + ' → <b>' + kg(adj.sw) + ' ' + uLbl() + '</b></span><button data-a="fladjkeep" data-i="' + i + '">' + L('Garder ', 'Keep ') + kg(adj.sfrom) + '</button></div>'; }
@@ -7346,6 +7354,37 @@ var TR_STEPS = [
   {go:function(){ return ui.screen === 'set' || trScreen('set'); }, el:'[data-a="tourgo"]', t:['Revoir le tutoriel', 'Replay the tour'], x:['Ce tour reste disponible ici, dans ton Profil, quand tu veux.', 'This tour stays here in your Profile whenever you want it.']},
   {go:trHome, t:['C\'est parti', 'Let\'s go'], x:['Tu as fait le tour. Bonne séance !', 'That\'s the tour. Have a great session!'], last:true}
 ];
+
+/* 02.12.2026 : deux tutoriels. Court au premier lancement (les bases en 1 minute) ; complet depuis Profil › Aide (toutes les fonctions). */
+var TR_BASE = TR_STEPS, TRF = function(k){ return TR_BASE[k]; };
+var TR_FINISH = {go:function(){
+    if(!(ui.screen === 'ex' && S.active) && !trSession()) return false;
+    trTap('[data-a="flmin"]'); if(ui.pad) trTap('[data-a="kbhide"]');
+    var f = trQ('.m4-finish'); if(f) f.scrollIntoView({block:'center'}); return !!f;
+  }, el:'.m4-finish', t:['Terminer', 'Finish'], x:['En bas de la séance. Seules les séries cochées sont enregistrées ; ensuite tu peux partager ta séance en story ou la copier pour une IA.', 'At the bottom of the session. Only ticked sets are saved; then you can share it as a story or copy it for an AI.']};
+var TR_SHORT_END = {go:trHome, t:['C\'est parti', 'Let\'s go'], x:['Voilà les bases. Le tutoriel complet, avec toutes les fonctions, t\'attend dans Profil › Aide.', 'That\'s the basics. The full tour, with every feature, is in Profile › Help.'], last:true};
+var TR_SHORT = [TRF(0), TRF(1), TRF(5), TRF(8), TRF(9), TR_FINISH, TR_SHORT_END];
+var TR_FULL = [TRF(0), TRF(1), TRF(2),
+  {go:trHome, el:'.m3-wkband', t:['Cette semaine', 'This week'], x:['Tes séances de la semaine sur celles prévues. Plein = séance faite, contour = jour prévu.', 'Your sessions this week out of those planned. Filled = done, outline = planned.']},
+  {go:trHome, el:'.m6-recent', t:['Dernières séances', 'Recent sessions'], x:['Touche une séance pour revoir ce que tu as fait, ou la refaire à l\'identique.', 'Tap a session to see what you did, or redo it exactly.']},
+  TRF(3), TRF(4), TRF(5), TRF(6),
+  {go:trSession, el:['.fl-ex.open [data-a="addset"]', '.fl-ex.open [data-a="addwarm"]'], all:true, t:['Ajouter des séries', 'Add sets'], x:['Une série de plus, ou un échauffement, à la volée. Ça ne change pas ton modèle sans ton accord.', 'One more set, or a warm-up, on the fly. Your template only changes if you say so.']},
+  {go:trSession, el:'.fl-ex.open .fl-row.next', t:['Glisser pour supprimer', 'Swipe to delete'], x:['Glisse une série vers la gauche pour la supprimer (annulable 5 s). Pareil pour un exercice entier. Maintiens ⋮⋮ pour réordonner.', 'Swipe a set left to delete it (undo for 5 s). Same for a whole exercise. Hold ⋮⋮ to reorder.']},
+  {go:trSession, el:'.fl-ex.open .fl-alts', t:['Alternatives', 'Alternatives'], x:['Machine prise ? Passe sur l\'alternative d\'un toucher : cible, séries et note suivent.', 'Machine taken? Switch to the alternative in one tap: target, sets and note follow.']},
+  {go:trSession, el:'[data-a="fltimer"]', t:['Timer libre', 'Free timer'], x:['Un compte à rebours sans cocher de série : gainage, étirements, pause.', 'A countdown without ticking a set: planks, stretching, a break.']},
+  TRF(7), TRF(8), TRF(9), TR_FINISH,
+  TRF(10),
+  {go:function(){ return ui.screen === 'prog' || trScreen('prog'); }, el:'.lib-flt', pad:4, t:['Bibliothèque de programmes', 'Program library'], x:['Filtre par jours, lieu et niveau. Chaque programme indique sa durée par séance.', 'Filter by days, place and level. Each program shows its length per session.']},
+  TRF(11),
+  {go:function(){ return ui.screen === 'hist' || trScreen('hist'); }, el:'[data-a="yropen"]', t:['Bilan de l\'année', 'Year in review'], x:['Tes chiffres de l\'année en un écran, et à partager en 7 cartes.', 'Your year in numbers on one screen, shareable as 7 cards.']},
+  TRF(12),
+  {go:function(){ return ui.screen === 'hist' || trScreen('hist'); }, el:'.m3-hweek', t:['Semaine par semaine', 'Week by week'], x:['Tes séances regroupées par semaine, avec le total en tête. Touche une séance pour la revoir, la partager ou la copier pour une IA.', 'Your sessions grouped by week, totals on top. Tap a session to review, share or copy it for an AI.']},
+  TRF(13),
+  {go:function(){ return ui.screen === 'set' || trScreen('set'); }, el:'[data-a="unit"]', pad:4, t:['Kilos ou livres', 'Kilos or pounds'], x:['Toute l\'appli suit l\'unité choisie. Les paliers de charge se règlent juste dessous.', 'The whole app follows your unit. Load steps are set just below.']},
+  {go:function(){ return ui.screen === 'set' || trScreen('set'); }, el:'[data-a="nodrop"]', t:['Baisse de charge', 'Load drop'], x:['Après deux séances sous la fourchette, l\'appli propose un palier de moins. Coupe-la ici si tu préfères.', 'After two sessions below the range, the app suggests one step less. Turn it off here if you prefer.']},
+  {go:function(){ return ui.screen === 'set' || trScreen('set'); }, el:'[data-a="bknow"]', t:['Sauvegarde', 'Backup'], x:['Tes données vivent sur ce téléphone. Exporte une sauvegarde de temps en temps (Fichiers, Drive…) : la pastille du Profil te le rappelle.', 'Your data lives on this phone. Export a backup now and then (Files, Drive…): the Profile badge reminds you.']},
+  TRF(14), TRF(15)];
+TR_STEPS = TR_SHORT;
 function trRect(step){
   var sels = [].concat(step.el || []), r = null;
   sels.forEach(function(sel){
@@ -7431,8 +7470,9 @@ function trEnd(){
   }catch(e){}
   location.reload();
 }
-window.m3Tour = function(back){
+window.m3Tour = function(back, full){
   if(TOUR) return;
+  TR_STEPS = full ? TR_FULL : TR_SHORT;
   _tourSaveReal();
   TOUR = {i:0, back:back || 'home', ok:true};
   var box = document.createElement('div');
@@ -7454,10 +7494,29 @@ window.m3Tour = function(back){
 };
 window.addEventListener('resize', function(){ if(TOUR) trPaint(); });
 document.addEventListener('click', function(ev){
-  var el = ev.target.closest && ev.target.closest('[data-a="tourgo"]'); if(!el) return;
+  var el = ev.target.closest && ev.target.closest('[data-a="tourgo"],[data-a="tourfull"]'); if(!el) return;
   ev.stopImmediatePropagation(); ev.preventDefault();
-  window.m3Tour('set');
+  window.m3Tour('set', el.getAttribute('data-a') === 'tourfull');
 }, true);
+/* ================= 02.12.2026 : ASTUCES AU PREMIER USAGE =================
+   Une bulle, une seule fois par astuce (S.settings.tips), jamais pendant le tutoriel ni le premier lancement. */
+var M3_TIPS = [
+  {k:'swipe', when:function(){ return ui.screen === 'ex' && S.active && !document.querySelector('.fl-rest') && document.querySelectorAll('.fl-ex.open .fl-row').length >= 2; }, t:['Glisse une série vers la gauche pour la supprimer. Maintiens ⋮⋮ pour déplacer un exercice.', 'Swipe a set left to delete it. Hold ⋮⋮ to move an exercise.']},
+  {k:'rest', when:function(){ return ui.screen === 'ex' && !!document.querySelector('.fl-rest .fx-ring'); }, t:['« Réduire » garde le repos en bandeau en haut, pendant que tu notes ta série.', '“Minimise” keeps the rest as a bar at the top while you log your set.']},
+  {k:'bm', when:function(){ return ui.screen === 'hist' && !!document.querySelector('.bm'); }, t:['Touche un muscle sur la silhouette pour voir les exercices et les séries du mois.', 'Tap a muscle on the figure to see this month\'s exercises and sets.']},
+  {k:'lib', when:function(){ return ui.screen === 'prog' && !!document.querySelector('.lib-flt'); }, t:['Filtre la bibliothèque par jours, lieu et niveau pour trouver le bon programme.', 'Filter the library by days, place and level to find the right program.']}
+];
+function m3Tips(){
+  if(TOUR || !S.settings.onboarded || !S.settings.toured || ui.onbTest) return;
+  var seen = S.settings.tips = S.settings.tips || {};
+  for(var i = 0; i < M3_TIPS.length; i++){ var tp = M3_TIPS[i]; if(seen[tp.k]) continue; var ok = false; try{ ok = tp.when(); }catch(e){} if(!ok) continue;
+    seen[tp.k] = 1; save();
+    var t = document.getElementById('toast'); t.textContent = L('Astuce · ', 'Tip · ') + L(tp.t[0], tp.t[1]); t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function(){ t.hidden = true; }, 5000);
+    return;
+  }
+}
+var m3TipBase = render;
+render = function(){ var r = m3TipBase.apply(this, arguments); clearTimeout(m3Tips.t); m3Tips.t = setTimeout(m3Tips, 700); return r; };
 /* ================= 01.12.2026 : COPIER POUR UNE IA + BILAN DE L'ANNÉE (SW v85) ================= */
 /* --- Copier pour une IA : résumé texte d'une séance + les 3 fois d'avant de chaque exercice, à coller dans ChatGPT ou Claude --- */
 function aiCopyBtn(id){
