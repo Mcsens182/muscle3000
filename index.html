@@ -815,6 +815,9 @@ button.lib-card.on{border:2px solid var(--m3-accent)!important}
 .lib-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.lib-top b{font-size:17px;letter-spacing:-.02em}.lib-top em{font-style:normal;font-size:11px;font-weight:800;color:var(--m3-accent);white-space:nowrap}
 .lib-d{font-size:12px;line-height:1.45;font-weight:600;color:var(--m3-muted)}
 .lib-dur{font-size:12px;font-weight:800}
+.m3-hweek{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:18px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--m3-ink);font-size:12px}
+.m3-hweek b{font-weight:800;letter-spacing:.02em;text-transform:uppercase;font-size:11px}.m3-hweek span{font-weight:700;opacity:.7;font-variant-numeric:tabular-nums}
+html.hud .m3-hweek{border-bottom-color:var(--h-fill)}html.club .m3-hweek{border-bottom-color:var(--c-brown)}
 .m3-wkband{display:flex;align-items:center;gap:14px;margin:14px 0 4px;padding:14px 16px;border-radius:18px;border:1px solid var(--m3-line);background:var(--m3-card);--wk:var(--m3-accent)}
 .m3-wkb-l{flex:none}.m3-wkb-l small{display:block;font-size:10px;font-weight:800;letter-spacing:.12em;opacity:.65}
 .m3-wkb-l b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em;margin-top:2px;font-variant-numeric:tabular-nums}.m3-wkb-l em{font-style:normal;font-size:12px;font-weight:700;opacity:.6}
@@ -3041,6 +3044,7 @@ var CHANGELOG = [
     {t:'Données', items:['Courbes de progression et mini-graphiques tracés de gauche à droite.','Séries par muscle : la silhouette se colore et les barres se remplissent.','Chiffres des stats qui montent : en douceur en Édito, en défilement façon scanner en HUD, à la manière d\'un tableau mécanique en Club 78.']},
     {t:'Séance', items:['Ouvrir un exercice : la carte se soulève un instant et les séries arrivent l\'une après l\'autre.']},
     {t:'Timer libre', items:['En séance, bouton « ⏱ Timer » en haut à côté du chrono : choisis 0:30, 1:00, 1:30, 2:00, 3:00 ou 5:00, le compte à rebours se lance sans cocher de série.','Écran épuré : l\'anneau habituel du repos, Réduire et Arrêter en haut, −15 / +15 en dessous, et les durées en bas pour relancer d\'un tap.','Réduit, il passe dans le bandeau du haut comme le repos (« TIMER 1:28 »). La dernière durée choisie est retenue.','Le timer libre garde la main : cocher une série pendant qu\'il tourne ne lance pas le repos de la série.']},
+    {t:'Journal', items:['Objectif du mois purement factuel : le compteur et la barre restent, la phrase sur le rythme, le repère « où tu devrais en être » et la case « Manquée » sont retirés.','Tes séances sont regroupées par semaine, avec en tête le nombre de séances et le volume de la semaine.']},
     {t:'Bibliothèque de programmes', items:['Trois filtres au-dessus de la bibliothèque : jours par semaine (2, 3, 4, 5-6), lieu (salle ou maison) et niveau. « Effacer les filtres » remet tout.','Chaque programme affiche sa durée moyenne par séance, par exemple « Durée : 55 min par séance ».']},
     {t:'Kilos ou livres', items:['Profil › En séance › Unité de charge : choisis kg ou lb. Toute l\'appli suit : séance, clavier, journal, records, bilan, cartes de partage.','En livres, les paliers passent à 5 lb (1, 2,5, 5 ou 10 au choix), la barre à 45 lb et le calcul des disques utilise 45, 35, 25, 10, 5 et 2,5 lb.','Tes séances restent enregistrées de la même façon : tu peux changer d\'unité quand tu veux, rien n\'est perdu.']},
     {t:'Plus légère', items:['Grand ménage : les anciens écrans, le Coach, le mode Sergent et le mode Lisible sont retirés du code. L\'appli pèse environ 150 Ko de moins (−16 %) et s\'ouvre plus vite. Rien ne change à l\'écran ni dans tes données.']},
@@ -4580,7 +4584,11 @@ function vHist(){
   var names={}; S.history.forEach(function(s){s.exercises.forEach(function(e){names[e.name]=1;});});
   h+='<section class="m3-stats-strip"><div><b>'+S.history.length+'</b><small>'+L('SÉANCES','SESSIONS')+'</small></div><div><b>'+fmtT(S.history.reduce(function(a,x){return a+sessVol(x);},0))+'</b><small>VOLUME</small></div><div><b>'+S.history.reduce(function(a,x){return a+(x.prs||[]).length;},0)+'</b><small>RECORDS</small></div></section>';
   h+='<section class="m3-block"><div class="m3-section-head"><span>'+L('TES SÉANCES','YOUR SESSIONS')+'</span></div>';
-  S.history.slice().reverse().forEach(function(s){var open=ui.openHist===s.id; h+='<div class="m3-history-card"><button data-a="hist" data-id="'+esc(s.id)+'"><span><b>'+esc(trText(s.name))+'</b><small>'+progPrefix(s)+fmtDate(s.date)+' · '+mmss(s.dur)+'</small></span><strong>'+fmtT(sessVol(s))+'</strong></button>';
+  /* 02.12.2026 : séances regroupées par semaine, total en tête */
+  var hwk={}; S.history.forEach(function(s){var k=weekStartOf(s.date); hwk[k]=hwk[k]||{n:0,v:0}; hwk[k].n++; hwk[k].v+=sessVol(s);});
+  var hcur=null;
+  S.history.slice().reverse().forEach(function(s){var wk0=weekStartOf(s.date); if(wk0!==hcur){hcur=wk0; h+='<div class="m3-hweek"><b>'+L('Semaine du ','Week of ')+fmtDate(wk0)+'</b><span>'+plural(hwk[wk0].n,L('séance','session'))+' · '+fmtT(hwk[wk0].v)+'</span></div>';}
+    var open=ui.openHist===s.id; h+='<div class="m3-history-card"><button data-a="hist" data-id="'+esc(s.id)+'"><span><b>'+esc(trText(s.name))+'</b><small>'+progPrefix(s)+fmtDate(s.date)+' · '+mmss(s.dur)+'</small></span><strong>'+fmtT(sessVol(s))+'</strong></button>';
     if(open){s.exercises.forEach(function(e){h+='<div class="m3-history-ex"><span>'+esc(exDisp(e.name))+'</span><b>'+e.sets.filter(function(x){return !x.warm;}).map(function(x){return fmtS(e.name,x.w,x.r);}).join(' · ')+'</b></div>';}); h+=shBtn(s.id)+aiCopyBtn(s.id);}
     h+='</div>';});
   h+='</section>'+m3RecSection(); return h+nav('hist');
@@ -5194,23 +5202,20 @@ function m3jCal(){
     var t = new Date(y, m, d), k = dayKey(t.getTime()), s = done[k], pl = plannedDays[t.getDay()], cls = 'm3c-d';
     if(s) cls += ' done' + (s.some(function(x){ return (x.prs || []).length; }) ? ' pr' : '');
     else if(pl && k > today) cls += ' plan';
-    else if(pl && k < today) cls += ' miss';
     if(k === today) cls += ' now';
     cells += s ? '<button class="' + cls + '" data-a="day" data-k="' + k + '" aria-label="' + esc(fmtDate(k) + ' · ' + s.map(function(x){ return x.name; }).join(' + ')) + '"><b>' + d + '</b><small>' + esc(shortName(s[0].name)) + '</small></button>'
       : '<span class="' + cls + '"><b>' + d + '</b>' + (pl && k >= today ? '<small>' + esc(shortName(pl.name)) + '</small>' : '') + '</span>';
   }
   var pct = goal ? Math.min(100, Math.round(n / goal * 100)) : 0, pace = goal ? Math.round(goalToDate / goal * 100) : 0;
-  var note = !goal ? L('Place tes séances sur des jours dans Programme pour avoir un objectif.', 'Put your sessions on days in Program to get a goal.')
-    : n >= goal ? L('Objectif du mois atteint. Bravo.', 'Monthly goal reached. Well done.')
-    : n >= goalToDate ? L('Tu es dans les temps.', 'You are on track.')
-    : L('Encore ' + (goalToDate - n) + ' séance' + (goalToDate - n > 1 ? 's' : '') + ' pour revenir dans le rythme.', (goalToDate - n) + ' more session' + (goalToDate - n > 1 ? 's' : '') + ' to get back on pace.');
+  /* 02.12.2026 : purement factuel, aucun commentaire sur le rythme */
+  var note = !goal ? L('Place tes séances sur des jours dans Programme pour avoir un objectif.', 'Put your sessions on days in Program to get a goal.') : '';
   if(off > 0) note = L('Mois à venir.', 'Upcoming month.');
   var h = '<section class="m3c">';
   h += '<div class="m3c-head"><button data-a="jcal" data-d="-1" aria-label="' + L('Mois précédent', 'Previous month') + '">‹</button><div><span class="m3-eyebrow">' + y + '</span><b>' + MN + '</b></div><button data-a="jcal" data-d="1" aria-label="' + L('Mois suivant', 'Next month') + '"' + (off >= 1 ? ' disabled' : '') + '>›</button></div>';
-  h += '<div class="m3c-prog"><div class="m3c-prog-top"><span>' + L('OBJECTIF DU MOIS', 'MONTHLY GOAL') + '</span><b>' + n + (goal ? ' / ' + goal : '') + ' ' + L('séance' + (n > 1 ? 's' : ''), 'session' + (n > 1 ? 's' : '')) + '</b></div>';
-  h += '<div class="m3c-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + goal + '" aria-valuenow="' + n + '"><i style="width:' + pct + '%"></i>' + (goal && off === 0 && pace < 100 ? '<em style="left:' + pace + '%" title="' + L('Où tu devrais en être aujourd\'hui', 'Where you should be today') + '"></em>' : '') + '</div><small>' + note + '</small></div>';
+  h += '<div class="m3c-prog"><div class="m3c-prog-top"><span>' + L('OBJECTIF DU MOIS', 'MONTHLY GOAL') + '</span><b>' + n + (goal ? ' / ' + goal : '') + ' ' + L('séance' + ((goal || n) > 1 ? 's' : ''), 'session' + ((goal || n) > 1 ? 's' : '')) + '</b></div>';
+  h += '<div class="m3c-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + goal + '" aria-valuenow="' + n + '"><i style="width:' + pct + '%"></i></div>' + (note ? '<small>' + note + '</small>' : '') + '</div>';
   h += '<div class="m3c-grid">' + L(['L','M','M','J','V','S','D'], ['M','T','W','T','F','S','S']).map(function(x){ return '<span class="m3c-wd">' + x + '</span>'; }).join('') + cells + '</div>';
-  h += '<div class="m3c-legend"><span><i class="lg-done"></i>' + L('Faite', 'Done') + '</span><span><i class="lg-pr"></i>' + L('Record', 'Record') + '</span><span><i class="lg-plan"></i>' + L('Prévue', 'Planned') + '</span><span><i class="lg-miss"></i>' + L('Manquée', 'Missed') + '</span></div>';
+  h += '<div class="m3c-legend"><span><i class="lg-done"></i>' + L('Faite', 'Done') + '</span><span><i class="lg-pr"></i>' + L('Record', 'Record') + '</span><span><i class="lg-plan"></i>' + L('Prévue', 'Planned') + '</span></div>';
   h += '<div class="m3c-sum"><div><b>' + n + '</b><small>' + L('SÉANCES', 'SESSIONS') + '</small></div><div><b>' + fmtT(vol) + '</b><small>' + L('VOLUME', 'VOLUME') + '</small></div><div><b>' + prs + '</b><small>' + L('RECORDS', 'RECORDS') + '</small></div></div>';
   return h + '</section>';
 }
