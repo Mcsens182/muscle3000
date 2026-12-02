@@ -814,6 +814,13 @@ button.lib-card{display:flex!important;flex-direction:column;align-items:stretch
 button.lib-card.on{border:2px solid var(--m3-accent)!important}
 .lib-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.lib-top b{font-size:17px;letter-spacing:-.02em}.lib-top em{font-style:normal;font-size:11px;font-weight:800;color:var(--m3-accent);white-space:nowrap}
 .lib-d{font-size:12px;line-height:1.45;font-weight:600;color:var(--m3-muted)}
+.lib-dur{font-size:12px;font-weight:800}
+.lib-flt{display:flex;flex-direction:column;gap:8px;margin:2px 0 12px}
+.lib-frow{display:flex;align-items:center;gap:10px}.lib-frow>span{flex:none;width:46px;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;opacity:.6}
+.lib-frow .m3s-seg{flex:1;margin:0}.lib-frow .m3s-seg button{min-height:34px!important;font-size:12px!important;padding:0 4px!important}
+button.lib-freset{align-self:flex-start;background:none!important;border:0!important;box-shadow:none!important;padding:2px 0!important;min-height:0!important;font-size:12px;font-weight:800;text-decoration:underline;color:var(--m3-accent)}
+html.hud body button.lib-freset{color:var(--h-fill)!important}html.club body button.lib-freset{color:var(--c-brown)!important}
+.lib-none{margin:6px 0 4px;font-size:13px;opacity:.7}
 .lib-tags{display:flex;gap:5px;flex-wrap:wrap}.lib-tags i{font-style:normal;font-size:10px;font-weight:800;padding:4px 8px;border-radius:99px;background:var(--m3-tint)}
 
 /* séance une série à la fois */
@@ -3025,6 +3032,7 @@ var CHANGELOG = [
     {t:'Données', items:['Courbes de progression et mini-graphiques tracés de gauche à droite.','Séries par muscle : la silhouette se colore et les barres se remplissent.','Chiffres des stats qui montent : en douceur en Édito, en défilement façon scanner en HUD, à la manière d\'un tableau mécanique en Club 78.']},
     {t:'Séance', items:['Ouvrir un exercice : la carte se soulève un instant et les séries arrivent l\'une après l\'autre.']},
     {t:'Timer libre', items:['En séance, bouton « ⏱ Timer » en haut à côté du chrono : choisis 0:30, 1:00, 1:30, 2:00, 3:00 ou 5:00, le compte à rebours se lance sans cocher de série.','Écran épuré : l\'anneau habituel du repos, Réduire et Arrêter en haut, −15 / +15 en dessous, et les durées en bas pour relancer d\'un tap.','Réduit, il passe dans le bandeau du haut comme le repos (« TIMER 1:28 »). La dernière durée choisie est retenue.','Le timer libre garde la main : cocher une série pendant qu\'il tourne ne lance pas le repos de la série.']},
+    {t:'Bibliothèque de programmes', items:['Trois filtres au-dessus de la bibliothèque : jours par semaine (2, 3, 4, 5-6), lieu (salle ou maison) et niveau. « Effacer les filtres » remet tout.','Chaque programme affiche sa durée moyenne par séance, par exemple « Durée : 55 min par séance ».']},
     {t:'Kilos ou livres', items:['Profil › En séance › Unité de charge : choisis kg ou lb. Toute l\'appli suit : séance, clavier, journal, records, bilan, cartes de partage.','En livres, les paliers passent à 5 lb (1, 2,5, 5 ou 10 au choix), la barre à 45 lb et le calcul des disques utilise 45, 35, 25, 10, 5 et 2,5 lb.','Tes séances restent enregistrées de la même façon : tu peux changer d\'unité quand tu veux, rien n\'est perdu.']},
     {t:'Plus légère', items:['Grand ménage : les anciens écrans, le Coach, le mode Sergent et le mode Lisible sont retirés du code. L\'appli pèse environ 150 Ko de moins (−16 %) et s\'ouvre plus vite. Rien ne change à l\'écran ni dans tes données.']},
     {t:'Accueil', items:['Le mot du matin qui s\'ouvrait en plein écran à la première ouverture de la journée est retiré : l\'appli arrive directement sur l\'accueil.']},
@@ -5418,6 +5426,30 @@ var LV_TXT = {deb:['Débutant','Beginner'], inter:['Bases acquises','Some experi
 var GOAL_TXT = {force:['Force','Strength'], muscle:['Muscle','Muscle'], both:['Force et muscle','Strength & muscle'], fit:['Remise en forme','Getting fit']};
 var GEAR_TXT = {gym:['Salle','Gym'], bar:['Barre et rack','Barbell & rack'], home:['Maison','Home'], time:['Peu de temps','Short on time']};
 function libTags(lp){ return [L(LV_TXT[lp.lv[0]][0], LV_TXT[lp.lv[0]][1]), L(GOAL_TXT[lp.goal[0]][0], GOAL_TXT[lp.goal[0]][1]), L(GEAR_TXT[lp.gear[0]][0], GEAR_TXT[lp.gear[0]][1])]; }
+/* 02.12.2026 : durée moyenne d'une séance d'un programme de la bibliothèque (même calcul qu'estDur), arrondie à 5 min */
+function libDur(lp){
+  var ws = libWorkouts(lp), tot = 0;
+  ws.forEach(function(w){ var t = 0, n = w.ex.length; w.ex.forEach(function(e, i){ var k = (e.r || []).length || 3; for(var j = 0; j < k; j++){ t += 45; if(j < k - 1 || i < n - 1) t += e.rest || 90; } t += 45; }); tot += t; });
+  return Math.max(5, Math.round(tot / Math.max(1, ws.length) / 300) * 5);
+}
+/* filtres de la bibliothèque : jours par semaine, lieu, niveau (ui.libF) */
+function libFOk(lp){
+  var f = ui.libF || {};
+  if(f.d && (f.d === '5' ? lp.days < 5 : lp.days !== +f.d)) return false;
+  if(f.g && (f.g === 'home' ? lp.gear.indexOf('home') < 0 : lp.gear.indexOf('gym') < 0 && lp.gear.indexOf('bar') < 0)) return false;
+  if(f.l && lp.lv.indexOf(f.l) < 0) return false;
+  return true;
+}
+function libFilters(){
+  var f = ui.libF || {}, any = f.d || f.g || f.l;
+  var seg = function(k, opts){ return '<div class="m3s-seg lib-fseg" role="group">' + opts.map(function(o){ var on = (f[k] || '') === o[0]; return '<button data-a="libf" data-k="' + k + '" data-v="' + o[0] + '" class="' + (on ? 'on' : '') + '" aria-pressed="' + on + '">' + o[1] + '</button>'; }).join('') + '</div>'; };
+  var all = L('Tous', 'All');
+  return '<div class="lib-flt">' +
+    '<div class="lib-frow"><span>' + L('Jours', 'Days') + '</span>' + seg('d', [['', all], ['2', '2'], ['3', '3'], ['4', '4'], ['5', '5-6']]) + '</div>' +
+    '<div class="lib-frow"><span>' + L('Lieu', 'Where') + '</span>' + seg('g', [['', all], ['gym', L('Salle', 'Gym')], ['home', L('Maison', 'Home')]]) + '</div>' +
+    '<div class="lib-frow"><span>' + L('Niveau', 'Level') + '</span>' + seg('l', [['', all], ['deb', L('Débutant', 'Beginner')], ['inter', L('Bases', 'Some exp.')], ['conf', L('Confirmé', 'Advanced')]]) + '</div>' +
+    (any ? '<button class="lib-freset" data-a="libf" data-k="*">' + L('Effacer les filtres', 'Clear filters') + '</button>' : '') + '</div>';
+}
 function libMeta(lp){ var ws = libWorkouts(lp); var n = 0; ws.forEach(function(w){ n += w.ex.length; }); return lp.days + L(' jours · ', ' days · ') + ws.length + L(' séances', ' sessions'); }
 
 /* installe un programme de la bibliothèque (ou réactive celui déjà installé) et le rend actif */
@@ -6241,12 +6273,13 @@ function m4ProgList(){
   h += '</div>';
   if(ui.pvNew) h += '<div class="m4-new"><label class="m3s-lbl" for="np-name">' + L('NOUVEAU PROGRAMME', 'NEW PROGRAM') + '</label><input class="field" id="np-name" placeholder="' + L('Ex. Force 5x5, Prépa été…', 'E.g. Strength 5x5, Summer prep…') + '" autocomplete="off"><div class="m4-new-act"><button data-a="pvnewcancel">' + L('Annuler', 'Cancel') + '</button><button class="m3-primary" data-a="padd">' + L('Créer', 'Create') + '</button></div></div>';
   else h += '<div class="m3s-list m4-gap"><button class="m3s-row" data-a="pvnew"><span>' + L('Créer un programme', 'Create a program') + '<small>' + L('Tes séances, tes jours, tes exercices', 'Your sessions, days and exercises') + '</small></span><b>+</b></button></div>';
-  var lib = PROGLIB.filter(function(lp){ return !m4Installed(lp.id); });
-  if(lib.length){
-    h += '<div class="m3-section-head"><span>' + L('BIBLIOTHÈQUE', 'LIBRARY') + '</span><b>' + lib.length + '</b></div><div class="lib-list">';
+  var lib0 = PROGLIB.filter(function(lp){ return !m4Installed(lp.id); }), lib = lib0.filter(libFOk);
+  if(lib0.length){
+    h += '<div class="m3-section-head"><span>' + L('BIBLIOTHÈQUE', 'LIBRARY') + '</span><b>' + lib.length + '</b></div>' + libFilters() + '<div class="lib-list">';
+    if(!lib.length) h += '<p class="lib-none">' + L('Aucun programme ne correspond à ces filtres.', 'No program matches these filters.') + '</p>';
     lib.forEach(function(lp){
       var t = libTags(lp);
-      h += '<button class="lib-card" data-a="pvp" data-id="lib:' + lp.id + '"><span class="lib-top"><b>' + esc(trText(lp.name)) + '</b><em>' + lp.days + L(' j', ' d') + '</em></span><span class="lib-d">' + L(lp.d[0], lp.d[1]) + '</span><span class="lib-tags"><i>' + t[0] + '</i><i>' + t[1] + '</i><i>' + t[2] + '</i></span></button>';
+      h += '<button class="lib-card" data-a="pvp" data-id="lib:' + lp.id + '"><span class="lib-top"><b>' + esc(trText(lp.name)) + '</b><em>' + lp.days + L(' j', ' d') + '</em></span><span class="lib-d">' + L(lp.d[0], lp.d[1]) + '</span><span class="lib-dur">' + L('Durée : ', 'Length: ') + libDur(lp) + ' min' + L(' par séance', ' per session') + '</span><span class="lib-tags"><i>' + t[0] + '</i><i>' + t[1] + '</i><i>' + t[2] + '</i></span></button>';
     });
     h += '</div>';
   }
@@ -6578,6 +6611,7 @@ document.addEventListener('click', function(ev){
   var el = ev.target.closest && ev.target.closest('[data-a]'); if(!el) return;
   var a = el.getAttribute('data-a');
   var stop = function(){ ev.stopPropagation(); ev.preventDefault(); render(); };
+  if(a === 'libf'){ var fk = el.getAttribute('data-k'), fv = el.getAttribute('data-v') || ''; if(fk === '*') ui.libF = {}; else { ui.libF = ui.libF || {}; ui.libF[fk] = fv; } return stop(); }
   if(a === 'ptab'){ ui.progTab = el.getAttribute('data-t'); ui.pvP = null; ui.pvW = null; window.scrollTo(0, 0); return stop(); }
   if(a === 'pvsw'){ ui.pvP = el.getAttribute('data-p'); ui.pvW = el.getAttribute('data-id'); ui.confirm = null; window.scrollTo(0, 0); return stop(); }
   if(a === 'scr' && el.getAttribute('data-s') === 'glo'){ ui.screen = 'prog'; ui.progTab = 'ex'; ui.pvP = null; ui.pvW = null; window.scrollTo(0, 0); return stop(); }
