@@ -817,6 +817,7 @@ button.lib-card.on{border:2px solid var(--m3-accent)!important}
 .lib-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.lib-top b{font-size:17px;letter-spacing:-.02em}.lib-top em{font-style:normal;font-size:11px;font-weight:800;color:var(--m3-accent);white-space:nowrap}
 .lib-d{font-size:12px;line-height:1.45;font-weight:600;color:var(--m3-muted)}
 .lib-dur{font-size:12px;font-weight:800}
+.bm .bm-per{margin:8px 0 4px}.bm .bm-per button{min-height:32px!important;font-size:12px!important}
 .fl-mvrow{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--m3-line)}.fl-mvrow button{border-bottom:0!important}.fl-mvrow button+button{border-left:1px solid var(--m3-line)!important}.fl-mvrow button[disabled]{opacity:.35}
 .fl-first{margin:2px 0 8px;padding:10px 12px;border-radius:12px;border:1px dashed var(--m3-line);font-size:13px;line-height:1.45;font-weight:600}
 .fl-adj{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 8px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--m3-accent) 10%,transparent);font-size:13px;font-weight:600}
@@ -4355,6 +4356,8 @@ document.addEventListener('click', function(ev){
     case 'askreset': ui.confirm = 'reset'; break;
     case 'noconfirm': ui.confirm = null; break;
     case 'bm': ui.bmSel = el.getAttribute('data-g'); break;
+    case 'bmp': S.settings.bmP = el.getAttribute('data-v'); ui.bmSel = null; save(); break;
+    case 'bmall': ui.bmAll = !ui.bmAll; break;
     case 'finish': finish(); return;
     case 'abandon': S.active = null; ui.confirm = null; ui.screen = 'home'; save(); releaseWake(); break;
     case 'reset': S = {v:1, settings:S.settings, history:[], active:null, programs:S.programs}; ui.confirm = null; save(); toast('Données effacées'); break;
@@ -5182,6 +5185,10 @@ function bmName(g){ return isEN() ? (BM_EN[g] || g) : g; }
 function m3Body(){
   var off = ui.calOff || 0, now = new Date(), b = new Date(now.getFullYear(), now.getMonth() + off, 1);
   var m0 = b.getTime(), m1 = new Date(b.getFullYear(), b.getMonth() + 1, 1).getTime(), c = {}, ex = {}, tot = 0;
+  /* 02.12.2026 : période au choix — semaine en cours, mois affiché, 4 dernières semaines (défaut) */
+  var bp = S.settings.bmP || '4w';
+  if(bp === 'w'){ m0 = weekStartOf(Date.now()); m1 = m0 + WEEKMS; }
+  else if(bp === '4w'){ m1 = Date.now() + 1; m0 = m1 - 4 * WEEKMS; }
   BM_G.forEach(function(g){ c[g] = 0; ex[g] = {}; });
   S.history.forEach(function(h){ if(h.date < m0 || h.date >= m1) return; h.exercises.forEach(function(e){
     var g = exGroup(e.name); if(c[g] == null) return;
@@ -5206,7 +5213,8 @@ function m3Body(){
     arms('Triceps') + fa +
     P('Ischios & fessiers', 'rect') + ' x="40" y="106" width="19" height="20" rx="8"/>' + P('Ischios & fessiers', 'rect') + ' x="61" y="106" width="19" height="20" rx="8"/>' +
     P('Ischios & fessiers', 'rect') + ' x="41" y="128" width="17" height="30" rx="7"/>' + P('Ischios & fessiers', 'rect') + ' x="62" y="128" width="17" height="30" rx="7"/>' + calf(162);
-  var h = '<section class="bm" aria-label="' + L('Séries par muscle ce mois-ci', 'Sets per muscle this month') + '"><div class="bm-hd"><span>' + L('SÉRIES PAR MUSCLE · ', 'SETS PER MUSCLE · ') + L(['JANVIER','FÉVRIER','MARS','AVRIL','MAI','JUIN','JUILLET','AOÛT','SEPTEMBRE','OCTOBRE','NOVEMBRE','DÉCEMBRE'], ['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'])[b.getMonth()] + '</span><small>' + tot + L(' séries', ' sets') + '</small></div>';
+  var h = '<section class="bm" aria-label="' + L('Séries par muscle ce mois-ci', 'Sets per muscle this month') + '"><div class="bm-hd"><span>' + L('SÉRIES PAR MUSCLE · ', 'SETS PER MUSCLE · ') + (bp === 'w' ? L('CETTE SEMAINE', 'THIS WEEK') : bp === '4w' ? L('4 SEMAINES', '4 WEEKS') : L(['JANVIER','FÉVRIER','MARS','AVRIL','MAI','JUIN','JUILLET','AOÛT','SEPTEMBRE','OCTOBRE','NOVEMBRE','DÉCEMBRE'], ['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'])[b.getMonth()]) + '</span><small>' + tot + L(' séries', ' sets') + '</small></div>' +
+    m3gSeg('bmp', bp, [['w', L('Semaine', 'Week')], ['m', L('Mois', 'Month')], ['4w', L('4 semaines', '4 weeks')]]).replace('class="m3s-seg"', 'class="m3s-seg bm-per"');
   h += '<svg viewBox="0 0 270 220" class="bm-svg" role="img" aria-label="' + L('Silhouettes face et dos', 'Front and back figures') + '"><g transform="translate(10,4)">' + front + '<text x="60" y="214" text-anchor="middle">' + L('Face', 'Front') + '</text></g><g transform="translate(140,4)">' + back + '<text x="60" y="214" text-anchor="middle">' + L('Dos', 'Back') + '</text></g></svg>';
   h += '<div class="bm-lg"><span>0</span><i class="bm-l0"></i><i class="bm-l1"></i><i class="bm-l2"></i><i class="bm-l3"></i><i class="bm-l4"></i><span>' + mx + L(' séries', ' sets') + '</span></div>';
   if(sel){
@@ -5214,7 +5222,9 @@ function m3Body(){
     h += '<div class="bm-in"><b>' + esc(bmName(sel)) + ' · ' + c[sel] + L(' série', ' set') + (c[sel] > 1 ? 's' : '') + '</b>' + (top.length ? '<small>' + top.map(function(n){ return esc(exDisp(n)) + ' · ' + ex[sel][n]; }).join('<br>') + '</small>' : '<small>' + L('Aucune série ce mois-ci.', 'No sets this month.') + '</small>') + '</div>';
   } else {
     var rows = BM_G.slice().sort(function(a, z){ return c[z] - c[a]; });
+    var allR = rows.length; if(!ui.bmAll) rows = rows.slice(0, 3);
     h += '<div class="bm-list">' + rows.map(function(g){ return '<button data-a="bm" data-g="' + esc(g) + '"><span>' + esc(bmName(g)) + '</span><i><em style="width:' + (mx ? Math.round(c[g] / mx * 100) : 0) + '%"></em></i><b>' + c[g] + '</b></button>'; }).join('') + '</div>';
+    if(allR > 3) h += '<button class="bm-x" data-a="bmall">' + (ui.bmAll ? L('Voir moins', 'See less') : L('Voir tous les muscles (', 'See all muscles (') + allR + ')') + '</button>';
   }
   if(sel) h += '<button class="bm-x" data-a="bm" data-g="">' + L('Voir tous les muscles', 'See all muscles') + '</button>';
   return h + '</section>';
@@ -7512,7 +7522,7 @@ var M3_TIPS = [
   {k:'swipe', when:function(){ return ui.screen === 'ex' && S.active && !document.querySelector('.fl-rest') && document.querySelectorAll('.fl-ex.open .fl-row').length >= 2; }, t:['Glisse une série vers la gauche pour la supprimer. Maintiens ⋮⋮ pour déplacer un exercice.', 'Swipe a set left to delete it. Hold ⋮⋮ to move an exercise.']},
   {k:'rest', when:function(){ return ui.screen === 'ex' && !!document.querySelector('.fl-rest .fx-ring'); }, t:['« Réduire » garde le repos en bandeau en haut, pendant que tu notes ta série.', '“Minimise” keeps the rest as a bar at the top while you log your set.']},
   {k:'plates', when:function(){ var ex = ui.screen === 'ex' && S.active && cur(); return !!(ex && exType(ex.name) === 'w' && barOn(ex.name) && !document.querySelector('.fl-rest') && (S.settings.tips || {}).swipe); }, t:['Sur une barre, le clavier affiche les disques à mettre de chaque côté. Appui long sur la case de charge pour les voir aussi.', 'On a barbell, the keypad shows the plates for each side. Long-press the load box to see them too.']},
-  {k:'bm', when:function(){ return ui.screen === 'hist' && !!document.querySelector('.bm'); }, t:['Touche un muscle sur la silhouette pour voir les exercices et les séries du mois.', 'Tap a muscle on the figure to see this month\'s exercises and sets.']},
+  {k:'bm', when:function(){ return ui.screen === 'hist' && !!document.querySelector('.bm'); }, t:['Touche un muscle sur la silhouette pour voir ses exercices et ses séries sur la période choisie.', 'Tap a muscle on the figure to see this month\'s exercises and sets.']},
   {k:'lib', when:function(){ return ui.screen === 'prog' && !!document.querySelector('.lib-flt'); }, t:['Filtre la bibliothèque par jours, lieu et niveau pour trouver le bon programme.', 'Filter the library by days, place and level to find the right program.']}
 ];
 function m3Tips(){
