@@ -1786,7 +1786,7 @@ var S = load() || {v:1, settings:{theme:'acid', inc:2.5}, history:[], active:nul
 if(!S.programs){ S.programs = [{id:'zth', libId:'ascension', name:'Ascension', workouts:JSON.parse(JSON.stringify(SEED))}]; S.settings.activeProg = 'zth'; save(); }
 /* 1.14 : Zero To Hero s'appelle Ascension ; le parcours d'ouverture n'est montré qu'aux nouvelles installations */
 S.programs.forEach(function(p){ if(p.id === 'zth'){ if(p.name === 'Zero To Hero') p.name = 'Ascension'; p.libId = 'ascension'; } });
-if(M3_FRESH){ S.settings.onboarded = false; S.demoSeeded = true; } else if(S.settings.onboarded == null) S.settings.onboarded = true;
+if(M3_FRESH){ S.settings.onboarded = false; S.demoSeeded = true; S.settings.wakeMode = 'session'; /* 02.12.2026 : nouveaux utilisateurs, écran allumé seulement en séance */ } else if(S.settings.onboarded == null) S.settings.onboarded = true;
 /* séances libres: saved séances that belong to no programme and no day (never the active programme) */
 function freeProg(){ var f = progById('libres'); if(!f){ f = {id:'libres', name:'Séances libres', free:true, workouts:[]}; S.programs.push(f); } return f; }
 freeProg();
@@ -4722,6 +4722,8 @@ function vSet(){
     return '<button class="m3s-sw' + (on ? ' on' : '') + '" data-a="m3theme" data-t="' + k + '" aria-pressed="' + on + '"' + (on ? ' aria-label="' + (en ? t.en : t.fr) + ' · ' + (dk ? L('fond sombre, touche pour passer en clair', 'dark background, tap for light') : L('fond clair, touche pour passer en sombre', 'light background, tap for dark')) + '"' : '') + '><i style="background:' + (t.fill || t.accent) + '">' + (on ? '<u class="m3s-flip" aria-hidden="true"></u>' : '') + '</i><span>' + (en ? t.en : t.fr) + '</span></button>';
   }).join('') + '</div></div>';
   h += m3gFold('lang', L('Langue', 'Language'), en ? 'English' : 'Français', m3gSeg('lang', en ? 'en' : 'fr', [['fr', 'Français'], ['en', 'English']]));
+  /* 02.12.2026 : l'unité concerne toute l'appli, elle passe dans Apparence */
+  h += '<div class="m3g-it"><div class="m3g-t">' + L('Unité de charge', 'Weight unit') + '</div>' + m3gSeg('unit', uLbl(), [['kg', L('Kilos (kg)', 'Kilograms (kg)')], ['lb', L('Livres (lb)', 'Pounds (lb)')]]) + '</div>';
   h += fxRow(true);
   h += '</div></section>';
 
@@ -4729,7 +4731,6 @@ function vSet(){
   var steps = (isLb() ? [1, 2.5, 5, 10] : [1, 1.25, 2, 2.5, 5]).map(function(v){ return [v, nf(v)]; }), incV = isLb() ? (S.settings.incLb || 5) : inc(), incDbV = isLb() ? (S.settings.incDbLb || 5) : incDb();
   var wm = wakeMode();
   h += '<section class="m3s-sec m3g"><div class="m3s-lbl">' + L('EN SÉANCE', 'IN SESSION') + '</div><div class="m3g-card">';
-  h += '<div class="m3g-it"><div class="m3g-t">' + L('Unité de charge', 'Weight unit') + '</div>' + m3gSeg('unit', uLbl(), [['kg', L('Kilos (kg)', 'Kilograms (kg)')], ['lb', L('Livres (lb)', 'Pounds (lb)')]]) + '</div>';
   h += m3gFold('inc', L('Palier barre, machine, poulie', 'Step · barbell, machine, cable'), nf(incV) + ' ' + uLbl(), m3gSeg('inc', incV, steps));
   h += m3gFold('incdb', L('Palier haltères', 'Step · dumbbells'), nf(incDbV) + ' ' + uLbl(), m3gSeg('incdb', incDbV, steps));
   var dropOn = !S.settings.noDrop;
@@ -5517,7 +5518,7 @@ function libFilters(){
     '<div class="lib-frow"><span>' + L('Niveau', 'Level') + '</span>' + seg('l', [['', all], ['deb', L('Débutant', 'Beginner')], ['inter', L('Bases', 'Some exp.')], ['conf', L('Confirmé', 'Advanced')]]) + '</div>' +
     (any ? '<button class="lib-freset" data-a="libf" data-k="*">' + L('Effacer les filtres', 'Clear filters') + '</button>' : '') + '</div>';
 }
-function libMeta(lp){ var ws = libWorkouts(lp); var n = 0; ws.forEach(function(w){ n += w.ex.length; }); return lp.days + L(' jours · ', ' days · ') + ws.length + L(' séances', ' sessions'); }
+function libMeta(lp){ var ws = libWorkouts(lp); var n = 0; ws.forEach(function(w){ n += w.ex.length; }); return lp.days + L(' jours · ', ' days · ') + ws.length + L(' séances', ' sessions') + L(' · Durée : ', ' · Length: ') + libDur(lp) + ' min'; }
 
 /* installe un programme de la bibliothèque (ou réactive celui déjà installé) et le rend actif */
 function libInstall(id, days){
@@ -5555,7 +5556,7 @@ function libRank(a){
    est choisi ou qu'on passe par l'import, et ne revient jamais. */
 var DAYS_FR = ['DIM','LUN','MAR','MER','JEU','VEN','SAM'], DAYS_EN = ['SUN','MON','TUE','WED','THU','FRI','SAT'];
 var ONB_DAYS = {2:[1,4], 3:[1,3,5], 4:[1,2,4,5], 5:[1,2,3,5,6], 6:[1,2,3,4,5,6]};
-function onbState(){ if(!ui.onb) ui.onb = {step:0, goal:'both', level:'inter', days:3, dayset:[1,3,5], gear:'gym'}; return ui.onb; }
+function onbState(){ if(!ui.onb){ ui.onb = {step:0, goal:'both', level:'inter', days:3, dayset:[1,3,5], gear:'gym'}; /* unité pré-réglée selon la langue du téléphone (livres pour l'anglais des États-Unis) */ if(!S.settings.unit && !ui.onbTest){ try{ if(/^en-US/i.test(navigator.language || '')) S.settings.unit = 'lb'; }catch(e){} } } return ui.onb; }
 function onbHead(o, back){
   var bars = ''; for(var i = 1; i <= 5; i++) bars += '<span class="' + (i <= o.step ? 'on' : '') + '"></span>';
   return '<div class="onb-top"><button class="onb-back" data-a="onbback" aria-label="' + L('Retour', 'Back') + '">←</button><div class="onb-bars">' + bars + '</div><span class="onb-n">' + o.step + ' / 5</span></div>';
@@ -5615,7 +5616,9 @@ function vOnb(){
     h += '</div><p class="onb-tip2">' + ({2:L('2 séances : le minimum efficace pour garder le niveau.', '2 sessions: the minimum that keeps you going.'), 3:L('3 séances, c\'est le bon rythme pour progresser sans y passer ta vie.', '3 sessions is the sweet spot to progress without living at the gym.'), 4:L('4 séances : assez de temps pour séparer haut et bas du corps.', '4 sessions: room to split upper and lower body.'), 5:L('5 séances : il faudra bien dormir et bien manger.', '5 sessions: sleep and food will matter.'), 6:L('6 séances : pour ceux qui ont déjà l\'habitude.', '6 sessions: for people who already have the habit.')})[o.days] + '</p>';
     h += '<span class="m3-eyebrow onb-eye" style="margin-top:26px">' + L('QUELS JOURS ?', 'WHICH DAYS?') + '</span><div class="onb-days">';
     [1, 2, 3, 4, 5, 6, 0].forEach(function(d){ var on = o.dayset.indexOf(d) >= 0; h += '<button class="' + (on ? 'on' : '') + '" data-a="onbday" data-v="' + d + '" aria-pressed="' + on + '">' + (isEN() ? DAYS_EN : DAYS_FR)[d] + '</button>'; });
-    h += '</div><p class="onb-tip2">' + (o.dayset.length === o.days ? L('L\'accueil te rappellera la séance du jour.', 'Home will remind you of each day\'s session.') : L('Choisis ' + o.days + ' jours (' + o.dayset.length + ' pour l\'instant).', 'Pick ' + o.days + ' days (' + o.dayset.length + ' so far).')) + '</p><div class="onb-foot">' + onbNext() + '</div>';
+    h += '</div><p class="onb-tip2">' + (o.dayset.length === o.days ? L('L\'accueil te rappellera la séance du jour.', 'Home will remind you of each day\'s session.') : L('Choisis ' + o.days + ' jours (' + o.dayset.length + ' pour l\'instant).', 'Pick ' + o.days + ' days (' + o.dayset.length + ' so far).')) + '</p>' +
+      '<span class="m3-eyebrow onb-eye" style="margin-top:26px">' + L('TES CHARGES EN', 'YOUR WEIGHTS IN') + '</span>' + m3gSeg('onbset', uLbl(), [['kg', L('Kilos (kg)', 'Kilograms (kg)')], ['lb', L('Livres (lb)', 'Pounds (lb)')]]).replace(/data-a="onbset"/g, 'data-a="onbset" data-k="unit"') +
+      '<div class="onb-foot">' + onbNext() + '</div>';
   } else if(o.step === 5){
     var ico = {gym:'<path d="M4 17h26M8 11v12M12 9v16M22 9v16M26 11v12"/>', bar:'<path d="M6 30V6M28 30V6M6 12h22M3 12h3M28 12h3"/>', home:'<path d="M10 17h14M6 12v10M10 10v14M24 10v14M28 12v10"/>', time:'<circle cx="17" cy="17" r="12"/><path d="M17 11v6l4 3"/>'};
     var g = function(k, t, s){ var on = o.gear === k; return '<button class="onb-gear' + (on ? ' on' : '') + '" data-a="onbset" data-k="gear" data-v="' + k + '" aria-pressed="' + on + '"><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + ico[k] + '</svg><b>' + t + '</b><small>' + s + '</small></button>'; };
@@ -5656,7 +5659,7 @@ document.addEventListener('click', function(ev){
   var el = ev.target.closest('[data-a]'); if(!el) return;
   var a = el.getAttribute('data-a'); if(!/^onb|^libadd$/.test(a)) return;
   var o = onbState();
-  if(a === 'onbset'){ o[el.getAttribute('data-k')] = el.getAttribute('data-v'); }
+  if(a === 'onbset'){ o[el.getAttribute('data-k')] = el.getAttribute('data-v'); if(el.getAttribute('data-k') === 'unit'){ S.settings.unit = el.getAttribute('data-v') === 'lb' ? 'lb' : 'kg'; save(); } }
   else if(a === 'onbdays'){ o.days = +el.getAttribute('data-v'); o.dayset = ONB_DAYS[o.days].slice(); }
   else if(a === 'onbday'){ var d = +el.getAttribute('data-v'), i = o.dayset.indexOf(d); if(i >= 0) o.dayset.splice(i, 1); else o.dayset.push(d); }
   else if(a === 'onbnext'){ o.step = Math.min(6, o.step + 1); window.scrollTo(0, 0); }
