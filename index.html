@@ -1440,6 +1440,12 @@ html.hud .m5-prem,html.hud .m5-choices span,html.hud .m5-bub{border-radius:var(-
 .fl-top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 0 0}
 body .fl-top button{border:0!important;min-height:44px!important;padding:0 4px!important;font-size:14px!important;font-weight:700!important;color:var(--m3-muted)!important}
 .fl-top b{font-size:14px;font-weight:700;color:var(--m3-muted);font-variant-numeric:tabular-nums}
+.fl-topr{display:flex;align-items:center;gap:12px}
+body .fl-top .fl-tbtn{color:var(--m3-ink)!important;border:1px solid color-mix(in srgb,var(--m3-ink) 25%,transparent)!important;border-radius:999px!important;padding:0 12px!important;min-height:36px!important}
+html.hud body .fl-top .fl-tbtn{border-color:var(--h-fill)!important;border-radius:var(--h-r)!important}
+html.club body .fl-top .fl-tbtn{border:2px solid var(--c-brown)!important}
+.fl-tsheet .m3s-seg{margin:0}
+.fl-free-lbl{cursor:default}
 .fl-head{padding:14px 2px 16px}
 .fl-wrap.has-pill .fl-top{padding-top:56px;transition:padding-top .25s ease}
 /* 06.11.2026 : en séance, plus de grand vide sous « Abandonner la séance ». La marge du bas n'est gardée que si la barre fixe (Exercice suivant / Terminer) est affichée */
@@ -2506,17 +2512,22 @@ function beep(){ m3Haptic(); m3Ding(); }
 /* 13.11.2026 : l'écran reste allumé tant que l'appli est ouverte et visible (plus seulement pendant une séance).
    Le téléphone peut à nouveau se verrouiller dès qu'on quitte l'appli. iPhone : iOS 16.4 ou plus récent. */
 var wakeAsk = false;
+/* 02.12.2026 : réglage Profil › Verrouillage de l'écran. 'on' = écran toujours allumé dans l'appli (par défaut, comme avant),
+   'session' = allumé seulement pendant une séance, 'auto' = le téléphone se verrouille normalement */
+function wakeMode(){ var m = S && S.settings && S.settings.wakeMode; return m === 'session' || m === 'auto' ? m : 'on'; }
+function wakeWanted(){ var m = wakeMode(); return m === 'on' || (m === 'session' && !!(S && S.active)); }
 function askWake(){
   try{
+    if(!wakeWanted()){ if(wake){ var w0 = wake; wake = null; w0.release(); } return; }
     if(!navigator.wakeLock || wake || wakeAsk || document.visibilityState !== 'visible') return;
     wakeAsk = true;
     navigator.wakeLock.request('screen').then(function(w){ wake = w; wakeAsk = false; w.addEventListener('release', function(){ wake = null; }); }).catch(function(){ wakeAsk = false; });
   }catch(e){ wakeAsk = false; }
 }
-function releaseWake(){ /* l'écran reste allumé dans toute l'appli, même hors séance */ }
+function releaseWake(){ if(!wakeWanted() && wake){ try{ var w0 = wake; wake = null; w0.release(); }catch(e){} } }
 document.addEventListener('visibilitychange', function(){ if(document.visibilityState === 'visible') askWake(); });
 /* certains navigateurs (Safari) n'accordent le verrou qu'après un toucher : on redemande à chaque geste s'il a sauté */
-['touchend', 'click'].forEach(function(t){ document.addEventListener(t, function(){ if(!wake) askWake(); }, {passive:true, capture:true}); });
+['touchend', 'click'].forEach(function(t){ document.addEventListener(t, function(){ if(!wake || !wakeWanted()) askWake(); }, {passive:true, capture:true}); });
 askWake();
 
 /* ---------- views ---------- */
@@ -2527,12 +2538,12 @@ function restInfo(){
 }
 function flRestBand(a, ri, act){
   var ex = a.exercises[a.idx] || a.exercises[0];
-  return '<button class="restbar fl-rband' + (ri.over ? ' over' : '') + '" data-a="' + act + '" role="timer"><span class="row between lbl" style="width:100%"><span id="rb-t">⏱ ' + (ri.over ? 'REPOS FINI +' + mmss(-ri.left) : 'REPOS ' + mmss(ri.left)) + '</span><span>' + (ex ? esc(ex.name) : '') + ' →</span></span><span class="tr" style="display:block;width:100%"><span id="rb-f" class="fl" style="display:block;width:' + (ri.over ? 0 : 100 - ri.pct) + '%"></span></span></button>';
+  return '<button class="restbar fl-rband' + (ri.over ? ' over' : '') + '" data-a="' + act + '" role="timer"><span class="row between lbl" style="width:100%"><span id="rb-t">⏱ ' + (ri.over ? (ri.r.free ? 'TIMER FINI +' : 'REPOS FINI +') + mmss(-ri.left) : (ri.r.free ? 'TIMER ' : 'REPOS ') + mmss(ri.left)) + '</span><span>' + (ex ? esc(ex.name) : '') + ' →</span></span><span class="tr" style="display:block;width:100%"><span id="rb-f" class="fl" style="display:block;width:' + (ri.over ? 0 : 100 - ri.pct) + '%"></span></span></button>';
 }
 function restBar(){
   var ri = restInfo(); if(!ri || ui.screen === 'ex') return '';
   var ex = S.active.exercises[S.active.idx];
-  return '<button class="restbar' + (ri.over ? ' over' : '') + '" data-a="goex"><span class="row between lbl" style="width:100%"><span id="rb-t">⏱ ' + (ri.over ? 'REPOS FINI +' + mmss(-ri.left) : 'REPOS ' + mmss(ri.left)) + '</span><span>' + esc(ex.name) + ' →</span></span><span class="tr" style="display:block;width:100%"><span id="rb-f" class="fl" style="display:block;width:' + (ri.over ? 0 : 100 - ri.pct) + '%"></span></span></button>';
+  return '<button class="restbar' + (ri.over ? ' over' : '') + '" data-a="goex"><span class="row between lbl" style="width:100%"><span id="rb-t">⏱ ' + (ri.over ? (ri.r.free ? 'TIMER FINI +' : 'REPOS FINI +') + mmss(-ri.left) : (ri.r.free ? 'TIMER ' : 'REPOS ') + mmss(ri.left)) + '</span><span>' + esc(ex.name) + ' →</span></span><span class="tr" style="display:block;width:100%"><span id="rb-f" class="fl" style="display:block;width:' + (ri.over ? 0 : 100 - ri.pct) + '%"></span></span></button>';
 }
 function nav(on){
   return '<nav class="nav" aria-label="Navigation"><button class="' + (on==='home'?'on':'') + '" data-a="scr" data-s="home">AUJOURD\'HUI</button><button class="' + (on==='prog'?'on':'') + '" data-a="scr" data-s="prog">PROGRAMME</button><button class="' + (on==='glo'?'on':'') + '" data-a="scr" data-s="glo">EXERCICES</button><button class="' + (on==='hist'?'on':'') + '" data-a="scr" data-s="hist">JOURNAL</button><button class="' + (on==='set'?'on':'') + '" data-a="scr" data-s="set"' + (unreadLog() ? ' aria-label="Réglages, nouveauté à lire"' : '') + '>PROFIL' + (unreadLog() ? ' <span class="badge" aria-hidden="true">1</span>' : '') + '</button></nav>';
@@ -3595,13 +3606,14 @@ function vHist(){
    the shape button) stay out on purpose: they are meant to be found. */
 var CHANGELOG = [
   {v:'1.20', d:'02.12.26', t:'Une appli plus vivante',
-   summary:['Valider une série donne un retour : la coche s\'anime, le téléphone vibre, et un badge RECORD s\'affiche quand tu bats ton meilleur niveau sur l\'exercice.','Le repos se vide en continu, avec un halo aux couleurs du thème qui pulse sur les 10 dernières secondes ; réduit, il se rétracte dans le bandeau du haut.','Ouvrir un exercice en séance : la carte se soulève et les séries arrivent en cascade.','Les chiffres montent, les courbes se tracent et la carte du corps se colore quand tu ouvres un écran.','Chaque style arrive à sa façon : fondu et titres par masque en Édito, balayage scanner en HUD, rebond en Club 78.'],
+   summary:['Valider une série donne un retour : la coche s\'anime, le téléphone vibre, et un badge RECORD s\'affiche quand tu bats ton meilleur niveau sur l\'exercice.','Le repos se vide en continu, avec un halo aux couleurs du thème qui pulse sur les 10 dernières secondes ; réduit, il se rétracte dans le bandeau du haut.','Ouvrir un exercice en séance : la carte se soulève et les séries arrivent en cascade.','Les chiffres montent, les courbes se tracent et la carte du corps se colore quand tu ouvres un écran.','Chaque style arrive à sa façon : fondu et titres par masque en Édito, balayage scanner en HUD, rebond en Club 78.','En séance, un bouton « Timer » lance un chrono à la durée de ton choix, sans cocher de série.','Profil › Verrouillage de l\'écran : tu choisis si l\'écran reste allumé tout le temps, seulement en séance, ou se verrouille normalement.'],
    sections:[
     {t:'Récompenses', items:['Série validée : la coche apparaît avec un rebond et un halo, petite vibration (Android).','Nouveau record : badge RECORD doré, flash bref et vibration plus marquée.','Charge proposée qui monte : le chiffre défile depuis ta charge de la dernière fois.','Écran de fin : le compteur monte, le bloc record arrive, puis les deux stats.']},
     {t:'Repos', items:['L\'anneau et les barres se vident en continu, sans petits sauts.','10 dernières secondes : anneau, chiffres et barre en orange qui battent, halo aux couleurs du thème qui pulse derrière l\'anneau, petite vibration à l\'entrée.','« Réduire » : le plein écran se rétracte dans le bandeau du haut ; toucher le bandeau le fait ressortir.','Fin du repos : le bandeau en haut fait un flash.']},
     {t:'Données', items:['Courbes de progression et mini-graphiques tracés de gauche à droite.','Séries par muscle : la silhouette se colore et les barres se remplissent.','Chiffres des stats qui montent : en douceur en Édito, en défilement façon scanner en HUD, à la manière d\'un tableau mécanique en Club 78.']},
     {t:'Séance', items:['Ouvrir un exercice : la carte se soulève un instant et les séries arrivent l\'une après l\'autre.']},
-    {t:'Réglages', items:['Profil › Animations : un interrupteur pour tout couper. Elles sont aussi coupées si ton téléphone demande moins d\'animations.']}
+    {t:'Timer libre', items:['En séance, bouton « ⏱ Timer » en haut à côté du chrono : choisis 0:30, 1:00, 1:30, 2:00, 3:00 ou 5:00, le compte à rebours se lance sans cocher de série.','Même écran que le repos (±15 s, Réduire), bandeau « TIMER » une fois réduit. La dernière durée choisie est retenue.','Cocher une série pendant le timer le remplace par le repos normal.']},
+    {t:'Réglages', items:['Profil › Animations : un interrupteur pour tout couper. Elles sont aussi coupées si ton téléphone demande moins d\'animations.','Profil › Verrouillage de l\'écran : Jamais (écran toujours allumé dans l\'appli, comme avant), Hors séance (allumé seulement pendant une séance) ou Automatique (le téléphone se verrouille selon ses réglages).']}
    ]},
   {v:'1.19', d:'01.12.26', t:'Tutoriel guidé, bilan de l\'année',
    summary:['Un tour guidé montre l\'appli en direct, écran par écran : la zone expliquée reste nette, avec un contour de ta couleur, le reste passe en flou.','Il s\'ouvre une fois après le premier lancement, et tu peux le refaire quand tu veux dans Profil › Revoir le tutoriel.','Le Coach quitte l\'appli : la barre du bas passe à quatre onglets, plus courte et centrée.','Nouveau dans le Journal : le bilan de ton année. Et sur chaque séance, deux boutons : « Partager en story » et « Copier pour une IA ».'],
@@ -4054,6 +4066,7 @@ function vSet(){
     al.map(function(c, i){ return '<button class="accsw' + (ai === i ? ' on' : '') + '" data-a="accent" data-i="' + i + '" aria-pressed="' + (ai === i) + '" aria-label="Accent ' + ACCENT_NAMES[c] + '" style="background:' + c + '"></button>'; }).join('') +
     '<span class="lbl" style="margin-left:4px">' + (ai < 0 ? 'AUCUN' : ACCENT_NAMES[al[ai]].toUpperCase()) + '</span></div>';
   h += '<span class="lbl">PALIER DE CHARGE</span><div class="row" style="flex-wrap:wrap;gap:6px">' + [1,1.25,2,2.5,5].map(function(v){ return '<button class="chip' + (inc() === v ? ' on' : '') + '" data-a="inc" data-v="' + v + '" style="min-height:44px">+' + kg(v) + ' KG</button>'; }).join('') + '</div>';
+  h += '<span class="lbl">VERROUILLAGE DE L\'ÉCRAN</span><div class="row" style="flex-wrap:wrap;gap:6px">' + [['on', 'JAMAIS'], ['session', 'HORS SÉANCE'], ['auto', 'AUTO']].map(function(o){ return '<button class="chip' + (wakeMode() === o[0] ? ' on' : '') + '" data-a="wakemode" data-v="' + o[0] + '" style="min-height:44px">' + o[1] + '</button>'; }).join('') + '</div>';
   h += '<span class="lbl">PALIER HALTÈRES</span><div class="row" style="flex-wrap:wrap;gap:6px">' + [1,1.25,2,2.5,5].map(function(v){ return '<button class="chip' + (incDb() === v ? ' on' : '') + '" data-a="incdb" data-v="' + v + '" style="min-height:44px">+' + kg(v) + ' KG</button>'; }).join('') + '</div>';
   if(S.programs.some(function(p){ return p.demo; }) || S.history.some(function(x){ return x.demo; })){
     var nd = S.history.filter(function(x){ return x.demo; }).length;
@@ -5017,7 +5030,7 @@ setInterval(function(){
   var tp = document.getElementById('t-pin'); if(tp) tp.textContent = ri.over ? '+' + mmss(-ri.left) : mmss(ri.left);
   var tpb = document.getElementById('t-pinbar'); if(tpb) tpb.style.width = (ri.over ? 0 : 100 - ri.pct) + '%';
   m3PinCheck();
-  var rt = document.getElementById('rb-t'); if(rt) rt.textContent = trText('⏱ ' + (ri.over ? 'REPOS FINI +' + mmss(-ri.left) : 'REPOS ' + mmss(ri.left)));
+  var rt = document.getElementById('rb-t'); if(rt) rt.textContent = trText('⏱ ' + (ri.over ? (ri.r.free ? 'TIMER FINI +' : 'REPOS FINI +') + mmss(-ri.left) : (ri.r.free ? 'TIMER ' : 'REPOS ') + mmss(ri.left)));
   var rf = document.getElementById('rb-f'); if(rf) rf.style.width = (ri.over ? 0 : 100 - ri.pct) + '%';
 }, 250);
 
@@ -5644,6 +5657,10 @@ function vSet(){
   h += '<section class="m3s-sec"><div class="m3s-lbl">' + L('PALIER DE CHARGE · HALTÈRES', 'WEIGHT STEP · DUMBBELLS') + '</div><div class="m3s-seg" role="group">' + [1, 1.25, 2, 2.5, 5].map(function(v){
     return '<button data-a="incdb" data-v="' + v + '" class="' + (incDb() === v ? 'on' : '') + '" aria-pressed="' + (incDb() === v) + '">' + kg(v) + ' kg</button>';
   }).join('') + '</div></section>';
+  var wm = wakeMode();
+  h += '<section class="m3s-sec"><div class="m3s-lbl">' + L('VERROUILLAGE DE L\'ÉCRAN', 'SCREEN LOCK') + '</div><div class="m3s-seg" role="group">' + [['on', L('Jamais', 'Never')], ['session', L('Hors séance', 'Outside sessions')], ['auto', L('Automatique', 'Automatic')]].map(function(o){
+    return '<button data-a="wakemode" data-v="' + o[0] + '" class="' + (wm === o[0] ? 'on' : '') + '" aria-pressed="' + (wm === o[0]) + '">' + o[1] + '</button>';
+  }).join('') + '</div><p class="m3s-note" style="margin-top:8px">' + (wm === 'on' ? L('L\'écran reste allumé tant que l\'appli est ouverte.', 'The screen stays on while the app is open.') : wm === 'session' ? L('L\'écran reste allumé pendant une séance, et se verrouille normalement le reste du temps.', 'The screen stays on during a session and locks normally the rest of the time.') : L('Le téléphone se verrouille selon ses propres réglages, même en séance.', 'Your phone locks with its own settings, even during a session.')) + '</p></section>';
   h += m3PushRow() + fxRow();
   var nw = unreadLog();
   h += '<section class="m3s-sec"><div class="m3s-list"><button class="m3s-row" data-a="onbreplay"><span>' + L('Revoir l\'accueil', 'Replay the welcome') + '<small>' + L('Le parcours du premier lancement, en mode test', 'The first-launch flow, in test mode') + '</small></span><b>›</b></button><button class="m3s-row" data-a="tourgo"><span>' + L('Revoir le tutoriel', 'Replay the tour') + '<small>' + L('Le tour guidé de l\'appli, écran par écran', 'A guided tour of the app, screen by screen') + '</small></span><b>›</b></button></div></section>';
@@ -7832,7 +7849,9 @@ function flRestOverlay(a, ri){
   var nw = ns ? (ns.w != null ? ns.w : ns.sw) : null, circ = 854.5;
   var h = '<section class="fx-rest fl-rest' + (ui.flIn ? ' fl-grow' : '') + '" id="rest-band" role="dialog" aria-label="' + L('Repos', 'Rest') + '">';
   h += '<div class="fl-rtop"><span>' + esc(trText(a.name)) + '</span><button data-a="flmin">' + FL_ICO.up + L('Réduire', 'Minimise') + '</button></div>';
-  if(ui.fixLast && rs){
+  if(ri.r.free){
+    h += '<div class="fx-rest-done fl-free-lbl"><i aria-hidden="true">⏱</i><span>' + L('Timer libre', 'Free timer') + '</span></div>';
+  } else if(ui.fixLast && rs){
     h += '<div class="fx-fix"><span>' + fxSetLabel(rex, ri.r.set).split(' · ')[0] + ' · ' + esc(exDisp(rex.name)).toUpperCase() + '</span>';
     h += fxFixRow('w', wLab(rex.name), kg(rs.w || 0) + ' kg') + fxFixRow('r', rt === 'time' ? L('DURÉE', 'TIME') : 'REPS', rs.r + (rt === 'time' ? ' s' : ''));
     h += '<button class="fx-fix-ok" data-a="fixok">' + L('C\'est corrigé', 'Done') + '</button></div>';
@@ -7855,12 +7874,31 @@ function flFinishSheet(a, done, tot){
   h += '<button class="fl-cf-ok" data-a="finish">' + L('Valider et terminer', 'Confirm and finish') + ' ✓</button>';
   return h + '<button class="fl-cf-no" data-a="noconfirm">' + L('Continuer la séance', 'Keep training') + '</button></div>';
 }
+/* 02.12.2026 : timer libre en séance, lancé sans cocher de série. Il prend la place du repos (même plein écran, même bandeau),
+   marqué free:true et set:-1 ; cocher une série le remplace par le repos normal. Dernière durée gardée dans S.settings.freeT */
+var FREE_T = [30, 60, 90, 120, 180, 300];
+function flTimerSheet(){
+  var last = S.settings.freeT || 60;
+  var chip = function(v){ return '<button data-a="fltgo" data-v="' + v + '" class="' + (v === last ? 'on' : '') + '" aria-pressed="' + (v === last) + '">' + mmss(v) + '</button>'; };
+  var h = '<div class="fl-cf-bg" data-a="fltclose" aria-hidden="true"></div><div class="fl-cf fl-tsheet" role="dialog" aria-modal="true" aria-labelledby="fl-ts-t">';
+  h += '<b id="fl-ts-t">' + L('Timer libre', 'Free timer') + '</b><p>' + L('Sans cocher de série. Touche une durée pour lancer.', 'No set needed. Tap a duration to start.') + '</p>';
+  h += '<div class="m3s-seg" role="group">' + FREE_T.slice(0, 3).map(chip).join('') + '</div><div class="m3s-seg" role="group">' + FREE_T.slice(3).map(chip).join('') + '</div>';
+  return h + '<button class="fl-cf-no" data-a="fltclose">' + L('Fermer', 'Close') + '</button></div>';
+}
+function startFreeTimer(sec){
+  var a = S.active; if(!a) return;
+  closeRest();
+  S.settings.freeT = sec;
+  a.rest = {start:Date.now(), total:sec, ex:a.idx, set:-1, label:'', free:true};
+  ui.flTimer = false; ui.restMin = false; ui.flIn = true; ui.fixLast = false;
+  unlockAudio(); save(); render();
+}
 function vFlow(){
   var a = S.active, ri = restInfo(), done = 0, tot = 0;
   a.exercises.forEach(function(e){ var c = flCount(e); done += c[0]; tot += c[1]; });
   /* 06.11.2026 : quand le repos est réduit en pilule, elle reste collée en haut et la barre « ← Accueil » passe juste dessous */
   var pill = ri && (ri.over || ui.restMin);
-  var h = '<div class="fl-wrap' + (pill ? ' has-pill' : '') + '"><header class="fl-top"><button data-a="scr" data-s="home">← ' + L('Accueil', 'Home') + '</button><b id="clock">● ' + mmss((Date.now() - a.start) / 1000) + '</b></header>';
+  var h = '<div class="fl-wrap' + (pill ? ' has-pill' : '') + '"><header class="fl-top"><button data-a="scr" data-s="home">← ' + L('Accueil', 'Home') + '</button><span class="fl-topr"><button class="fl-tbtn" data-a="fltimer" aria-label="' + L('Timer libre', 'Free timer') + '">⏱ ' + L('Timer', 'Timer') + '</button><b id="clock">● ' + mmss((Date.now() - a.start) / 1000) + '</b></span></header>';
   h += '<header class="fl-head"><h1>' + esc(trText(a.name)) + '</h1><p>' + done + ' / ' + tot + L(' séries', ' sets') + L(' · fin vers ', ' · ends around ') + etaTxt(a) + '</p><div class="m3-progress"><i style="width:' + Math.round(done / Math.max(1, tot) * 100) + '%"></i></div></header>';
   h += '<div class="fl-list" id="fl-list">' + a.exercises.map(function(e, i){ return flCard(e, i, ri); }).join('') + '</div>';
   h += '<button class="fl-addex" data-a="addex">' + FL_ICO.plus + ' ' + L('Ajouter un exercice', 'Add an exercise') + '</button>';
@@ -7877,6 +7915,7 @@ function vFlow(){
     h += '<div class="fl-cta"><button data-a="flopen" data-i="' + a.exercises.map(function(e){ return selIndex(e) != null; }).indexOf(true) + '">' + L('Exercice suivant', 'Next exercise') + ' →</button></div>';
   } /* 18.11.2026 : plus de barre fixe « Terminer la séance », le bouton en bas de liste suffit (demande de Maxence) */
   if(ui.confirm === 'finish') h += flFinishSheet(a, done, tot);
+  if(ui.flTimer) h += flTimerSheet();
   if(ui.flUndo) h += '<div class="fl-undo" role="status"><span>' + (ui.flUndo.set ? ui.flUndo.lab : esc(exDisp(ui.flUndo.ex.name)) + L(' supprimé', ' removed')) + '</span><button data-a="flundo">' + L('Annuler', 'Undo') + '</button></div>';
   /* repos : plein écran, ou pilule une fois réduit */
   if(ri && !ri.over && !ui.restMin) h += flRestOverlay(a, ri);
@@ -7980,6 +8019,9 @@ document.addEventListener('click', function(ev){
   var i = +el.getAttribute('data-i'), ex = cur(), j = +el.getAttribute('data-j');
   switch(act){
     case 'flopen': stop(); flOpen(i); return;
+    case 'fltimer': stop(); ui.flTimer = true; ui.pad = null; render(); return;
+    case 'fltclose': stop(); ui.flTimer = false; render(); return;
+    case 'fltgo': stop(); startFreeTimer(+el.getAttribute('data-v') || 60); return;
     case 'flwarm':
       stop(); if(!ex || !ex.sets[j]) return;
       ex.sets[j].warm = !ex.sets[j].warm; if(ex.sets[j].warm) ex.sets[j].trend = null;
@@ -8920,6 +8962,12 @@ function fxRow(){
   var on = !S.settings.fxOff;
   return '<section class="m3s-sec"><div class="m3s-lbl">' + L('ANIMATIONS', 'ANIMATIONS') + '</div><div class="m3s-list"><button class="m3s-row" data-a="fxtoggle" role="switch" aria-checked="' + on + '"><span>' + L('Animations', 'Animations') + '<small>' + L('Séries validées, records, chiffres et graphiques animés.', 'Logged sets, records, animated numbers and charts.') + '</small></span><span class="m3s-switch' + (on ? ' on' : '') + '"><i></i></span></button></div></section>';
 }
+document.addEventListener('click', function(ev){
+  var el = ev.target.closest && ev.target.closest('[data-a="wakemode"]'); if(!el) return;
+  ev.stopPropagation(); ev.preventDefault();
+  var v = el.getAttribute('data-v'); S.settings.wakeMode = v === 'session' || v === 'auto' ? v : 'on';
+  save(); askWake(); render();
+}, true);
 document.addEventListener('click', function(ev){
   var el = ev.target.closest && ev.target.closest('[data-a="fxtoggle"]'); if(!el) return;
   ev.stopPropagation(); ev.preventDefault();
