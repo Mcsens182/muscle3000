@@ -815,6 +815,15 @@ button.lib-card.on{border:2px solid var(--m3-accent)!important}
 .lib-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.lib-top b{font-size:17px;letter-spacing:-.02em}.lib-top em{font-style:normal;font-size:11px;font-weight:800;color:var(--m3-accent);white-space:nowrap}
 .lib-d{font-size:12px;line-height:1.45;font-weight:600;color:var(--m3-muted)}
 .lib-dur{font-size:12px;font-weight:800}
+.m3-wkband{display:flex;align-items:center;gap:14px;margin:14px 0 4px;padding:14px 16px;border-radius:18px;border:1px solid var(--m3-line);background:var(--m3-card);--wk:var(--m3-accent)}
+.m3-wkb-l{flex:none}.m3-wkb-l small{display:block;font-size:10px;font-weight:800;letter-spacing:.12em;opacity:.65}
+.m3-wkb-l b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em;margin-top:2px;font-variant-numeric:tabular-nums}.m3-wkb-l em{font-style:normal;font-size:12px;font-weight:700;opacity:.6}
+.m3-wkb-d{flex:1;display:flex;justify-content:space-between}
+.m3-wkb-d span{display:flex;flex-direction:column;align-items:center;gap:5px}.m3-wkb-d small{font-size:10px;font-weight:800;opacity:.6}.m3-wkb-d .now small{opacity:1;text-decoration:underline}
+.m3-wkb-d i{display:block;width:22px;height:22px;border-radius:50%;border:1px solid var(--m3-line);opacity:.5}
+.m3-wkb-d .plan i{border:2px solid var(--wk);opacity:1}.m3-wkb-d .done i{background:var(--wk);border-color:var(--wk);opacity:1}
+html.hud .m3-wkband{--wk:var(--h-fill);border-radius:var(--h-r,6px)}html.hud .m3-wkb-d i{border-radius:4px}
+html.club .m3-wkband{--wk:var(--c-brown);border:2px solid var(--c-brown)}
 .lib-flt{display:flex;flex-direction:column;gap:8px;margin:2px 0 12px}
 .lib-frow{display:flex;align-items:center;gap:10px}.lib-frow>span{flex:none;width:46px;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;opacity:.6}
 .lib-frow .m3s-seg{flex:1;margin:0}.lib-frow .m3s-seg button{min-height:34px!important;font-size:12px!important;padding:0 4px!important}
@@ -3035,7 +3044,7 @@ var CHANGELOG = [
     {t:'Bibliothèque de programmes', items:['Trois filtres au-dessus de la bibliothèque : jours par semaine (2, 3, 4, 5-6), lieu (salle ou maison) et niveau. « Effacer les filtres » remet tout.','Chaque programme affiche sa durée moyenne par séance, par exemple « Durée : 55 min par séance ».']},
     {t:'Kilos ou livres', items:['Profil › En séance › Unité de charge : choisis kg ou lb. Toute l\'appli suit : séance, clavier, journal, records, bilan, cartes de partage.','En livres, les paliers passent à 5 lb (1, 2,5, 5 ou 10 au choix), la barre à 45 lb et le calcul des disques utilise 45, 35, 25, 10, 5 et 2,5 lb.','Tes séances restent enregistrées de la même façon : tu peux changer d\'unité quand tu veux, rien n\'est perdu.']},
     {t:'Plus légère', items:['Grand ménage : les anciens écrans, le Coach, le mode Sergent et le mode Lisible sont retirés du code. L\'appli pèse environ 150 Ko de moins (−16 %) et s\'ouvre plus vite. Rien ne change à l\'écran ni dans tes données.']},
-    {t:'Accueil', items:['Le mot du matin qui s\'ouvrait en plein écran à la première ouverture de la journée est retiré : l\'appli arrive directement sur l\'accueil.','Le titre « Ton entraînement commence ici. » et les blocs Journal et Records récents (déjà dans l\'onglet Journal) sont retirés : la prochaine séance remonte en haut.','Les widgets n\'apparaissent qu\'après ta première vraie séance. Nouvelle rangée par défaut : volume de la semaine et « Cette semaine » (séances faites jour par jour). Si tu avais gardé l\'ancienne rangée sans la changer, elle est remplacée ; sinon tes widgets restent les tiens.']},
+    {t:'Accueil', items:['Le mot du matin qui s\'ouvrait en plein écran à la première ouverture de la journée est retiré : l\'appli arrive directement sur l\'accueil.','Le titre « Ton entraînement commence ici. » et les blocs Journal et Records récents (déjà dans l\'onglet Journal) sont retirés : la prochaine séance remonte en haut.','Nouvelle bande « Cette semaine » sous la prochaine séance : tes séances de la semaine sur celles prévues, et les 7 jours (plein = séance faite, contour = jour prévu).','Les widgets n\'apparaissent qu\'après ta première vraie séance. Nouvelle rangée par défaut : volume de la semaine, records, semaines d\'affilée. Si tu avais gardé l\'ancienne rangée sans la changer, elle est remplacée ; sinon tes widgets restent les tiens.']},
     {t:'Réglages', items:['Profil rangé en 4 familles, chacune dans sa carte : Apparence (style, coloris, langue, animations), En séance (paliers de charge, écran allumé, alerte de fin de repos), Mes données (sauvegarde, rappel, restauration, Excel, import CSV) et Aide (nouveautés, tutoriel, accueil).','Fond clair ou sombre : touche le coloris déjà choisi, un petit rond moitié blanc, moitié noir le signale.','Paliers, langue et rappel de sauvegarde : la ligne affiche la valeur, un tap ouvre les choix.','Écran allumé : Toujours, En séance ou Jamais (le téléphone se verrouille selon ses réglages).','Quand la dernière sauvegarde date de plus de 30 jours, un rappel s\'affiche en haut du Profil. « Effacer toutes les données » est rangé tout en bas, à l\'écart.','Animations : un interrupteur pour tout couper. Elles sont aussi coupées si ton téléphone demande moins d\'animations.']}
    ]},
   {v:'1.19', d:'01.12.26', t:'Tutoriel guidé, bilan de l\'année',
@@ -4488,6 +4497,18 @@ function m3kRecent(){
     return '<button class="m3-journal-row" data-a="hist" data-id="'+esc(x.id)+'"><span><b>'+esc(trText(x.name))+'</b><small>'+progPrefix(x)+fmtDate(x.date)+' · '+mmss(x.dur)+'</small></span><span><b>'+fmtT(v)+'</b><small>'+(prs?prs+' record'+(prs>1?'s':''):'')+'</small></span></button>';
   }).join('');
 }
+/* 02.12.2026 : bande « Cette semaine » sous la prochaine séance. Purement factuelle : plein = séance faite, contour = jour prévu. */
+function homeWeekBand(st){
+  if(!st || !st.planned) return '';
+  var ws = weekStartOf(Date.now()), today = dayKey(Date.now()), done = {};
+  var n = 0; dnReal().forEach(function(h){ if(h.date >= ws){ done[dayKey(h.date)] = 1; n++; } });
+  var dn = L(['L', 'M', 'M', 'J', 'V', 'S', 'D'], ['M', 'T', 'W', 'T', 'F', 'S', 'S']), days = '';
+  for(var d = 0; d < 7; d++){
+    var dk = dayKey(ws + d * DAYMS + 12 * 3600e3), plan = workouts().some(function(w){ return w.day === (d + 1) % 7; });
+    days += '<span class="' + (done[dk] ? 'done' : plan ? 'plan' : '') + (dk === today ? ' now' : '') + '"><small>' + dn[d] + '</small><i></i></span>';
+  }
+  return '<section class="m3-wkband" aria-label="' + L('Cette semaine : ', 'This week: ') + n + ' / ' + st.planned + '"><div class="m3-wkb-l"><small>' + L('CETTE SEMAINE', 'THIS WEEK') + '</small><b>' + n + ' / ' + st.planned + ' <em>' + L(st.planned > 1 ? 'séances' : 'séance', st.planned > 1 ? 'sessions' : 'session') + '</em></b></div><div class="m3-wkb-d">' + days + '</div></section>';
+}
 function vHome(){
   var next=m3kTodayWorkout(), st=computeStats(), last=S.history[S.history.length-1], v=last?sessVol(last):0;
   var h=restBar();
@@ -4501,7 +4522,7 @@ function vHome(){
     h+='<div class="m3-kicker">'+L('PROCHAINE SÉANCE','NEXT SESSION')+(progLabel({pid:next.id})?' · '+esc(progLabel({pid:next.id}).toUpperCase()):'')+'</div><div class="m3-title">'+esc(trText(next.name))+'</div><div class="m3-meta">'+next.ex.length+L(' exercices · ',' exercises · ')+sets+L(' séries · ~',' sets · ~')+Math.round(estDur(next)/60)+' min</div><div class="m3-ex-list">'+next.ex.map(function(e,i){return '<button data-a="fiche" data-n="'+esc(e.name)+'" aria-label="'+esc(L('Fiche ','Info: ')+exDisp(e.name))+'"><i>'+('0'+(i+1)).slice(-2)+'</i>'+m7Th(e.name)+'<span>'+esc(exDisp(e.name))+'</span><em>›</em></button>';}).join('')+'</div><button class="m3-primary" data-a="start" data-p="'+esc(next.id)+'">'+L('COMMENCER','START')+' <span>→</span></button>';
   } else h+='<div class="m3-kicker">'+L('TON PROGRAMME EST VIDE','YOUR PROGRAM IS EMPTY')+'</div><div class="m3-title">'+L('Construis ta première séance.','Build your first session.')+'</div><button class="m3-primary" data-a="scr" data-s="prog">'+L('CRÉER UNE SÉANCE','CREATE A SESSION')+' <span>→</span></button>';
   if(!S.active) h+='<button class="m6-other" data-a="m6other">'+L('Autre séance','Another session')+'</button>';
-  h+='</section>'+m6Recent()+m4FreeBlock();
+  h+='</section>'+homeWeekBand(st)+m6Recent()+m4FreeBlock();
   if(dnReal().length) h+=m3wSection(st);
   return h+nav('home');
 }
@@ -4727,7 +4748,7 @@ document.addEventListener('click', function(ev){
    The person picks which infos live on the home page and at what size:
    small (1 square), wide (2 squares side by side) or large (2 x 2).
    Stored in S.settings.widgets, so it is part of the backup and an update never touches it. */
-var M3W_DEFAULT = [{k:'weekvol', z:'s'}, {k:'week', z:'m'}];
+var M3W_DEFAULT = [{k:'weekvol', z:'s'}, {k:'prs', z:'s'}, {k:'streak', z:'s'}];
 var M3W = [
   {k:'lastvol', t:'Volume de la dernière séance', d:'Le poids total soulevé la dernière fois, comparé à la fois d\'avant.'},
   {k:'weekvol', t:'Volume de la semaine', d:'Ce que tu as soulevé cette semaine, et les 8 dernières semaines.'},
@@ -4758,7 +4779,7 @@ function m3wD(d){ return isEN() && M3W_EN[d.k] ? M3W_EN[d.k][1] : d.d; }
 
 function m3wList(){
   /* 02.12.2026 : ancienne rangée par défaut (volume dernière séance, séances, semaines d'affilée) jamais modifiée → nouvelle rangée par défaut */
-  if(Array.isArray(S.settings.widgets) && JSON.stringify(S.settings.widgets) === '[{"k":"lastvol","z":"s"},{"k":"total","z":"s"},{"k":"streak","z":"s"}]') S.settings.widgets = null;
+  if(Array.isArray(S.settings.widgets) && /^(\[\{"k":"lastvol","z":"s"\},\{"k":"total","z":"s"\},\{"k":"streak","z":"s"\}\]|\[\{"k":"weekvol","z":"s"\},\{"k":"week","z":"m"\}\])$/.test(JSON.stringify(S.settings.widgets))) S.settings.widgets = null;
   if(!Array.isArray(S.settings.widgets)) S.settings.widgets = M3W_DEFAULT.map(function(w){ return {k:w.k, z:w.z}; });
   return S.settings.widgets;
 }
