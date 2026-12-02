@@ -815,6 +815,12 @@ button.lib-card.on{border:2px solid var(--m3-accent)!important}
 .lib-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.lib-top b{font-size:17px;letter-spacing:-.02em}.lib-top em{font-style:normal;font-size:11px;font-weight:800;color:var(--m3-accent);white-space:nowrap}
 .lib-d{font-size:12px;line-height:1.45;font-weight:600;color:var(--m3-muted)}
 .lib-dur{font-size:12px;font-weight:800}
+.sv7{min-height:calc(100vh - 80px);display:flex;flex-direction:column;justify-content:center;gap:10px;padding:24px 4px}
+.sv7-ok{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:800;background:var(--m3-accent);color:var(--m3-card);margin-bottom:8px}
+html.hud .sv7-ok{background:var(--h-fill);color:var(--h-on);border-radius:var(--h-r,6px)}html.club .sv7-ok{background:var(--c-brown);color:var(--c-mus)}
+.sv7 h1{margin:0;font-size:34px;line-height:1.05;letter-spacing:-.03em}.sv7 p{margin:0 0 14px;font-size:14px;opacity:.7;font-variant-numeric:tabular-nums}
+.sv7-acts{display:flex;flex-direction:column;gap:8px}.sv7-go{margin-top:14px}
+html:not(.hud):not(.club) body .sv7-go{background:var(--m3-ink)!important;color:var(--m3-card)!important;border-color:var(--m3-ink)!important}
 .fl-adj{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 8px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--m3-accent) 10%,transparent);font-size:13px;font-weight:600}
 .fl-adj b{font-weight:800}.fl-adj button{flex:none;min-height:32px!important;padding:0 12px!important;border-radius:99px!important;font-size:12px!important;font-weight:800!important;background:var(--m3-card)!important;border:1px solid var(--m3-line)!important;color:var(--m3-ink)!important}
 html.hud .fl-adj{background:color-mix(in srgb,var(--h-fill) 12%,transparent);border-radius:var(--h-r,6px)}html.club .fl-adj{background:color-mix(in srgb,var(--c-brown) 10%,transparent)}
@@ -3051,6 +3057,7 @@ var CHANGELOG = [
     {t:'Données', items:['Courbes de progression et mini-graphiques tracés de gauche à droite.','Séries par muscle : la silhouette se colore et les barres se remplissent.','Chiffres des stats qui montent : en douceur en Édito, en défilement façon scanner en HUD, à la manière d\'un tableau mécanique en Club 78.']},
     {t:'Séance', items:['Ouvrir un exercice : la carte se soulève un instant et les séries arrivent l\'une après l\'autre.']},
     {t:'Timer libre', items:['En séance, bouton « ⏱ Timer » en haut à côté du chrono : choisis 0:30, 1:00, 1:30, 2:00, 3:00 ou 5:00, le compte à rebours se lance sans cocher de série.','Écran épuré : l\'anneau habituel du repos, Réduire et Arrêter en haut, −15 / +15 en dessous, et les durées en bas pour relancer d\'un tap.','Réduit, il passe dans le bandeau du haut comme le repos (« TIMER 1:28 »). La dernière durée choisie est retenue.','Le timer libre garde la main : cocher une série pendant qu\'il tourne ne lance pas le repos de la série.']},
+    {t:'Fin de séance', items:['Une fois la séance enregistrée, un dernier écran propose « Partager en story » et « Copier pour une IA », puis « Terminer » pour revenir à l\'accueil.']},
     {t:'Charge ajustée', items:['Quand la double progression redescend la charge (deux séances sous le bas de la fourchette avec la même charge), l\'exercice ouvert l\'annonce clairement : « Charge ajustée : 80 → 77,5 kg ». Un toucher sur « Garder 80 » reprend l\'ancienne charge pour cette séance.','Profil › En séance › « Baisse de charge proposée » : coupe-la si tu préfères ne jamais redescendre automatiquement.']},
     {t:'Profil', items:['La pastille sur l\'onglet Profil ne s\'affiche plus pour une nouveauté à lire : elle signale seulement une sauvegarde à faire (aucune, ou la dernière date de plus de 30 jours). Les nouveautés restent en haut des réglages.','« Revoir l\'accueil » est rangé avec les outils de test, masqués par défaut.']},
     {t:'En séance', items:['« Démarrer » ouvre directement la séance en liste, premier exercice ouvert : plus d\'écran intermédiaire avec le bouton « C\'est parti » ni la mention « Première fois sur cet exercice » répétée sur chaque carte.','Record en direct : une ★ se pose sur le numéro de la série dès que tu la coches, et y reste.','Sur les exercices à la barre, le clavier affiche les disques à mettre de chaque côté ; un appui long sur la case de charge les affiche aussi.']},
@@ -4024,6 +4031,7 @@ function render(){
   if(ui.screen === 'ex') html = exView() === 'focus' ? vFocus() : exView() === 'list' ? vEx() : vFlow();
   else if(ui.screen === 'lib') html = vLib();
   else if(ui.screen === 'ov') html = vOv();
+  else if(ui.screen === 'saved') html = vSaved();
   else if(ui.screen === 'hist') html = vHist();
   else if(ui.screen === 'set') html = vSet();
   else if(ui.screen === 'prog') html = vProg();
@@ -4263,8 +4271,8 @@ document.addEventListener('click', function(ev){
     case 'applytpl':
       var tw2 = ui.pending && prog(ui.pending.pid);
       if(tw2){ tw2.ex = ui.pending.ex; save(); toast(L('« ', '“') + trText(tw2.name) + L(' » écrasée avec tes changements', '” overwritten with your changes')); }
-      ui.pending = null; if(ui.screen === 'done'){ ui.screen = 'home'; window.scrollTo(0,0); } break;
-    case 'keeporig': var wasFresh = ui.pending && ui.pending.fresh; ui.pending = null; ui.saveAs = false; toast(wasFresh ? L('Séance enregistrée dans le journal', 'Session saved to your log') : L('Séance enregistrée · modèle inchangé', 'Session saved · template unchanged'));  if(ui.screen === 'done'){ ui.screen = 'home'; window.scrollTo(0,0); } break;
+      ui.pending = null; if(ui.screen === 'done') goSaved(); break;
+    case 'keeporig': var wasFresh = ui.pending && ui.pending.fresh; ui.pending = null; ui.saveAs = false; toast(wasFresh ? L('Séance enregistrée dans le journal', 'Session saved to your log') : L('Séance enregistrée · modèle inchangé', 'Session saved · template unchanged'));  if(ui.screen === 'done') goSaved(); break;
     case 'saveas': ui.saveAs = true; break;
     case 'donehome':
       /* 11.11.2026 : séance modifiée sans choix → on ramène d'abord sur l'encart ; un 2e appui garde le modèle tel quel */
@@ -4276,14 +4284,14 @@ document.addEventListener('click', function(ev){
         return;
       }
       if(ui.pending){ ui.pending = null; ui.saveAs = false; toast(L('Séance enregistrée · modèle inchangé', 'Session saved · template unchanged')); }
-      ui.pendWarn = false; ui.screen = 'home'; ui.confirm = null; window.scrollTo(0,0); break;
+      ui.pendWarn = false; ui.confirm = null; if(ui.screen === 'done') goSaved(); else { ui.screen = 'home'; window.scrollTo(0,0); } break;
     case 'saveascancel': ui.saveAs = false; break;
     case 'savenew':
       var nn = ((document.getElementById('sv-name') || {}).value || '').trim(), nd = (document.getElementById('sv-dest') || {}).value || 'libres';
       if(!nn){ toast('Donne un nom à la séance'); return; }
       var tp = progById(nd) || freeProg();
       tp.workouts.push({id:uid(), name:nn, day:null, ex:JSON.parse(JSON.stringify(ui.pending.ex))});
-      ui.pending = null; ui.saveAs = false; save(); toast(tp.free ? 'Rangée dans tes séances libres' : 'Ajoutée au programme ' + tp.name);  if(ui.screen === 'done'){ ui.screen = 'home'; window.scrollTo(0,0); } break;
+      ui.pending = null; ui.saveAs = false; save(); toast(tp.free ? 'Rangée dans tes séances libres' : 'Ajoutée au programme ' + tp.name);  if(ui.screen === 'done') goSaved(); break;
     case 'tip': toast(el.getAttribute('data-t')); return;
     case 'piemode': ui.pieMode = el.getAttribute('data-m'); break;
     case 'news': S.settings.seenLog = CHANGELOG[0].v; save(); ui.screen = 'news'; window.scrollTo(0,0); break;
@@ -7562,6 +7570,15 @@ document.addEventListener('click', function(ev){
    Haut (≈240 px) et bas (≈290 px) laissés libres : Instagram y pose son habillage. */
 var SH_FONT = '-apple-system, "SF Pro Display", "Helvetica Neue", Inter, system-ui, sans-serif';
 var SH = null;
+/* 02.12.2026 : après « Enregistrer », un dernier écran propose le partage en story et la copie pour une IA */
+function goSaved(){ var r = S.history[S.history.length - 1]; ui.savedId = r ? r.id : null; ui.screen = r ? 'saved' : 'home'; window.scrollTo(0, 0); }
+function vSaved(){
+  var r = S.history.filter(function(x){ return x.id === ui.savedId; })[0]; if(!r){ ui.screen = 'home'; return vHome(); }
+  var h = '<section class="sv7"><div class="sv7-ok" aria-hidden="true">✓</div><span class="m3-eyebrow">' + L('SÉANCE ENREGISTRÉE', 'SESSION SAVED') + '</span><h1>' + esc(trText(r.name)) + '</h1><p>' + fmtDate(r.date) + ' · ' + mmss(r.dur) + ' · ' + fmtT(sessVol(r)) + '</p>';
+  h += '<div class="sv7-acts">' + shBtn(r.id) + aiCopyBtn(r.id) + '</div>';
+  h += '<button class="m3-primary sv7-go" data-a="scr" data-s="home">' + L('TERMINER', 'DONE') + ' <span>→</span></button></section>';
+  return h;
+}
 function shBtn(id){
   return '<button class="ai-copy sh-btn" data-a="shopen" data-id="' + esc(id) + '"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3.5M7.5 8 12 3.5 16.5 8"/><path d="M6 11H5a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 5 21h14a1.5 1.5 0 0 0 1.5-1.5v-7A1.5 1.5 0 0 0 19 11h-1"/></svg><span>' + L('Partager en story', 'Share as a story') + '<small>' + L('Une image prête pour Instagram', 'An image ready for Instagram') + '</small></span></button>';
 }
