@@ -815,6 +815,10 @@ button.lib-card.on{border:2px solid var(--m3-accent)!important}
 .lib-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.lib-top b{font-size:17px;letter-spacing:-.02em}.lib-top em{font-style:normal;font-size:11px;font-weight:800;color:var(--m3-accent);white-space:nowrap}
 .lib-d{font-size:12px;line-height:1.45;font-weight:600;color:var(--m3-muted)}
 .lib-dur{font-size:12px;font-weight:800}
+.fl-n{position:relative}.fl-star{position:absolute;top:-8px;right:-8px;font-style:normal;font-size:16px;line-height:1;color:#D9A21B}
+html.hud .fl-star{color:var(--h-fill)}html.club .fl-star{color:#E0A526}
+.fl-kb-plates{margin:2px 0 6px;text-align:center;font-size:12px;font-weight:800;color:var(--m3-accent);font-variant-numeric:tabular-nums}
+html.hud .fl-kb-plates{color:var(--h-fill)}html.club .fl-kb-plates{color:var(--c-brown)}
 .m3-hweek{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:18px 0 6px;padding-bottom:6px;border-bottom:2px solid var(--m3-ink);font-size:12px}
 .m3-hweek b{font-weight:800;letter-spacing:.02em;text-transform:uppercase;font-size:11px}.m3-hweek span{font-weight:700;opacity:.7;font-variant-numeric:tabular-nums}
 html.hud .m3-hweek{border-bottom-color:var(--h-fill)}html.club .m3-hweek{border-bottom-color:var(--c-brown)}
@@ -2097,7 +2101,7 @@ function startSession(pid){
     if(autoWarmOn(ex.name)) genWarm(ex, true);
     return ex;
   })};
-  save(); ui.screen = 'ov'; ui.confirm = null; window.scrollTo(0, 0); askWake(); render();
+  save(); ui.screen = 'ex'; ui.confirm = null; window.scrollTo(0, 0); askWake(); render();
 }
 function cur(){ return S.active && S.active.exercises[S.active.idx]; }
 function selIndex(ex){
@@ -3044,6 +3048,7 @@ var CHANGELOG = [
     {t:'Données', items:['Courbes de progression et mini-graphiques tracés de gauche à droite.','Séries par muscle : la silhouette se colore et les barres se remplissent.','Chiffres des stats qui montent : en douceur en Édito, en défilement façon scanner en HUD, à la manière d\'un tableau mécanique en Club 78.']},
     {t:'Séance', items:['Ouvrir un exercice : la carte se soulève un instant et les séries arrivent l\'une après l\'autre.']},
     {t:'Timer libre', items:['En séance, bouton « ⏱ Timer » en haut à côté du chrono : choisis 0:30, 1:00, 1:30, 2:00, 3:00 ou 5:00, le compte à rebours se lance sans cocher de série.','Écran épuré : l\'anneau habituel du repos, Réduire et Arrêter en haut, −15 / +15 en dessous, et les durées en bas pour relancer d\'un tap.','Réduit, il passe dans le bandeau du haut comme le repos (« TIMER 1:28 »). La dernière durée choisie est retenue.','Le timer libre garde la main : cocher une série pendant qu\'il tourne ne lance pas le repos de la série.']},
+    {t:'En séance', items:['« Démarrer » ouvre directement la séance en liste, premier exercice ouvert : plus d\'écran intermédiaire avec le bouton « C\'est parti » ni la mention « Première fois sur cet exercice » répétée sur chaque carte.','Record en direct : une ★ se pose sur le numéro de la série dès que tu la coches, et y reste.','Sur les exercices à la barre, le clavier affiche les disques à mettre de chaque côté ; un appui long sur la case de charge les affiche aussi.']},
     {t:'Journal', items:['Objectif du mois purement factuel : le compteur et la barre restent, la phrase sur le rythme, le repère « où tu devrais en être » et la case « Manquée » sont retirés.','Tes séances sont regroupées par semaine, avec en tête le nombre de séances et le volume de la semaine.']},
     {t:'Bibliothèque de programmes', items:['Trois filtres au-dessus de la bibliothèque : jours par semaine (2, 3, 4, 5-6), lieu (salle ou maison) et niveau. « Effacer les filtres » remet tout.','Chaque programme affiche sa durée moyenne par séance, par exemple « Durée : 55 min par séance ».']},
     {t:'Kilos ou livres', items:['Profil › En séance › Unité de charge : choisis kg ou lb. Toute l\'appli suit : séance, clavier, journal, records, bilan, cartes de partage.','En livres, les paliers passent à 5 lb (1, 2,5, 5 ou 10 au choix), la barre à 45 lb et le calcul des disques utilise 45, 35, 25, 10, 5 et 2,5 lb.','Tes séances restent enregistrées de la même façon : tu peux changer d\'unité quand tu veux, rien n\'est perdu.']},
@@ -4366,11 +4371,7 @@ document.addEventListener('click', function(ev){
     case 'bknow': m3Backup(); return;
     case 'bklater': ui.bkLater = true; break;
     case 'bkevery': S.settings.bkEvery = +el.getAttribute('data-v'); save(); break;
-    case 'export':
-      saveFile((isEN() ? 'muscle3000-backup-' : 'muscle3000-sauvegarde-') + stamp() + '.json', JSON.stringify(backupData()), 'application/json').then(function(ok){
-        if(ok){ S.settings.lastExport = Date.now(); save(); render(); toast('Sauvegarde exportée'); }
-      });
-      return;
+    case 'export': m3Backup(); return; /* 02.12.2026 : feuille de partage (Fichiers, Google Drive…), sinon téléchargement */
     case 'exportcsv':
       exportXlsx();
       return;
@@ -5928,6 +5929,18 @@ function padOk(){
 /* 13.11.2026 : en séance, le pavé numérique devient un clavier posé en bas de l'écran (comme celui du téléphone).
    La ligne reste visible, la valeur change en direct dans la case, et « Masquer » le range une fois fini. */
 function kbOn(){ return ui.screen === 'ex' && !!S.active; }
+/* 02.12.2026 : appui long sur la case de charge d'une barre → les disques de chaque côté */
+(function(){
+  var t = null;
+  document.addEventListener('pointerdown', function(ev){
+    var c = ev.target.closest && ev.target.closest('.fl-cell[data-f="w"]'); if(!c || !S.active) return;
+    clearTimeout(t); t = setTimeout(function(){
+      var ex = cur(); if(!ex || exType(ex.name) !== 'w' || !barOn(ex.name)) return;
+      var v = fromU(num(c.value || c.placeholder)); var tx = v ? platesTxt(ex.name, v) : ''; if(tx){ toast(tx); try{ if(navigator.vibrate) navigator.vibrate(8); }catch(e){} }
+    }, 550);
+  }, true);
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(function(n){ document.addEventListener(n, function(){ clearTimeout(t); }, true); });
+})();
 function kbSet(){ var ex = cur(), j = ex ? edIndex(ex) : null; return j != null ? {ex:ex, s:ex.sets[j]} : null; }
 function kbApply(){
   var p = ui.pad, t = kbSet(); if(!p || !t) return;
@@ -5946,6 +5959,8 @@ function vKb(){
   h += '<button class="fl-kb-f' + (isW ? ' on' : '') + '" data-a="kbf" data-f="w">' + (xt === 'w' ? uLblU() : L('LEST', 'EXTRA')) + '</button>';
   h += '<button class="fl-kb-f' + (!isW ? ' on' : '') + '" data-a="kbf" data-f="r">' + (xt === 'time' ? L('SEC', 'SEC') : 'REPS') + '</button>';
   h += '<button class="fl-kb-hide" data-a="kbhide" aria-label="' + L('Masquer le clavier', 'Hide the keypad') + '">' + L('Masquer', 'Hide') + ' <span aria-hidden="true">⌄</span></button></div>';
+  /* 02.12.2026 : sur une barre, les disques à mettre de chaque côté, sous les onglets du clavier */
+  if(isW && xt === 'w' && barOn(ex.name)){ var pw = t.s.w != null ? t.s.w : t.s.sw; var ptx = pw ? platesTxt(ex.name, pw) : ''; if(ptx) h += '<p class="fl-kb-plates">' + ptx + '</p>'; }
   var keys = ['1', '2', '3', '4', '5', '6', '7', '8', '9', isW ? (isEN() ? '.' : ',') : '', '0', '⌫'];
   /* 18.11.2026 : grands + et − à droite des chiffres (même pas que les −/+ de la série, appui long = défilement) */
   var fa = isW ? 'w' : 'r', stp = isW ? kg(inc(ex.name)) : (xt === 'time' ? '5' : '1'), un = isW ? (' ' + uLbl() + '') : (xt === 'time' ? ' s' : '');
@@ -6484,7 +6499,7 @@ function m6StartHist(x){
     if(!ex.sets.length) [0, 1, 2].forEach(function(){ ex.sets.push({lo:flo, hi:fhi, special:null, warm:false, rest:rest, done:false, w:null, r:null}); });
     fillSuggestions(ex); return ex;
   })};
-  save(); ui.histSheet = null; ui.screen = 'ov'; ui.confirm = null; window.scrollTo(0, 0); askWake(); render();
+  save(); ui.histSheet = null; ui.screen = 'ex'; ui.confirm = null; window.scrollTo(0, 0); askWake(); render();
   toast(L('Séance du ', 'Session from ') + fmtDate(x.date) + L(' relancée', ' restarted'));
 }
 function m6Activate(id){ S.settings.activeProg = id; S.settings.cycleStart = S.settings.cycleStart || {}; if(!S.settings.cycleStart[id]) S.settings.cycleStart[id] = Date.now(); }
@@ -6719,7 +6734,7 @@ function flRows(e, i, open, ri){
     /* 11.11.2026 : glisser une série vers la gauche pour la supprimer (comme Spotify) */
     if(open) h += '<div class="fl-sw" data-swi="' + i + '" data-swj="' + j + '"><button class="fl-swbg" data-a="flswdel" data-i="' + i + '" data-j="' + j + '" tabindex="-1" aria-label="' + L('Supprimer ', 'Delete ') + flSetName(e, j) + '">' + FL_ICO.trash + '<span>' + L('Supprimer', 'Delete') + '</span></button>';
     h += '<div class="' + cls + '">';
-    h += open ? '<button class="fl-n' + (s.warm ? ' w' : '') + '" data-a="flwarm" data-j="' + j + '" aria-label="' + (s.warm ? L('Repasser en série de travail', 'Make it a working set') : L('Passer en échauffement', 'Make it a warm-up')) + '">' + lab + '</button>' : '<span class="fl-n' + (s.warm ? ' w' : '') + '" style="display:flex;align-items:center;justify-content:center;min-height:36px">' + lab + '</span>';
+    h += open ? '<button class="fl-n' + (s.warm ? ' w' : '') + '" data-a="flwarm" data-j="' + j + '" aria-label="' + (s.warm ? L('Repasser en série de travail', 'Make it a working set') : L('Passer en échauffement', 'Make it a warm-up')) + '">' + lab + (s.done && s.lpr ? '<i class="fl-star" aria-label="' + L('Record', 'Record') + '">★</i>' : '') + '</button>' : '<span class="fl-n' + (s.warm ? ' w' : '') + '" style="display:flex;align-items:center;justify-content:center;min-height:36px;position:relative">' + lab + (s.done && s.lpr ? '<i class="fl-star" aria-label="' + L('Record', 'Record') + '">★</i>' : '') + '</span>';
     var prev = lx ? fmtS(e.name, lx.w, lx.r) : '—';
     var prevBtn = open && !s.done && lx ? '<button class="fl-prev fl-use" data-a="uselast" data-j="' + j + '" aria-label="' + L('Reprendre ', 'Reuse ') + prev + '">' + prev + '</button>' : '<span class="fl-prev">' + prev + '</span>';
     if(ej === j){
@@ -7947,6 +7962,8 @@ validate = function(){
   ui.fxv = s && !s.redo ? {pr:pr, t:Date.now()} : null;
   fxBaseValidate();
   if(s && !s.done) ui.fxv = null;
+  /* 02.12.2026 : record en direct, une ★ reste sur la série tant qu'elle est validée */
+  if(s && !s.warm){ if(s.done && pr) s.lpr = 1; else delete s.lpr; save(); render(); }
 };
 function fxAfterValidate(){
   var v = ui.fxv; if(!v || Date.now() - v.t > 1500) return; ui.fxv = null;
