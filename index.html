@@ -3048,6 +3048,7 @@ var CHANGELOG = [
     {t:'Données', items:['Courbes de progression et mini-graphiques tracés de gauche à droite.','Séries par muscle : la silhouette se colore et les barres se remplissent.','Chiffres des stats qui montent : en douceur en Édito, en défilement façon scanner en HUD, à la manière d\'un tableau mécanique en Club 78.']},
     {t:'Séance', items:['Ouvrir un exercice : la carte se soulève un instant et les séries arrivent l\'une après l\'autre.']},
     {t:'Timer libre', items:['En séance, bouton « ⏱ Timer » en haut à côté du chrono : choisis 0:30, 1:00, 1:30, 2:00, 3:00 ou 5:00, le compte à rebours se lance sans cocher de série.','Écran épuré : l\'anneau habituel du repos, Réduire et Arrêter en haut, −15 / +15 en dessous, et les durées en bas pour relancer d\'un tap.','Réduit, il passe dans le bandeau du haut comme le repos (« TIMER 1:28 »). La dernière durée choisie est retenue.','Le timer libre garde la main : cocher une série pendant qu\'il tourne ne lance pas le repos de la série.']},
+    {t:'Profil', items:['La pastille sur l\'onglet Profil ne s\'affiche plus pour une nouveauté à lire : elle signale seulement une sauvegarde à faire (aucune, ou la dernière date de plus de 30 jours). Les nouveautés restent en haut des réglages.','« Revoir l\'accueil » est rangé avec les outils de test, masqués par défaut.']},
     {t:'En séance', items:['« Démarrer » ouvre directement la séance en liste, premier exercice ouvert : plus d\'écran intermédiaire avec le bouton « C\'est parti » ni la mention « Première fois sur cet exercice » répétée sur chaque carte.','Record en direct : une ★ se pose sur le numéro de la série dès que tu la coches, et y reste.','Sur les exercices à la barre, le clavier affiche les disques à mettre de chaque côté ; un appui long sur la case de charge les affiche aussi.']},
     {t:'Journal', items:['Objectif du mois purement factuel : le compteur et la barre restent, la phrase sur le rythme, le repère « où tu devrais en être » et la case « Manquée » sont retirés.','Tes séances sont regroupées par semaine, avec en tête le nombre de séances et le volume de la semaine.']},
     {t:'Bibliothèque de programmes', items:['Trois filtres au-dessus de la bibliothèque : jours par semaine (2, 3, 4, 5-6), lieu (salle ou maison) et niveau. « Effacer les filtres » remet tout.','Chaque programme affiche sa durée moyenne par séance, par exemple « Durée : 55 min par séance ».']},
@@ -4673,7 +4674,7 @@ function m3gFold(key, title, val, body){
 }
 function vSet(){
   var en = isEN(), cur = m3Theme(), h = restBar(), sk = m3Skin(), dk = m3Dark();
-  h += '<header class="m3-page-head"><span class="m3-eyebrow">' + L('PROFIL', 'PROFILE') + '</span><h1>' + L('Tes', 'Your') + '<br><em>' + L('réglages.', 'settings.') + '</em></h1></header>';
+  h += '<header class="m3-page-head"><span class="m3-eyebrow" data-a="devtap">' + L('PROFIL', 'PROFILE') + '</span><h1>' + L('Tes', 'Your') + '<br><em>' + L('réglages.', 'settings.') + '</em></h1></header>';
   /* la pastille du Profil (barre du bas) se retrouve ici, sur la ligne Nouveautés, remontée en haut tant qu'elle n'est pas lue */
   var nw = unreadLog();
   if(nw) h += m3NewsRow(true);
@@ -4731,7 +4732,7 @@ function vSet(){
   h += '<section class="m3s-sec m3g"><div class="m3s-lbl">' + L('AIDE', 'HELP') + '</div><div class="m3g-card">';
   if(!nw) h += '<button class="m3s-row" data-a="news"><span>' + L('Nouveautés', 'What\'s new') + '<small>' + L('Version ', 'Version ') + CHANGELOG[0].v + ' · ' + esc(clOf(CHANGELOG[0]).t) + '</small></span><b>›</b></button>';
   h += '<button class="m3s-row" data-a="tourgo"><span>' + L('Revoir le tutoriel', 'Replay the tour') + '<small>' + L('Le tour guidé de l\'appli, écran par écran', 'A guided tour of the app, screen by screen') + '</small></span><b>›</b></button>';
-  h += '<button class="m3s-row" data-a="onbreplay"><span>' + L('Revoir l\'accueil', 'Replay the welcome') + '<small>' + L('Le parcours du premier lancement, en mode test', 'The first-launch flow, in test mode') + '</small></span><b>›</b></button>';
+  if(S.settings.dev) h += '<button class="m3s-row" data-a="onbreplay"><span>' + L('Revoir l\'accueil', 'Replay the welcome') + '<small>' + L('Le parcours du premier lancement, en mode test', 'The first-launch flow, in test mode') + '</small></span><b>›</b></button>';
   h += '</div></section>';
 
   /* ---------- tout en bas, à l'écart ---------- */
@@ -6275,11 +6276,15 @@ var M4_ICONS = {
   hist:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 9.5h16M8.5 3v4M15.5 3v4"/><path d="m9 14.5 2 2 4-4"/></svg>',
   set:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5c1.2-3.8 4.1-5.5 7.5-5.5s6.3 1.7 7.5 5.5"/></svg>'
 };
+/* 02.12.2026 : la pastille de l'onglet Profil est réservée à la sauvegarde en retard (aucune, ou plus de 30 jours) */
+function bkOverdue(){ var n = dnReal().length, last = S.settings.lastExport; return n > 0 && (!last || (Date.now() - last) / DAYMS >= 30); }
+/* outils de test (Revoir l'accueil) : 7 touchers sur « PROFIL » en haut des réglages */
+(function(){ var n = 0, t = 0; document.addEventListener('click', function(ev){ var el = ev.target.closest && ev.target.closest('[data-a="devtap"]'); if(!el) return; var now = Date.now(); n = now - t < 600 ? n + 1 : 1; t = now; if(n >= 7){ n = 0; S.settings.dev = !S.settings.dev; save(); render(); toast(S.settings.dev ? 'Outils de test affichés' : 'Outils de test masqués'); } }, true); })();
 function nav(on){
   var tabs = [['home', L('Aujourd\'hui', 'Today')], ['prog', L('Programme', 'Program')], ['hist', L('Journal', 'Log')], ['set', L('Profil', 'Profile')]];
   return '<nav class="nav m4-nav" aria-label="Navigation">' + tabs.map(function(t){
-    var badge = t[0] === 'set' && unreadLog();
-    return '<button class="' + (on === t[0] ? 'on' : '') + '" data-a="scr" data-s="' + t[0] + '" aria-label="' + t[1] + (badge ? L(', nouveauté à lire', ', something new to read') : '') + '"' + (on === t[0] ? ' aria-current="page"' : '') + '>' + M4_ICONS[t[0]] + (badge ? '<span class="badge" aria-hidden="true">1</span>' : '') + '</button>';
+    var badge = t[0] === 'set' && bkOverdue();
+    return '<button class="' + (on === t[0] ? 'on' : '') + '" data-a="scr" data-s="' + t[0] + '" aria-label="' + t[1] + (badge ? L(', sauvegarde à faire', ', backup due') : '') + '"' + (on === t[0] ? ' aria-current="page"' : '') + '>' + M4_ICONS[t[0]] + (badge ? '<span class="badge" aria-hidden="true">1</span>' : '') + '</button>';
   }).join('') + '</nav>';
 }
 
