@@ -1782,6 +1782,166 @@ html:not(.fx-off) .fl-ex.fx-opening :is(.fl-note,.fl-alts,.fl-cols,.fl-row,.fl-s
 html.fx-off .fx-pop,html.fx-off .fx-pop i,html.fx-off .fx-pr,html.fx-off .fx-draw *,html.fx-off .fx-draw,html.fx-off .dn.fx-done *,html.fx-off #app.fx-in *,html.fx-off #app.fx-in>*,html.fx-off .fxa-end,html.fx-off .fl-rband,html.fx-off #t-big{animation:none!important}
 html.fx-off .fx-flash,html.fx-off .fx-scan{display:none}
 </style>
+<style id="jv-v122">
+.jv-seg{margin:0 0 18px}
+.jv-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid var(--m3-line)}
+.jv-row b{font-size:15px}
+.jv-row span{display:flex;gap:12px;font-size:14px;font-variant-numeric:tabular-nums;color:var(--m3-muted)}
+.jv-row i{font-style:normal}
+.jv-row span i:first-child{color:var(--m3-ink);font-weight:700}
+.jv-bars{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:140px;padding-top:8px}
+.jv-bar{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+.jv-bar span{display:block;width:100%;min-height:2px;border-radius:4px 4px 2px 2px;background:color-mix(in srgb,var(--m3-accent) 45%,transparent)}
+.jv-bar.now span{background:var(--m3-accent)}
+.jv-bar small{font-size:12px;color:var(--m3-muted);height:14px;font-variant-numeric:tabular-nums}
+.jv-cap{margin-top:10px}
+.jv-ex{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;min-height:56px;padding:10px 0;border:0;border-bottom:1px solid var(--m3-line);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.jv-ex span{display:flex;flex-direction:column;gap:2px}
+.jv-ex small{font-size:13px;color:var(--m3-muted)}
+.jv-val{align-items:flex-end;text-align:right;font-variant-numeric:tabular-nums}
+.jv-val small.up{color:var(--m3-accent);font-weight:700}
+.m3c-sumh{margin:14px 0 -4px;font-size:13px;font-weight:700;color:var(--m3-muted);text-align:center}
+.jv-none{margin:4px 0 0}
+html.hud body .jv-bar span{background:color-mix(in srgb,var(--h-fill) 40%,transparent);border-radius:0}
+html.hud body .jv-bar.now span{background:var(--h-fill)}
+html.hud body .jv-val small.up{color:var(--h-fill)}
+html.club body .jv-bar span{background:var(--c-tan);border-radius:3px 3px 0 0}
+html.club body .jv-bar.now span{background:var(--c-or)}
+html.club body .jv-val small.up{color:var(--c-rust)}
+</style>
+<style id="lbl-v122">
+/* 03.12.2026 : libellés lisibles. Plus aucun libellé en petites capitales sous 12 px, espacement réduit à 0,04 em. */
+html body #tour .tr-k,
+html body .bm-hd,
+html body .ed7-hd span,
+html body .ed7-lbl,
+html body .fl-cols,
+html body .fl-kb-pm small,
+html body .fl-tgt,
+html body .fx-fix-row small,
+html body .fx-fix>span,
+html body .fx-prev>span,
+html body .fx-rest-done .fx-pr,
+html body .fx-rest-next span,
+html body .fx-val span,
+html body .lbl,
+html body .lib-frow>span,
+html body .m3-band-l,
+html body .m3-eyebrow,
+html body .m3-hweek b,
+html body .m3-input label,
+html body .m3-kicker,
+html body .m3-last em,
+html body .m3-last>span,
+html body .m3-next-ex span,
+html body .m3-pin-l,
+html body .m3-restall span,
+html body .m3-section-head,
+html body .m3-stats-strip small,
+html body .m3-wkb-l small,
+html body .m3-work-head,
+html body .m3-ws-h,
+html body .m3-ws-sizes b,
+html body .m3-ws-tier b,
+html body .m3c-prog-top span,
+html body .m3c-sum small,
+html body .m3f-kpi small,
+html body .m3f-stats small,
+html body .m3he-f small,
+html body .m3he-lbl small,
+html body .m3p-day,
+html body .m3s-badge,
+html body .m4-ex-head em,
+html body .m4-ex-head i,
+html body .m4-link,
+html body .m4-pkt small,
+html body .m4-set-h,
+html body .m4-ss,
+html body .m6-card small,
+html body .m6-group,
+html body .onb-reco-top,
+html body .onb-reco-top em,
+html body .onb-test,
+html body .onb-week span,
+html body .yr-card small,
+html body .yr-entry small,
+html body .yr-head span,
+html body .m3-band-bot>button,
+html body .m3-pin .m3-pin-skip,
+html body button.ed7-link.ss,
+html body button.fx-rest-done em{font-size:12px!important;letter-spacing:.04em!important}
+html body .fl-cols,html.club body .fl-cols,html.hud body .fl-cols{font-size:13px!important;letter-spacing:0!important;font-weight:700!important;text-transform:none!important}
+html body .fx-rest-next span{text-transform:none!important;font-size:13px!important;letter-spacing:0!important}
+</style>
+<style id="rest-v122">
+.fl-gap{display:block;width:100%;height:6px;margin:0;padding:0;border:0;background:none;position:relative;cursor:pointer}
+.fl-gap::after{content:"";position:absolute;left:0;right:0;top:-6px;bottom:-6px}
+html body .fl-ex button.fl-gap{display:block!important;width:100%!important;height:6px!important;min-height:6px!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important}
+html body .fl-ex button.fl-gap:active{background:color-mix(in srgb,var(--m3-accent) 18%,transparent)!important}
+.fl-rall-btn{display:block;width:100%;min-height:36px;margin:2px 0 2px;padding:0 8px;border:0;background:none;color:var(--m3-muted);font:inherit;font-size:13px;font-weight:700;text-align:left;cursor:pointer}
+html body .fl-ex button.fl-rall-btn{border:0!important;background:none!important;min-height:36px!important;padding:0 8px!important;color:var(--m3-muted)!important;border-radius:0!important;text-align:left!important;font-size:13px!important}
+.fl-rall{flex-wrap:wrap}
+.bm-sub{display:block;margin:2px 0 6px;font-size:13px;color:var(--m3-muted)}
+.fl-rall-l{width:100%;text-align:center;font-size:13px;font-weight:700;color:var(--m3-muted)}
+html.hud body .fl-ex button.fl-rall-btn{color:var(--h-fill)!important;opacity:.8}
+html.club body .fl-ex button.fl-rall-btn{color:var(--c-brown)!important}
+</style>
+<style id="clock-v122">
+.fl-top2{position:sticky;top:0;z-index:25;display:flex!important;align-items:center;gap:8px;margin:0 -12px;padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 8px!important;background:var(--m3-bg)}
+html body .fl-top2 .fl-back{flex:none;width:44px!important;height:48px!important;min-height:48px!important;padding:0!important;border-radius:14px!important;border:1px solid var(--m3-line)!important;background:var(--m3-card)!important;color:var(--m3-ink)!important;font-size:18px!important;font-weight:800!important}
+.fl-band{position:relative;flex:1;min-width:0;height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-radius:14px;overflow:hidden;background:var(--m3-ink);color:var(--m3-card);font:inherit;text-align:left;box-sizing:border-box}
+html body .fl-top2 button.fl-band{height:48px!important;min-height:48px!important;padding:0 14px!important;border:0!important;border-radius:14px!important;background:var(--m3-ink)!important;color:var(--m3-card)!important;cursor:pointer}
+.fl-band-f{position:absolute;left:0;top:0;bottom:0;background:var(--m3-accent);transition:width .25s linear}
+.fl-band-l,.fl-band-r{position:relative;display:flex;flex-direction:column;line-height:1.1}
+.fl-band-r{align-items:flex-end}
+.fl-band small{font-size:12px;font-weight:700;opacity:.85;color:inherit!important}
+html body .fl-band b{color:inherit!important;opacity:1!important}
+.fl-band-l b{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+.fl-band-r b{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+html body .fl-top2 button.fl-band.over{background:var(--m3-accent)!important}
+html body .fl-top2 .fl-tbtn2{flex:none;width:60px!important;height:48px!important;min-height:48px!important;padding:0!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:1px;border-radius:14px!important;border:1px solid var(--m3-line)!important;background:var(--m3-card)!important;color:var(--m3-ink)!important}
+.fl-tbtn2 i{font-style:normal;font-size:17px;line-height:1}
+.fl-tbtn2 span{font-size:12px;font-weight:800}
+html.hud body .fl-top2{background:transparent;backdrop-filter:blur(6px)}
+html.hud body .fl-band,html.hud body .fl-top2 button.fl-band{background:#0B0F08!important;color:var(--h-fill)!important;border:1px solid var(--h-fill)!important;border-radius:var(--h-r,8px)!important}
+html.hud body .fl-band-f{background:var(--h-soft)}
+html.hud body .fl-top2 button.fl-band.over{background:var(--h-fill)!important;color:var(--h-on)!important}
+html.hud body .fl-top2 .fl-back,html.hud body .fl-top2 .fl-tbtn2{background:transparent!important;border-color:var(--h-fill)!important;color:var(--h-fill)!important;border-radius:var(--h-r,8px)!important}
+html.club body .fl-band,html.club body .fl-top2 button.fl-band{background:var(--c-brown)!important;color:var(--c-cream)!important}
+html.club body .fl-band-f{background:var(--c-or)}
+html.club body .fl-top2 button.fl-band.over{background:var(--c-rust)!important}
+html.club body .fl-top2{background:var(--c-cream)}
+html.club body .fl-top2 .fl-back,html.club body .fl-top2 .fl-tbtn2{border:2px solid var(--c-brown)!important;background:var(--c-cream)!important;color:var(--c-brown)!important}
+</style>
+<style id="tip-v122">
+#m3tip{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:40;display:flex;align-items:flex-start;gap:8px;max-width:520px;margin:0 auto;padding:12px 8px 12px 16px;border-radius:16px;background:var(--m3-card,#FFFDF9);color:var(--m3-ink,#173127);border:1px solid var(--m3-line,#DDE2DB);box-shadow:0 8px 28px rgba(0,0,0,.14);font-size:14px;line-height:1.4}
+#m3tip.tip-nav{bottom:calc(env(safe-area-inset-bottom,0px) + 96px)}
+#m3tip[hidden]{display:none}
+#m3tip p{margin:0;flex:1}
+#m3tip b{color:var(--m3-accent,#1E654A);margin-right:4px}
+#m3tip button{flex:none;width:44px;height:44px;margin:-10px -2px -10px 0;border:0;background:none;color:inherit;font-size:22px;line-height:1;cursor:pointer}
+html.hud body #m3tip{background:#0B0F08;color:#E8F2D0;border-color:var(--h-fill);border-radius:var(--h-r,8px)}
+html.hud body #m3tip b{color:var(--h-fill)}
+html.club body #m3tip{background:var(--c-cream);color:var(--c-brown);border:3px solid var(--c-brown);box-shadow:none}
+html.club body #m3tip b{color:var(--c-rust)}
+html body #m3tip{display:flex!important;position:fixed!important;left:12px!important;right:12px!important;width:auto!important;top:auto!important;grid-template-columns:none!important}
+html body #m3tip[hidden]{display:none!important}
+html body #m3tip p{flex:1 1 auto!important;min-width:0!important;width:auto!important;font-size:14px!important;line-height:1.4!important}
+html body #m3tip button{position:static!important;display:flex!important;align-items:center;justify-content:center;width:44px!important;height:44px!important;min-height:44px!important;padding:0!important;font-size:22px!important;border:0!important;background:none!important;color:inherit!important}
+</style>
+<style id="a11y-v122">
+/* 03.12.2026 : taille du texte « Grand » en séance */
+html.big-txt .fl-wrap{zoom:1.14}
+/* 03.12.2026 : le réglage « Réduire les animations » du téléphone coupe toutes les animations */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* 03.12.2026 : zones de toucher d'au moins 44 px sur les cases de saisie et les boutons de série */
+.fl-cell{min-height:44px!important}
+.fl-ck,.fl-n{position:relative}
+.fl-ck::after,.fl-n::after{content:"";position:absolute;inset:-6px}
+.fl-prev.fl-use,.fl-mid{min-height:44px!important}
+input.field,select.field,.m3s-seg button{min-height:44px}
+</style>
+
 <script>
 (function(){
 'use strict';
@@ -2228,6 +2388,7 @@ function validate(){
   /* 02.12.2026 : un timer libre en cours garde la main, cocher une série ne le remplace pas */
   var fri = restInfo(), keepFree = fri && fri.r.free && !fri.over ? fri.r : null, keepMin = ui.restMin;
   closeRest();
+  flCarry(ex, j);
   s.done = true; s.doneAt = Date.now();
   var from = S.active.idx, lastOfEx = selIndex(ex) == null, n = S.active.exercises.length;
   var restSec = s.rest || (s.warm ? 60 : ex.rest);
@@ -2243,6 +2404,23 @@ function validate(){
   ui.fixLast = false;
   unlockAudio(); save(); render();
   /* the sergeant comments on roughly one set in three, so it stays a surprise */
+}
+/* 03.12.2026 : séance « zéro saisie ». À la validation d'une série de travail, la charge descend sur les séries
+   suivantes pas encore touchées : sans historique elles reprennent la même charge, avec historique elles suivent
+   l'écart (on a monté de 2,5 kg → elles aussi), et la règle « top set puis −10 % » est appliquée pour de vrai. */
+function flCarry(ex, j){
+  var s = ex && ex.sets[j]; if(!s || s.warm || s.w == null || exType(ex.name) !== 'w') return;
+  var top = !!ex.cue && (ex.cue === TOP || /10\s?%/.test(ex.cue));
+  var delta = s.sw != null ? s.w - s.sw : null, prev = s.w;
+  for(var k = j + 1; k < ex.sets.length; k++){
+    var t = ex.sets[k]; if(t.warm) continue;
+    if(t.done || t.w != null){ prev = t.w != null ? t.w : prev; continue; }
+    if(top && (t.sw == null || delta)) t.sw = Math.max(0, roundInc(prev * 0.9, ex.name));
+    else if(t.sw == null) t.sw = prev;
+    else if(delta) t.sw = Math.max(0, snapU(t.sw + delta, ex.name));
+    if(t.sr == null) t.sr = t.lo;
+    prev = t.sw;
+  }
 }
 function closeRest(){
   var r = S.active && S.active.rest; if(!r) return;
@@ -3140,6 +3318,13 @@ function showShare(){
    anything added then removed the same day is left out. Hidden extras (double tap on a coloris,
    the shape button) stay out on purpose: they are meant to be found. */
 var CHANGELOG = [
+  {v:'1.21', d:'03.12.26', t:'Une série, un geste',
+   summary:['Une seule horloge en haut de la séance, et des séries pré-remplies : la charge que tu valides descend sur les séries suivantes, et la règle « top set puis −10 % » est appliquée pour de vrai. Un tap sur le rond suffit.','Le repos de l\'exercice est annoncé une seule fois, le Journal se range en trois vues (Calendrier, Progrès, Records) et la carte des muscles passe à six groupes.'],
+   sections:[
+    {t:'En séance', items:['Une seule horloge en haut : un bandeau qui affiche ton repos (il se vide) ou le temps de séance, avec le bouton ⏱ Timer juste à côté. Un tap sur le bandeau ouvre le repos en grand.','Séries pré-remplies : sans historique, la série suivante reprend la charge que tu viens de valider ; avec historique, elle suit ton écart (+2,5 kg sur la série 1 → +2,5 kg sur les suivantes).','Règle « top set puis −10 % » appliquée automatiquement, arrondie à ton palier.','Repos annoncé une fois sous l\'exercice (« ⏱ Repos 2\'30\" entre les séries ») : un tap pour le changer pour tout l\'exercice. Entre deux séries, plus de séparateur, sauf si ce repos-là est différent. Touche l\'espace entre deux séries pour changer ce repos seul.','« + Ajouter une note » n\'apparaît plus sur chaque exercice : la note s\'affiche si elle existe, sinon menu ⋯ › Ajouter une note.','Libellés plus lisibles : « Série · Avant · kg · Reps », « Ensuite · série 2 sur 3 » avec la charge.']},
+    {t:'Journal', items:['Trois vues : Calendrier (le mois, ses séances, la carte des muscles), Progrès (tes totaux sur 30 jours, l\'année et depuis le début, ton volume par semaine sur 12 semaines, le 1RM estimé de chaque exercice) et Records.','Chaque total dit sa période.','Carte des muscles en six groupes : Pectoraux, Dos, Épaules, Bras, Abdos, Jambes. Touche un groupe pour voir le détail (biceps, triceps…) et ses exercices.']},
+    {t:'Partout', items:['Les astuces s\'affichent en bas, une à la fois, une seule par séance, et disparaissent quand tu changes d\'écran.','Profil › En séance : taille du texte Normal ou Grand.','Le réglage « Réduire les animations » du téléphone est respecté partout.','Plus aucun libellé sous 12 px, et des zones de toucher d\'au moins 44 px sur les cases de séance.']}
+   ]},
   {v:'1.20', d:'02.12.26', t:'Plus claire, plus légère',
    summary:['L\'accueil va droit à ta séance du jour, avec la bande « Cette semaine » ; la séance s\'ouvre directement en liste, une ★ marque tes records en direct et le clavier affiche les disques.','Kilos ou livres au choix, Journal purement factuel et groupé par semaine, éditeur de séance refait, bibliothèque filtrable, tutoriel court et tutoriel complet. L\'appli est aussi plus légère et plus vivante.'],
    sections:[
@@ -3589,7 +3774,7 @@ function vFiche(name){
   if(cueEx && cueEx.cue) h += '<p class="m3f-cue">' + esc(trText(cueEx.cue)) + '</p>';
   h += '<section class="m3f-sec"><div class="m3s-lbl">' + L('PROGRESSION', 'PROGRESS') + '</div>' + m3fChart(past, name) + '</section>';
   var xt = exType(name);
-  h += '<section class="m3f-stats"><div><small>' + (xt === 'w' ? L('1RM EST.', 'EST. 1RM') : xt === 'time' ? L('DURÉE MAX', 'TOP TIME') : L('REPS MAX', 'TOP REPS')) + '</small><b>' + (xt === 'w' ? (b.e ? Math.round(toU(b.e)) : '—') : (b.r != null ? b.r + (xt === 'time' ? ' s' : '') : '—')) + '</b></div><div><small>' + L('MEILLEURE SÉRIE', 'BEST SET') + '</small><b>' + (b.w != null ? fmtS(name, b.w, b.r) : '—') + '</b></div><div><small>' + (xt === 'w' ? L('VOLUME MAX', 'TOP VOLUME') : L('SÉANCES', 'SESSIONS')) + '</small><b>' + (xt === 'w' ? (vmax ? fmtT(vmax) : '—') : past.length) + '</b></div></section>';
+  h += '<section class="m3f-stats"><div><small>' + (xt === 'w' ? L('1RM estimé', 'Est. 1RM') : xt === 'time' ? L('DURÉE MAX', 'TOP TIME') : L('REPS MAX', 'TOP REPS')) + '</small><b>' + (xt === 'w' ? (b.e ? Math.round(toU(b.e)) : '—') : (b.r != null ? b.r + (xt === 'time' ? ' s' : '') : '—')) + '</b></div><div><small>' + L('MEILLEURE SÉRIE', 'BEST SET') + '</small><b>' + (b.w != null ? fmtS(name, b.w, b.r) : '—') + '</b></div><div><small>' + (xt === 'w' ? L('VOLUME MAX', 'TOP VOLUME') : L('SÉANCES', 'SESSIONS')) + '</small><b>' + (xt === 'w' ? (vmax ? fmtT(vmax) : '—') : past.length) + '</b></div></section>';
   h += '<section class="m3f-sec"><div class="m3s-lbl">' + L('DERNIÈRES SÉANCES', 'RECENT SESSIONS') + '</div>' + (past.length ? '<div class="m3f-list">' + past.slice(0, 6).map(function(p){ return '<div><span>' + fmtDate(p.date) + '</span><b>' + p.sets.map(function(x){ return fmtS(name, x.w, x.r); }).join(' · ') + '</b></div>'; }).join('') + '</div>' : '<p class="m3s-note">' + L('Pas encore d\'historique sur cet exercice.', 'No history on this exercise yet.') + '</p>') + '</section>';
   h += m3fSettings(name);
   var orph = orphanNames(name);
@@ -4492,6 +4677,8 @@ document.addEventListener('click', function(ev){
     case 'inc': S.settings[isLb() ? 'incLb' : 'inc'] = parseFloat(el.getAttribute('data-v')); save(); break;
     case 'unit': S.settings.unit = el.getAttribute('data-v') === 'lb' ? 'lb' : 'kg'; save(); toast(isLb() ? L('Charges affichées en livres (lb)', 'Weights shown in pounds (lb)') : L('Charges affichées en kilos (kg)', 'Weights shown in kilograms (kg)')); break;
     case 'nodrop': S.settings.noDrop = !S.settings.noDrop; save(); break;
+    case 'histv': ui.histV = el.getAttribute('data-v'); window.scrollTo(0, 0); break;
+    case 'txtsz': S.settings.bigTxt = el.getAttribute('data-v') === 'big'; save(); break;
     case 'incdb': S.settings[isLb() ? 'incDbLb' : 'incDb'] = parseFloat(el.getAttribute('data-v')); save(); break;
     case 'bknow': m3Backup(); return;
     case 'bklater': ui.bkLater = true; break;
@@ -4706,23 +4893,66 @@ function vEx(){
 }
 
 function vHist(){
+  /* 03.12.2026 : le Journal se découpe en trois vues (Calendrier, Progrès, Records) au lieu d'un seul long défilement.
+     Chaque total dit sur quelle période il porte. */
+  var v = ui.histV === 'prog' || ui.histV === 'rec' ? ui.histV : 'cal';
   var h=restBar()+'<header class="m3-page-head"><span class="m3-eyebrow">'+L('JOURNAL','LOG')+'</span><h1>'+L('Ce que tu as','What you have')+'<br><em>'+L('accompli.','achieved.')+'</em></h1></header>';
+  h+='<div class="m3s-seg jv-seg" role="tablist" aria-label="'+L('Vue du journal','Log view')+'">'+[['cal',L('Calendrier','Calendar')],['prog',L('Progrès','Progress')],['rec',L('Records','Records')]].map(function(o){ var on=v===o[0]; return '<button role="tab" data-a="histv" data-v="'+o[0]+'" class="'+(on?'on':'')+'" aria-selected="'+on+'">'+o[1]+'</button>'; }).join('')+'</div>';
+  if(v==='rec'){
+    if(!S.history.length) return h+'<div class="m3-empty">'+L('Tes records apparaîtront ici après ta première séance.','Your records will show here after your first session.')+'</div>'+nav('hist');
+    return h+m3RecSection()+nav('hist');
+  }
+  if(v==='prog') return h+jvProg()+nav('hist');
   h+=yrEntry();
   h+=m3jCal();
   h+=m3Body(); /* 18.11.2026 : carte du corps du mois affiché */
   h+='<button class="m3-addpast-btn" data-a="addpast">'+L('+ Ajouter une séance oubliée','+ Add a missed session')+'</button>';
   if(!S.history.length) return h+'<div class="m3-empty">'+L('Aucune séance pour le moment. Termine ta première séance et ton journal commencera ici.','No sessions yet. Finish your first session and your log will start here.')+'</div>'+nav('hist');
-  var names={}; S.history.forEach(function(s){s.exercises.forEach(function(e){names[e.name]=1;});});
-  h+='<section class="m3-stats-strip"><div><b>'+S.history.length+'</b><small>'+L('SÉANCES','SESSIONS')+'</small></div><div><b>'+fmtT(S.history.reduce(function(a,x){return a+sessVol(x);},0))+'</b><small>VOLUME</small></div><div><b>'+S.history.reduce(function(a,x){return a+(x.prs||[]).length;},0)+'</b><small>RECORDS</small></div></section>';
-  h+='<section class="m3-block"><div class="m3-section-head"><span>'+L('TES SÉANCES','YOUR SESSIONS')+'</span></div>';
-  /* 02.12.2026 : séances regroupées par semaine, total en tête */
-  var hwk={}; S.history.forEach(function(s){var k=weekStartOf(s.date); hwk[k]=hwk[k]||{n:0,v:0}; hwk[k].n++; hwk[k].v+=sessVol(s);});
+  /* séances du mois affiché, regroupées par semaine */
+  var off = ui.calOff || 0, now = new Date(), b0 = new Date(now.getFullYear(), now.getMonth() + off, 1), m0 = b0.getTime(), m1 = new Date(b0.getFullYear(), b0.getMonth() + 1, 1).getTime();
+  var MN = L(['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'], ['January','February','March','April','May','June','July','August','September','October','November','December'])[b0.getMonth()];
+  var list = S.history.filter(function(x){ return x.date >= m0 && x.date < m1; });
+  h+='<section class="m3-block"><div class="m3-section-head"><span>'+L('SÉANCES DE ','SESSIONS IN ')+MN.toUpperCase()+'</span></div>';
+  if(!list.length) h+='<p class="m3s-note jv-none">'+L('Aucune séance en '+MN+'.','No sessions in '+MN+'.')+'</p>';
+  var hwk={}; list.forEach(function(s){var k=weekStartOf(s.date); hwk[k]=hwk[k]||{n:0,v:0}; hwk[k].n++; hwk[k].v+=sessVol(s);});
   var hcur=null;
-  S.history.slice().reverse().forEach(function(s){var wk0=weekStartOf(s.date); if(wk0!==hcur){hcur=wk0; h+='<div class="m3-hweek"><b>'+L('Semaine du ','Week of ')+fmtDate(wk0)+'</b><span>'+plural(hwk[wk0].n,L('séance','session'))+' · '+fmtT(hwk[wk0].v)+'</span></div>';}
+  list.slice().reverse().forEach(function(s){var wk0=weekStartOf(s.date); if(wk0!==hcur){hcur=wk0; h+='<div class="m3-hweek"><b>'+L('Semaine du ','Week of ')+fmtDate(wk0)+'</b><span>'+plural(hwk[wk0].n,L('séance','session'))+' · '+fmtT(hwk[wk0].v)+'</span></div>';}
     var open=ui.openHist===s.id; h+='<div class="m3-history-card"><button data-a="hist" data-id="'+esc(s.id)+'"><span><b>'+esc(trText(s.name))+'</b><small>'+progPrefix(s)+fmtDate(s.date)+' · '+mmss(s.dur)+'</small></span><strong>'+fmtT(sessVol(s))+'</strong></button>';
     if(open){s.exercises.forEach(function(e){h+='<div class="m3-history-ex"><span>'+esc(exDisp(e.name))+'</span><b>'+e.sets.filter(function(x){return !x.warm;}).map(function(x){return fmtS(e.name,x.w,x.r);}).join(' · ')+'</b></div>';}); h+=shBtn(s.id)+aiCopyBtn(s.id);}
     h+='</div>';});
-  h+='</section>'+m3RecSection(); return h+nav('hist');
+  h+='</section>'; return h+nav('hist');
+}
+/* 03.12.2026 : vue Progrès du Journal : totaux datés, volume par semaine, progression par exercice (factuel) */
+function jvTot(list){ var n = list.length, v = 0, p = 0, sec = 0; list.forEach(function(x){ v += sessVol(x); p += (x.prs || []).length; sec += x.dur || 0; }); return {n:n, v:v, p:p, hrs:sec / 3600}; }
+function jvProg(){
+  var hist = S.history;
+  if(!hist.length) return '<div class="m3-empty">'+L('Tes progrès apparaîtront ici après ta première séance.','Your progress will show here after your first session.')+'</div>';
+  var now = new Date(), y0 = new Date(now.getFullYear(), 0, 1).getTime(), m30 = Date.now() - 30 * 864e5;
+  var rows = [[L('30 derniers jours','Last 30 days'), hist.filter(function(x){ return x.date >= m30; })], [L('En ','In ')+now.getFullYear(), hist.filter(function(x){ return x.date >= y0; })], [L('Depuis le début','All time'), hist]];
+  var h = '<section class="m3-block jv-tot"><div class="m3-section-head"><span>'+L('TES TOTAUX','YOUR TOTALS')+'</span></div>';
+  rows.forEach(function(r){ var t = jvTot(r[1]); h += '<div class="jv-row"><b>'+r[0]+'</b><span><i>'+plural(t.n, L('séance','session'))+'</i><i>'+fmtT(t.v)+'</i><i>'+plural(t.p, 'record')+'</i></span></div>'; });
+  h += '</section>';
+  /* volume par semaine sur 12 semaines */
+  var w0 = weekStartOf(Date.now()), wk = [];
+  for(var i = 11; i >= 0; i--){ var a = w0 - i * 7 * 864e5; wk.push({t:a, v:0, n:0}); }
+  hist.forEach(function(x){ var k = weekStartOf(x.date); for(var i = 0; i < wk.length; i++) if(Math.abs(wk[i].t - k) < 36e5 * 3){ wk[i].v += sessVol(x); wk[i].n++; } });
+  var mx = Math.max.apply(null, wk.map(function(x){ return x.v; })) || 1;
+  h += '<section class="m3-block"><div class="m3-section-head"><span>'+L('VOLUME PAR SEMAINE · 12 SEMAINES','VOLUME PER WEEK · 12 WEEKS')+'</span></div><div class="jv-bars" role="img" aria-label="'+L('Volume soulevé par semaine sur les 12 dernières semaines','Volume lifted per week over the last 12 weeks')+'">';
+  wk.forEach(function(x, i){ var d = new Date(x.t); h += '<div class="jv-bar'+(i === wk.length - 1 ? ' now' : '')+'"><span style="height:'+Math.round(x.v / mx * 100)+'%" title="'+esc(fmtDate(x.t)+' · '+fmtT(x.v))+'"></span><small>'+(i % 3 === 2 || i === wk.length - 1 ? d.getDate() + '/' + (d.getMonth() + 1) : '')+'</small></div>'; });
+  var cw = wk[wk.length - 1];
+  h += '</div><p class="m3s-note jv-cap">'+L('Cette semaine : ','This week: ')+fmtT(cw.v)+' · '+plural(cw.n, L('séance','session'))+'</p></section>';
+  /* progression par exercice : 1RM estimé, la meilleure séance des 30 derniers jours face à celle d'il y a 3 mois */
+  var ex = {};
+  hist.forEach(function(x){ x.exercises.forEach(function(e){ if(exType(e.name) !== 'w') return; var b = 0; e.sets.forEach(function(s){ if(!s.warm) b = Math.max(b, e1rm(s.w, s.r)); }); if(!b) return; (ex[e.name] = ex[e.name] || []).push({t:x.date, b:b}); }); });
+  var t90 = Date.now() - 90 * 864e5, list = Object.keys(ex).filter(function(n){ return ex[n].length >= 2; }).map(function(n){
+    var a = ex[n].slice().sort(function(p, q){ return p.t - q.t; }), last = a[a.length - 1], old = a.filter(function(p){ return p.t <= t90; }).pop() || a[0];
+    return {n:n, last:last, d:last.b - old.b, since:old.t, c:a.length};
+  }).sort(function(p, q){ return q.last.t - p.last.t; }).slice(0, 12);
+  h += '<section class="m3-block"><div class="m3-section-head"><span>'+L('1RM ESTIMÉ PAR EXERCICE','ESTIMATED 1RM BY EXERCISE')+'</span></div>';
+  if(!list.length) h += '<p class="m3s-note">'+L('Fais un exercice au moins deux fois pour voir son évolution.','Do an exercise at least twice to see how it moves.')+'</p>';
+  list.forEach(function(r){ var dd = Math.round(r.d * 2) / 2, sign = dd > 0 ? '+' : dd < 0 ? '−' : '=';
+    h += '<button class="jv-ex" data-a="fiche" data-n="'+esc(r.n)+'"><span><b>'+esc(exDisp(r.n))+'</b><small>'+plural(r.c, L('séance','session'))+' · '+L('depuis le ','since ')+fmtDate(r.since)+'</small></span><span class="jv-val"><b>'+kg(Math.round(r.last.b))+' '+uLbl()+'</b><small class="'+(dd > 0 ? 'up' : '')+'">'+(dd ? sign + ' ' + kg(Math.abs(dd)) + ' ' + uLbl() : L('stable','steady'))+'</small></span></button>'; });
+  return h + '</section>';
 }
 
 
@@ -4843,6 +5073,7 @@ function vSet(){
   var wm = wakeMode();
   h += '<section class="m3s-sec m3g"><div class="m3s-lbl">' + L('EN SÉANCE', 'IN SESSION') + '</div><div class="m3g-card">';
   h += '<div class="m3g-it"><div class="m3g-t">' + L('Unité de charge', 'Weight unit') + '</div>' + m3gSeg('unit', uLbl(), [['kg', L('Kilos (kg)', 'Kilograms (kg)')], ['lb', L('Livres (lb)', 'Pounds (lb)')]]) + '</div>';
+  h += '<div class="m3g-it"><div class="m3g-t">' + L('Taille du texte en séance', 'Text size in session') + '</div>' + m3gSeg('txtsz', S.settings.bigTxt ? 'big' : 'std', [['std', L('Normal', 'Normal')], ['big', L('Grand', 'Large')]]) + '</div>';
   h += m3gFold('inc', L('Palier barre, machine, poulie', 'Step · barbell, machine, cable'), nf(incV) + ' ' + uLbl(), m3gSeg('inc', incV, steps));
   h += m3gFold('incdb', L('Palier haltères', 'Step · dumbbells'), nf(incDbV) + ' ' + uLbl(), m3gSeg('incdb', incDbV, steps));
   var dropOn = !S.settings.noDrop;
@@ -5293,49 +5524,54 @@ function m3wRerender(){ var p = document.querySelector('.sheet .pane'), t = p ? 
 /* 18.11.2026 : carte du corps du mois (Journal). Purement factuelle : séries de travail par groupe musculaire
    sur le mois affiché par le calendrier (ui.calOff), silhouettes face + dos, toucher un muscle → détail. */
 var BM_G = ['Pectoraux','Dos','Épaules','Biceps','Triceps','Avant-bras','Abdos','Quadriceps','Ischios & fessiers','Mollets'];
-var BM_EN = {'Pectoraux':'Chest','Dos':'Back','Épaules':'Shoulders','Biceps':'Biceps','Triceps':'Triceps','Avant-bras':'Forearms','Abdos':'Abs','Quadriceps':'Quads','Ischios & fessiers':'Hamstrings & glutes','Mollets':'Calves'};
+/* 03.12.2026 : carte des muscles simplifiée (choix « A » de Maxence) : 6 groupes. Bras = biceps + triceps + avant-bras,
+   Jambes = quadriceps + ischios & fessiers + mollets. Le détail d'un groupe garde la répartition par sous-muscle. */
+var BM_S = ['Pectoraux','Dos','Épaules','Bras','Abdos','Jambes'];
+var BM_6 = {'Biceps':'Bras','Triceps':'Bras','Avant-bras':'Bras','Quadriceps':'Jambes','Ischios & fessiers':'Jambes','Mollets':'Jambes'};
+var BM_EN = {'Pectoraux':'Chest','Dos':'Back','Épaules':'Shoulders','Biceps':'Biceps','Triceps':'Triceps','Avant-bras':'Forearms','Abdos':'Abs','Quadriceps':'Quads','Ischios & fessiers':'Hamstrings & glutes','Mollets':'Calves','Bras':'Arms','Jambes':'Legs'};
 function bmName(g){ return isEN() ? (BM_EN[g] || g) : g; }
 function m3Body(){
   var off = ui.calOff || 0, now = new Date(), b = new Date(now.getFullYear(), now.getMonth() + off, 1);
-  var m0 = b.getTime(), m1 = new Date(b.getFullYear(), b.getMonth() + 1, 1).getTime(), c = {}, ex = {}, tot = 0;
+  var m0 = b.getTime(), m1 = new Date(b.getFullYear(), b.getMonth() + 1, 1).getTime(), c = {}, ex = {}, sub = {}, tot = 0;
   /* 02.12.2026 : période au choix — semaine en cours, mois affiché, 4 dernières semaines (défaut) */
   var bp = S.settings.bmP || '4w';
   if(bp === 'w'){ m0 = weekStartOf(Date.now()); m1 = m0 + WEEKMS; }
   else if(bp === '4w'){ m1 = Date.now() + 1; m0 = m1 - 4 * WEEKMS; }
-  BM_G.forEach(function(g){ c[g] = 0; ex[g] = {}; });
+  BM_S.forEach(function(g){ c[g] = 0; ex[g] = {}; });
   S.history.forEach(function(h){ if(h.date < m0 || h.date >= m1) return; h.exercises.forEach(function(e){
-    var g = exGroup(e.name); if(c[g] == null) return;
+    var g0 = exGroup(e.name), g = BM_6[g0] || g0; if(c[g] == null) return;
     var n = e.sets.filter(function(s){ return !s.warm; }).length; if(!n) return;
-    c[g] += n; tot += n; ex[g][e.name] = (ex[g][e.name] || 0) + n;
+    c[g] += n; tot += n; ex[g][e.name] = (ex[g][e.name] || 0) + n; if(g !== g0){ sub[g] = sub[g] || {}; sub[g][g0] = (sub[g][g0] || 0) + n; }
   }); });
-  var mx = 0; BM_G.forEach(function(g){ if(c[g] > mx) mx = c[g]; });
+  var mx = 0; BM_S.forEach(function(g){ if(c[g] > mx) mx = c[g]; });
   var lv = function(g){ var v = c[g]; return !v ? 0 : Math.min(4, Math.max(1, Math.ceil(v / mx * 4))); };
-  var sel = BM_G.indexOf(ui.bmSel) >= 0 ? ui.bmSel : null;
+  var sel = BM_S.indexOf(ui.bmSel) >= 0 ? ui.bmSel : null;
   var P = function(g, tag){ return '<' + tag + ' class="bm-m bm-l' + lv(g) + (sel === g ? ' on' : '') + '" data-a="bm" data-g="' + esc(g) + '"'; };
   var arms = function(g){ return P(g, 'ellipse') + ' cx="27" cy="70" rx="7" ry="13"/>' + P(g, 'ellipse') + ' cx="93" cy="70" rx="7" ry="13"/>'; };
-  var fa = P('Avant-bras', 'ellipse') + ' cx="21" cy="98" rx="6" ry="13"/>' + P('Avant-bras', 'ellipse') + ' cx="99" cy="98" rx="6" ry="13"/>';
+  var fa = P('Bras', 'ellipse') + ' cx="21" cy="98" rx="6" ry="13"/>' + P('Bras', 'ellipse') + ' cx="99" cy="98" rx="6" ry="13"/>';
   var sh = P('Épaules', 'ellipse') + ' cx="34" cy="46" rx="10" ry="9"/>' + P('Épaules', 'ellipse') + ' cx="86" cy="46" rx="10" ry="9"/>';
-  var calf = function(y){ return P('Mollets', 'rect') + ' x="42" y="' + y + '" width="15" height="' + (200 - y) + '" rx="7"/>' + P('Mollets', 'rect') + ' x="63" y="' + y + '" width="15" height="' + (200 - y) + '" rx="7"/>'; };
+  var calf = function(y){ return P('Jambes', 'rect') + ' x="42" y="' + y + '" width="15" height="' + (200 - y) + '" rx="7"/>' + P('Jambes', 'rect') + ' x="63" y="' + y + '" width="15" height="' + (200 - y) + '" rx="7"/>'; };
   var head = '<circle class="bm-h" cx="60" cy="16" r="11"/>';
   var front = head + '<rect class="bm-h" x="55" y="27" width="10" height="9" rx="3"/>' + sh +
     P('Pectoraux', 'rect') + ' x="40" y="39" width="19" height="21" rx="6"/>' + P('Pectoraux', 'rect') + ' x="61" y="39" width="19" height="21" rx="6"/>' +
-    arms('Biceps') + fa + P('Abdos', 'rect') + ' x="47" y="63" width="26" height="38" rx="7"/>' +
-    P('Quadriceps', 'rect') + ' x="40" y="106" width="19" height="48" rx="8"/>' + P('Quadriceps', 'rect') + ' x="61" y="106" width="19" height="48" rx="8"/>' + calf(160);
+    arms('Bras') + fa + P('Abdos', 'rect') + ' x="47" y="63" width="26" height="38" rx="7"/>' +
+    P('Jambes', 'rect') + ' x="40" y="106" width="19" height="48" rx="8"/>' + P('Jambes', 'rect') + ' x="61" y="106" width="19" height="48" rx="8"/>' + calf(160);
   var back = head + P('Dos', 'path') + ' d="M44 38 Q60 22 76 38 L72 48 Q60 44 48 48 Z"/>' + sh +
     P('Dos', 'rect') + ' x="40" y="50" width="18" height="36" rx="7"/>' + P('Dos', 'rect') + ' x="62" y="50" width="18" height="36" rx="7"/>' + P('Dos', 'rect') + ' x="50" y="88" width="20" height="16" rx="5"/>' +
-    arms('Triceps') + fa +
-    P('Ischios & fessiers', 'rect') + ' x="40" y="106" width="19" height="20" rx="8"/>' + P('Ischios & fessiers', 'rect') + ' x="61" y="106" width="19" height="20" rx="8"/>' +
-    P('Ischios & fessiers', 'rect') + ' x="41" y="128" width="17" height="30" rx="7"/>' + P('Ischios & fessiers', 'rect') + ' x="62" y="128" width="17" height="30" rx="7"/>' + calf(162);
+    arms('Bras') + fa +
+    P('Jambes', 'rect') + ' x="40" y="106" width="19" height="20" rx="8"/>' + P('Jambes', 'rect') + ' x="61" y="106" width="19" height="20" rx="8"/>' +
+    P('Jambes', 'rect') + ' x="41" y="128" width="17" height="30" rx="7"/>' + P('Jambes', 'rect') + ' x="62" y="128" width="17" height="30" rx="7"/>' + calf(162);
   var h = '<section class="bm" aria-label="' + L('Séries par muscle ce mois-ci', 'Sets per muscle this month') + '"><div class="bm-hd"><span>' + L('SÉRIES PAR MUSCLE · ', 'SETS PER MUSCLE · ') + (bp === 'w' ? L('CETTE SEMAINE', 'THIS WEEK') : bp === '4w' ? L('4 SEMAINES', '4 WEEKS') : L(['JANVIER','FÉVRIER','MARS','AVRIL','MAI','JUIN','JUILLET','AOÛT','SEPTEMBRE','OCTOBRE','NOVEMBRE','DÉCEMBRE'], ['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'])[b.getMonth()]) + '</span><small>' + tot + L(' séries', ' sets') + '</small></div>' +
     m3gSeg('bmp', bp, [['w', L('Semaine', 'Week')], ['m', L('Mois', 'Month')], ['4w', L('4 semaines', '4 weeks')]]).replace('class="m3s-seg"', 'class="m3s-seg bm-per"');
   h += '<svg viewBox="0 0 270 220" class="bm-svg" role="img" aria-label="' + L('Silhouettes face et dos', 'Front and back figures') + '"><g transform="translate(10,4)">' + front + '<text x="60" y="214" text-anchor="middle">' + L('Face', 'Front') + '</text></g><g transform="translate(140,4)">' + back + '<text x="60" y="214" text-anchor="middle">' + L('Dos', 'Back') + '</text></g></svg>';
   h += '<div class="bm-lg"><span>0</span><i class="bm-l0"></i><i class="bm-l1"></i><i class="bm-l2"></i><i class="bm-l3"></i><i class="bm-l4"></i><span>' + mx + L(' séries', ' sets') + '</span></div>';
   if(sel){
     var top = Object.keys(ex[sel]).sort(function(a, z){ return ex[sel][z] - ex[sel][a]; });
-    h += '<div class="bm-in"><b>' + esc(bmName(sel)) + ' · ' + c[sel] + L(' série', ' set') + (c[sel] > 1 ? 's' : '') + '</b>' + (top.length ? '<small>' + top.map(function(n){ return esc(exDisp(n)) + ' · ' + ex[sel][n]; }).join('<br>') + '</small>' : '<small>' + L('Aucune série ce mois-ci.', 'No sets this month.') + '</small>') + '</div>';
+    var sb = sub[sel] ? Object.keys(sub[sel]).sort(function(a, z){ return sub[sel][z] - sub[sel][a]; }).map(function(k){ return esc(bmName(k)) + ' ' + sub[sel][k]; }).join(' · ') : '';
+    h += '<div class="bm-in"><b>' + esc(bmName(sel)) + ' · ' + c[sel] + L(' série', ' set') + (c[sel] > 1 ? 's' : '') + '</b>' + (sb ? '<small class="bm-sub">' + sb + '</small>' : '') + (top.length ? '<small>' + top.map(function(n){ return esc(exDisp(n)) + ' · ' + ex[sel][n]; }).join('<br>') + '</small>' : '<small>' + L('Aucune série ce mois-ci.', 'No sets this month.') + '</small>') + '</div>';
   } else {
-    var rows = BM_G.slice().sort(function(a, z){ return c[z] - c[a]; });
-    var allR = rows.length; if(!ui.bmAll) rows = rows.slice(0, 3);
+    var rows = BM_S.slice().sort(function(a, z){ return c[z] - c[a]; });
+    var allR = 0; /* 03.12.2026 : 6 groupes, tous affichés */
     h += '<div class="bm-list">' + rows.map(function(g){ return '<button data-a="bm" data-g="' + esc(g) + '"><span>' + esc(bmName(g)) + '</span><i><em style="width:' + (mx ? Math.round(c[g] / mx * 100) : 0) + '%"></em></i><b>' + c[g] + '</b></button>'; }).join('') + '</div>';
     if(allR > 3) h += '<button class="bm-x" data-a="bmall">' + (ui.bmAll ? L('Voir moins', 'See less') : L('Voir tous les muscles (', 'See all muscles (') + allR + ')') + '</button>';
   }
@@ -5371,6 +5607,7 @@ function m3jCal(){
   h += '<div class="m3c-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + goal + '" aria-valuenow="' + n + '"><i style="width:' + pct + '%"></i></div>' + (note ? '<small>' + note + '</small>' : '') + '</div>';
   h += '<div class="m3c-grid">' + L(['L','M','M','J','V','S','D'], ['M','T','W','T','F','S','S']).map(function(x){ return '<span class="m3c-wd">' + x + '</span>'; }).join('') + cells + '</div>';
   h += '<div class="m3c-legend"><span><i class="lg-done"></i>' + L('Faite', 'Done') + '</span><span><i class="lg-pr"></i>' + L('Record', 'Record') + '</span><span><i class="lg-plan"></i>' + L('Prévue', 'Planned') + '</span></div>';
+  h += '<div class="m3c-sumh">' + L('En ', 'In ') + (isEN() ? MN : MN.toLowerCase()) + '</div>';
   h += '<div class="m3c-sum"><div><b>' + n + '</b><small>' + L('SÉANCES', 'SESSIONS') + '</small></div><div><b>' + fmtT(vol) + '</b><small>' + L('VOLUME', 'VOLUME') + '</small></div><div><b>' + prs + '</b><small>' + L('RECORDS', 'RECORDS') + '</small></div></div>';
   return h + '</section>';
 }
@@ -5856,7 +6093,7 @@ function vFocus(){
     h += '<div class="fx-ring"><svg viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="136" class="fx-ring-bg"/><circle cx="150" cy="150" r="136" class="fx-ring-fg" id="t-ring" stroke-dasharray="' + circ + '" stroke-dashoffset="' + (circ * ri.pct / 100).toFixed(1) + '" transform="rotate(-90 150 150)"/></svg><div><strong id="t-big">' + mmss(ri.left) + '</strong><small>' + L('sur ', 'of ') + mmss(ri.r.total) + '</small></div></div>';
     h += '<div class="fx-rest-adj"><button data-a="tadj" data-d="-15">−15 s</button><button data-a="tadj" data-d="15">+15 s</button></div>';
     var sup = ri.r.label === 'SUPERSET' ? L('SUPERSET · ', 'SUPERSET · ') : '';
-    h += '<div class="fx-rest-next"><div><span>' + L('ENSUITE · ', 'NEXT · ') + sup + (ns ? fxSetLabel(ex, nj).split(' · ')[0] + (a.idx !== ri.r.ex ? ' · ' + esc(exDisp(ex.name)).toUpperCase() : '') : L('FIN DE L\'EXERCICE', 'END OF EXERCISE')) + '</span><b>' + (ns ? tgtTxt(ex.name, nw, ns.lo, ns.hi) : esc(fxNextTxt(a, ex, null))) + '</b>' + (function(){ var lx = ns ? fxLast(ex, nj) : null; return lx ? '<small class="fx-rest-prev">' + L('Dernière fois : ', 'Last time: ') + fmtS(ex.name, lx.w, lx.r) + '</small>' : ''; })() + '</div><button data-a="skip">' + L('PASSER', 'SKIP') + ' →</button></div>';
+    h += '<div class="fx-rest-next"><div><span>' + L('Ensuite · ', 'Next · ') + sup + (ns ? fxSetLabel(ex, nj).split(' · ')[0].toLowerCase() + (a.idx !== ri.r.ex ? ' · ' + esc(exDisp(ex.name)) : '') : L('Fin de l\'exercice', 'End of exercise')) + '</span><b>' + (ns ? tgtTxt(ex.name, nw, ns.lo, ns.hi) : esc(fxNextTxt(a, ex, null))) + '</b>' + (function(){ var lx = ns ? fxLast(ex, nj) : null; return lx ? '<small class="fx-rest-prev">' + L('Dernière fois : ', 'Last time: ') + fmtS(ex.name, lx.w, lx.r) + '</small>' : ''; })() + '</div><button data-a="skip">' + L('PASSER', 'SKIP') + ' →</button></div>';
     h += '<p class="fx-rest-tip">' + L('À zéro : un petit son, puis la série suivante s\'ouvre seule. Touche la série validée pour la corriger.', 'At zero: a short sound, then the next set opens by itself. Tap the logged set to fix it.') + '</p></section>';
     return h;
   }
@@ -6898,13 +7135,13 @@ function doVariant(name){
 function flRows(e, i, open, ri){
   var a = S.active, sj = open ? selIndex(e) : null, k = 0, h = '', nextStep = '', ej = open ? flEdJ(e) : null;
   if(ej != null) sj = null; /* une seule ligne éditable à la fois */
-  h += '<div class="fl-cols" aria-hidden="true"><span>' + L('SÉRIE', 'SET') + '</span><span>' + L('PRÉC.', 'PREV.') + '</span><span>' + (exType(e.name) === 'w' ? uLblU() : L('LEST', 'EXTRA')) + '</span><span>' + (exType(e.name) === 'time' ? L('SEC', 'SEC') : 'REPS') + '</span><span></span></div>';
+  h += '<div class="fl-cols" aria-hidden="true"><span>' + L('Série', 'Set') + '</span><span>' + L('Avant', 'Before') + '</span><span>' + (exType(e.name) === 'w' ? uLbl() : L('Lest', 'Extra')) + '</span><span>' + (exType(e.name) === 'time' ? L('Sec', 'Sec') : 'Reps') + '</span><span></span></div>';
   e.sets.forEach(function(s, j){
     var lab = s.warm ? 'W' : String(++k), isNext = open && j === sj && !s.done, lx = fxLast(e, j);
     if(j > 0){
       var p = e.sets[j - 1], live = ri && !ri.over && ri.r.ex === i && ri.r.set === j - 1;
       if(live) h += '<div class="fl-sep live"><span id="fl-sep-t">' + mmss(ri.left) + '</span>' + L(' en cours', ' left') + '<span class="fl-tr"><i id="fl-sep-b" style="width:' + Math.max(0, 100 - ri.pct) + '%"></i></span></div>';
-      else h += flRestSep(e, i, j - 1);
+      else h += flRestGap(e, i, j - 1, open);
     }
     var cls = 'fl-row' + (s.done ? ' done' : isNext ? ' next' : ' later') + (ej === j ? ' fl-edit' : '');
     /* 11.11.2026 : glisser une série vers la gauche pour la supprimer (comme Spotify) */
@@ -6942,8 +7179,22 @@ function flRows(e, i, open, ri){
     if(nextStep){ h += nextStep; nextStep = ''; }
   });
   /* repos après la dernière série, avant l'exercice suivant */
-  if(open && e.sets.length && i < a.exercises.length - 1 && !e.ss) h += flRestSep(e, i, e.sets.length - 1, true);
+  if(open && e.sets.length && i < a.exercises.length - 1 && !e.ss && (flRestVal(e, e.sets.length - 1) !== flRestBase(e) || (ui.flRest && ui.flRest.i === i && ui.flRest.j === e.sets.length - 1))) h += flRestSep(e, i, e.sets.length - 1, true);
   return h;
+}
+/* 03.12.2026 : repos « A » (choix de Maxence). Le repos habituel de l'exercice est annoncé une fois dans sa ligne
+   (« repos 2'30 », touchable pour le changer pour tout l'exercice). Entre deux séries, plus de séparateur, sauf si ce repos-là
+   est différent : il garde alors son étiquette. Toucher l'espace entre deux séries ouvre −15 / +15 pour cet écart seulement. */
+function flRestBase(e){ return e.rest || 90; }
+function flRestGap(e, i, j, open){
+  var fr = ui.flRest;
+  if((fr && fr.i === i && fr.j === j) || flRestVal(e, j) !== flRestBase(e)) return flRestSep(e, i, j);
+  if(!open) return '<div class="fl-gap" aria-hidden="true"></div>';
+  return '<button class="fl-gap" data-a="flrest" data-i="' + i + '" data-j="' + j + '" aria-label="' + L('Modifier le repos après ', 'Edit rest after ') + flSetName(e, j) + ' : ' + restLbl(flRestVal(e, j)) + '"></button>';
+}
+function flRestAll(e, i){
+  if(ui.flRestAll === i) return '<div class="fl-sep fl-sep-ed fl-rall" role="group" aria-label="' + L('Repos de l\'exercice', 'Exercise rest') + '"><span class="fl-rall-l">' + L('Repos de l\'exercice', 'Exercise rest') + '</span><button data-a="flrallp" data-i="' + i + '" data-d="-15" aria-label="' + L('Retirer 15 secondes', 'Remove 15 seconds') + '">−15</button><b class="tnum">' + restLbl(flRestBase(e)) + '</b><button data-a="flrallp" data-i="' + i + '" data-d="15" aria-label="' + L('Ajouter 15 secondes', 'Add 15 seconds') + '">+15</button><button class="ok" data-a="flrallok">OK</button></div>';
+  return '';
 }
 /* 1.15 : le repos entre deux séries se modifie d'un tap, directement dans la liste */
 function flRestVal(e, j){ var p = e.sets[j]; return (p && p.rest) || (p && p.warm ? 60 : e.rest) || 90; }
@@ -6974,8 +7225,12 @@ function flCard(e, i, ri){
   /* 02.12.2026 : charge redescendue par la double progression → proposition claire, un toucher pour garder l'ancienne */
   if(open){ var adj = e.sets.filter(function(x){ return !x.done && !x.warm && x.w == null && x.trend === '▼' && x.sfrom != null; })[0];
     if(adj) h += '<div class="fl-adj"><span>' + L('Charge ajustée : ', 'Adjusted load: ') + kg(adj.sfrom) + ' → <b>' + kg(adj.sw) + ' ' + uLbl() + '</b></span><button data-a="fladjkeep" data-i="' + i + '">' + L('Garder ', 'Keep ') + kg(adj.sfrom) + '</button></div>'; }
-  h += open ? '<input class="fl-note" data-f="note" value="' + esc(e.note || '') + '" placeholder="' + L('+ Ajouter une note', '+ Add a note') + '" aria-label="' + L('Note sur l\'exercice', 'Exercise note') + '" autocomplete="off">' : (e.note ? '<div class="fl-note-t">' + esc(e.note) + '</div>' : '');
+  /* 03.12.2026 : la ligne « + Ajouter une note » ne s'affiche plus sur chaque exercice. La note apparaît si elle existe ;
+     sinon on l'ajoute par le menu ⋯ (Ajouter une note). */
+  if(open && (e.note || ui.noteOpen === i)) h += '<input class="fl-note" data-f="note" value="' + esc(e.note || '') + '" placeholder="' + L('Ta note sur cet exercice', 'Your note on this exercise') + '" aria-label="' + L('Note sur l\'exercice', 'Exercise note') + '" autocomplete="off">';
+  else if(!open && e.note) h += '<div class="fl-note-t">' + esc(e.note) + '</div>';
   if(e.cue) h += '<p class="fl-cue">' + esc(trText(e.cue)) + '</p>';
+  if(open) h += flRestAll(e, i) || '<button class="fl-rall-btn" data-a="flrall" data-i="' + i + '">⏱ ' + L('Repos ', 'Rest ') + '<b>' + restLbl(flRestBase(e)) + '</b>' + L(' entre les séries', ' between sets') + '</button>';
   h += flRows(e, i, open, ri);
   if(open) h += '<div class="fl-adds"><button data-a="addset">' + L('+ Série', '+ Set') + '</button><button class="w" data-a="addwarm">' + L('+ Échauffement', '+ Warm-up') + '</button></div>';
   h += '</div></div></div></div></div>';
@@ -7012,7 +7267,7 @@ function flRestOverlay(a, ri){
   h += '<div class="fx-ring"><svg viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="136" class="fx-ring-bg"/><circle cx="150" cy="150" r="136" class="fx-ring-fg" id="t-ring" stroke-dasharray="' + circ + '" stroke-dashoffset="' + (circ * ri.pct / 100).toFixed(1) + '" transform="rotate(-90 150 150)"/></svg><div><strong id="t-big">' + mmss(ri.left) + '</strong><small>' + L('sur ', 'of ') + mmss(ri.r.total) + '</small></div></div>';
   h += '<div class="fx-rest-adj"><button data-a="tadj" data-d="-15">−15 s</button><button data-a="tadj" data-d="15">+15 s</button></div>';
   var sup = ri.r.label === 'SUPERSET' ? 'SUPERSET · ' : '';
-  h += '<div class="fx-rest-next"><div><span>' + L('ENSUITE · ', 'NEXT · ') + sup + (ns ? fxSetLabel(ex, nj).split(' · ')[0] + (a.idx !== ri.r.ex ? ' · ' + esc(exDisp(ex.name)).toUpperCase() : '') : L('FIN DE L\'EXERCICE', 'END OF EXERCISE')) + '</span><b>' + (ns ? tgtTxt(ex.name, nw, ns.lo, ns.hi) : esc(fxNextTxt(a, ex, null))) + '</b>' + (function(){ var lx = ns ? fxLast(ex, nj) : null; return lx ? '<small class="fx-rest-prev">' + L('Dernière fois : ', 'Last time: ') + fmtS(ex.name, lx.w, lx.r) + '</small>' : ''; })() + '</div><button data-a="skip">' + L('GO', 'GO') + ' →</button></div>';
+  h += '<div class="fx-rest-next"><div><span>' + L('Ensuite · ', 'Next · ') + sup + (ns ? fxSetLabel(ex, nj).split(' · ')[0].toLowerCase() + (a.idx !== ri.r.ex ? ' · ' + esc(exDisp(ex.name)) : '') : L('Fin de l\'exercice', 'End of exercise')) + '</span><b>' + (ns ? tgtTxt(ex.name, nw, ns.lo, ns.hi) : esc(fxNextTxt(a, ex, null))) + '</b>' + (function(){ var lx = ns ? fxLast(ex, nj) : null; return lx ? '<small class="fx-rest-prev">' + L('Dernière fois : ', 'Last time: ') + fmtS(ex.name, lx.w, lx.r) + '</small>' : ''; })() + '</div><button data-a="skip">' + L('GO', 'GO') + ' →</button></div>';
   /* 09.11.2026 : plus de bande des exercices de la séance en bas du repos (demande de Maxence) */
   return h + '</section>';
 }
@@ -7045,12 +7300,32 @@ function startFreeTimer(sec){
   ui.flTimer = false; ui.restMin = false; ui.flIn = true; ui.fixLast = false;
   unlockAudio(); save(); render();
 }
+function flBand(a, ri){
+  var el = mmss((Date.now() - a.start) / 1000);
+  if(ri && !ri.over){
+    return '<button class="fl-band on" data-a="flmax" role="timer" aria-label="' + (ri.r.free ? L('Timer libre', 'Free timer') : L('Repos', 'Rest')) + ' · ' + L('ouvrir en grand', 'open full screen') + '"><i class="fl-band-f" id="fb-f" style="width:' + Math.max(0, 100 - ri.pct) + '%"></i><span class="fl-band-l"><small>' + (ri.r.free ? L('Timer', 'Timer') : L('Repos', 'Rest')) + '</small><b id="fb-t">' + mmss(ri.left) + '</b></span><span class="fl-band-r"><small>' + L('Séance', 'Session') + '</small><b id="fb-el">' + el + '</b></span></button>';
+  }
+  if(ri && ri.over){
+    return '<button class="fl-band over" data-a="skip" role="timer" aria-label="' + L('Repos fini, fermer', 'Rest over, close') + '"><span class="fl-band-l"><small>' + (ri.r.free ? L('Timer fini', 'Timer done') : L('Repos fini', 'Rest over')) + '</small><b id="fb-t">+' + mmss(-ri.left) + '</b></span><span class="fl-band-r"><small>' + L('Séance', 'Session') + '</small><b id="fb-el">' + el + '</b></span></button>';
+  }
+  return '<div class="fl-band" role="timer"><span class="fl-band-l"><small>' + L('Séance', 'Session') + '</small><b id="fb-el">' + el + '</b></span><span class="fl-band-r"><small>' + L('Fin vers', 'Ends around') + '</small><b>' + etaTxt(a) + '</b></span></div>';
+}
+setInterval(function(){
+  if(!S.active || ui.screen !== 'ex') return;
+  var e = document.getElementById('fb-el'); if(e) e.textContent = mmss((Date.now() - S.active.start) / 1000);
+  var ri = restInfo(); if(!ri) return;
+  var t = document.getElementById('fb-t'); if(t) t.textContent = ri.over ? '+' + mmss(-ri.left) : mmss(ri.left);
+  var f = document.getElementById('fb-f'); if(f) f.style.width = (ri.over ? 0 : Math.max(0, 100 - ri.pct)) + '%';
+}, 250);
 function vFlow(){
   var a = S.active, ri = restInfo(), done = 0, tot = 0;
   a.exercises.forEach(function(e){ var c = flCount(e); done += c[0]; tot += c[1]; });
   /* 06.11.2026 : quand le repos est réduit en pilule, elle reste collée en haut et la barre « ← Accueil » passe juste dessous */
   var pill = ri && (ri.over || ui.restMin);
-  var h = '<div class="fl-wrap' + (pill ? ' has-pill' : '') + '"><header class="fl-top"><button data-a="scr" data-s="home">← ' + L('Accueil', 'Home') + '</button><span class="fl-topr"><button class="fl-tbtn" data-a="fltimer" aria-label="' + L('Timer libre', 'Free timer') + '">⏱ ' + L('Timer', 'Timer') + '</button><b id="clock">● ' + mmss((Date.now() - a.start) / 1000) + '</b></span></header>';
+  /* 03.12.2026 : horloge unique « A' » (choix de Maxence). Un seul bandeau en haut : repos (qui se vide) ou temps de séance,
+     et le bouton ⏱ Timer collé à sa droite. Plus de bandeau de repos séparé ni de chrono à part. */
+  pill = false;
+  var h = '<div class="fl-wrap"><header class="fl-top fl-top2"><button class="fl-back" data-a="scr" data-s="home" aria-label="' + L('Accueil', 'Home') + '">←</button>' + flBand(a, ri) + '<button class="fl-tbtn2" data-a="fltimer" aria-label="' + L('Timer libre', 'Free timer') + '"><i aria-hidden="true">⏱</i><span>' + L('Timer', 'Timer') + '</span></button></header>';
   h += '<header class="fl-head"><h1>' + esc(trText(a.name)) + '</h1><p>' + done + ' / ' + tot + L(' séries', ' sets') + L(' · fin vers ', ' · ends around ') + etaTxt(a) + '</p><div class="m3-progress"><i style="width:' + Math.round(done / Math.max(1, tot) * 100) + '%"></i></div></header>';
   h += '<div class="fl-list" id="fl-list">' + a.exercises.map(function(e, i){ return flCard(e, i, ri); }).join('') + '</div>';
   h += '<button class="fl-addex" data-a="addex">' + FL_ICO.plus + ' ' + L('Ajouter un exercice', 'Add an exercise') + '</button>';
@@ -7071,12 +7346,7 @@ function vFlow(){
   if(ui.flUndo) h += '<div class="fl-undo" role="status"><span>' + (ui.flUndo.set ? ui.flUndo.lab : esc(exDisp(ui.flUndo.ex.name)) + L(' supprimé', ' removed')) + '</span><button data-a="flundo">' + L('Annuler', 'Undo') + '</button></div>';
   /* repos : plein écran, ou pilule une fois réduit */
   if(ri && !ri.over && !ui.restMin) h += flRestOverlay(a, ri);
-  else if(ri && !ri.over){
-    /* 06.11.2026 : le repos réduit reprend le bandeau de l'accueil (même format que restBar) */
-    h += flRestBand(a, ri, 'flmax');
-  } else if(ri && ri.over){
-    h += flRestBand(a, ri, 'skip');
-  }
+  /* 03.12.2026 : repos réduit ou fini → affiché dans le bandeau unique du haut (flBand) */
   if(ui.flMenu != null && a.exercises[ui.flMenu]){
     var me = a.exercises[ui.flMenu];
     h += '<div class="fl-menu"><button class="fl-scrim" data-a="flclose" aria-label="' + L('Fermer', 'Close') + '"></button><div class="fl-acts"><div class="fl-box"><span>' + esc(exDisp(me.name)) + '</span>' + (function(){ var k = ui.flMenu, n = a.exercises.length, ss = !!me.ss;
@@ -7201,7 +7471,7 @@ document.addEventListener('click', function(ev){
     case 'flmenu': stop(); ui.flMenu = i; render(); return;
     case 'flclose': stop(); ui.flMenu = null; render(); return;
     case 'flfiche': stop(); ui.flMenu = null; render(); var fe = S.active.exercises[i]; if(fe){ var fb = document.createElement('button'); fb.setAttribute('data-a', 'fiche'); fb.setAttribute('data-n', fe.name); fb.style.display = 'none'; document.body.appendChild(fb); fb.click(); fb.remove(); } return;
-    case 'flnote': stop(); ui.flMenu = null; if(S.active.exercises[i]){ S.active.idx = i; save(); } render(); setTimeout(function(){ var ni = document.querySelector('.fl-ex.open .fl-note'); if(ni){ ni.scrollIntoView({block:'center'}); ni.focus(); } }, 80); return;
+    case 'flnote': stop(); ui.flMenu = null; ui.noteOpen = i; if(S.active.exercises[i]){ S.active.idx = i; save(); } render(); setTimeout(function(){ var ni = document.querySelector('.fl-ex.open .fl-note'); if(ni){ ni.scrollIntoView({block:'center'}); ni.focus(); } }, 80); return;
     case 'flss': stop(); ui.flMenu = null; (function(x){ if(!x[i] || !x[i + 1]) return; var on = !x[i].ss; x[i].ss = on; if(on){ if(x[i - 1]) x[i - 1].ss = false; x[i + 1].ss = false; } save(); toast(on ? L('Superset : ', 'Superset: ') + exDisp(x[i].name) + ' ⇄ ' + exDisp(x[i + 1].name) : L('Superset défait', 'Superset unlinked')); })(S.active.exercises); render(); return;
     case 'flmv': stop(); ui.flMenu = null; var md = +el.getAttribute('data-d'); if(S.active.exercises[i + md]) flMove(i, i + md); render(); setTimeout(function(){ flScrollTo(i + md); }, 60); return;
     case 'flrepl':
@@ -7213,6 +7483,13 @@ document.addEventListener('click', function(ev){
     case 'flswdel': stop(); if(isNaN(i) || isNaN(j)) return; var swS = el.closest('.fl-sw'); if(swS){ flSwKill(swS); return; } flDelSet(i, j); render(); return;
     case 'flrest': stop(); ui.flRest = {i:i, j:j}; render(); return;
     case 'flrestok': stop(); ui.flRest = null; render(); return;
+    case 'flrall': stop(); ui.flRestAll = i; ui.flRest = null; render(); return;
+    case 'flrallok': stop(); ui.flRestAll = null; render(); return;
+    case 'flrallp':
+      stop();
+      (function(e){ if(!e) return; var b0 = flRestBase(e), b1 = Math.max(15, Math.min(600, b0 + (+el.getAttribute('data-d') || 0)));
+        e.sets.forEach(function(x, k){ if(!x.warm && (x.rest == null || x.rest === b0)) x.rest = b1; }); e.rest = b1; })(S.active.exercises[i]);
+      ui.flRestAll = i; save(); render(); return;
     case 'flrestadj':
       stop();
       var re = S.active.exercises[i], rs = re && re.sets[j]; if(!rs) return;
@@ -7641,17 +7918,46 @@ var M3_TIPS = [
   {k:'bm', when:function(){ return ui.screen === 'hist' && !!document.querySelector('.bm'); }, t:['Touche un muscle sur la silhouette pour voir ses exercices et ses séries sur la période choisie.', 'Tap a muscle on the figure to see this month\'s exercises and sets.']},
   {k:'lib', when:function(){ return ui.screen === 'prog' && !!document.querySelector('.lib-flt'); }, t:['Filtre la bibliothèque par jours, lieu et niveau pour trouver le bon programme.', 'Filter the library by days, place and level to find the right program.']}
 ];
+/* 03.12.2026 : les astuces quittent le milieu de l'écran. Une carte en bas (au-dessus de la barre d'onglets),
+   une seule à la fois, une seule par séance, un espace est ajouté en bas de page pour qu'elle ne cache rien,
+   et elle disparaît dès qu'on change d'écran. */
+function tipKey(){ return [ui.screen, ui.progTab || '', ui.histV || '', S.active ? 'a' : ''].join('|'); }
+function tipEl(){
+  var t = document.getElementById('m3tip'); if(t) return t;
+  t = document.createElement('div'); t.id = 'm3tip'; t.setAttribute('role', 'status'); t.hidden = true;
+  t.innerHTML = '<p></p><button type="button" aria-label="' + L('Fermer l\'astuce', 'Close tip') + '">×</button>';
+  t.querySelector('button').addEventListener('click', function(){ tipHide(); });
+  document.body.appendChild(t); return t;
+}
+function tipHide(){ var t = document.getElementById('m3tip'); if(t && !t.hidden){ t.hidden = true; clearTimeout(tipHide.t); var sp = document.querySelector('.tip-space'); if(sp) sp.remove(); } ui.tipKey = null; }
+function tipSpace(){
+  var t = document.getElementById('m3tip'), app = document.getElementById('app'); if(!t || t.hidden || !app) return;
+  var sp = app.querySelector('.tip-space'); if(!sp){ sp = document.createElement('div'); sp.className = 'tip-space'; sp.setAttribute('aria-hidden', 'true'); app.appendChild(sp); }
+  sp.style.height = (t.offsetHeight + 16) + 'px';
+}
 function m3Tips(){
   if(TOUR || !S.settings.onboarded || !S.settings.toured || ui.onbTest) return;
+  if(ui.tipKey) return; /* une à la fois */
+  if(S.active && S.active.tipDone) return; /* une seule par séance */
+  if(document.querySelector('.fl-kb, .fl-cf, .sheet, #sh:not([hidden]), #wr:not([hidden])')) return;
   var seen = S.settings.tips = S.settings.tips || {};
   for(var i = 0; i < M3_TIPS.length; i++){ var tp = M3_TIPS[i]; if(seen[tp.k]) continue; var ok = false; try{ ok = tp.when(); }catch(e){} if(!ok) continue;
-    seen[tp.k] = 1; save();
-    var t = document.getElementById('toast'); t.textContent = L('Astuce · ', 'Tip · ') + L(tp.t[0], tp.t[1]); t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function(){ t.hidden = true; }, 5000);
+    seen[tp.k] = 1; if(S.active) S.active.tipDone = 1; save();
+    var t = tipEl(); t.querySelector('p').innerHTML = '<b>' + L('Astuce', 'Tip') + '</b> ' + esc(L(tp.t[0], tp.t[1]));
+    t.classList.toggle('tip-nav', !!document.querySelector('.m4-nav'));
+    t.hidden = false; ui.tipKey = tipKey(); tipSpace();
+    clearTimeout(tipHide.t); tipHide.t = setTimeout(tipHide, 8000);
     return;
   }
 }
 var m3TipBase = render;
-render = function(){ var r = m3TipBase.apply(this, arguments); clearTimeout(m3Tips.t); m3Tips.t = setTimeout(m3Tips, 700); return r; };
+render = function(){
+  document.documentElement.classList.toggle('big-txt', !!S.settings.bigTxt);
+  if(ui.tipKey && ui.tipKey !== tipKey()) tipHide();
+  var r = m3TipBase.apply(this, arguments);
+  if(ui.tipKey){ if(document.querySelector('.fl-kb')) tipHide(); else tipSpace(); }
+  clearTimeout(m3Tips.t); m3Tips.t = setTimeout(m3Tips, 700); return r;
+};
 /* ================= 01.12.2026 : COPIER POUR UNE IA + BILAN DE L'ANNÉE (SW v85) ================= */
 /* --- Copier pour une IA : résumé texte d'une séance + les 3 fois d'avant de chaque exercice, à coller dans ChatGPT ou Claude --- */
 function aiCopyBtn(id){
