@@ -1940,6 +1940,9 @@ html.big-txt .fl-wrap{zoom:1.14}
 .fl-ck::after,.fl-n::after{content:"";position:absolute;inset:-6px}
 .fl-prev.fl-use,.fl-mid{min-height:44px!important}
 input.field,select.field,.m3s-seg button{min-height:44px}
+/* 03.12.2026 : plus de vide en bas des menus : la fin du contenu s'arrête à 18 px au-dessus de la barre du bas (barre 60 px + son décalage), quel que soit le téléphone */
+#app{padding-bottom:max(84px,calc(env(safe-area-inset-bottom,0px) + 56px))!important}
+#app > :nth-last-child(2):not(.nav){margin-bottom:0!important}
 </style>
 
 <script>
