@@ -7291,7 +7291,7 @@ function flTimerSheet(){
   var last = S.settings.freeT || 60;
   var chip = function(v){ return '<button data-a="fltgo" data-v="' + v + '" class="' + (v === last ? 'on' : '') + '" aria-pressed="' + (v === last) + '">' + mmss(v) + '</button>'; };
   var h = '<div class="fl-cf-bg" data-a="fltclose" aria-hidden="true"></div><div class="fl-cf fl-tsheet" role="dialog" aria-modal="true" aria-labelledby="fl-ts-t">';
-  h += '<b id="fl-ts-t">' + L('Timer libre', 'Free timer') + '</b><p>' + L('Sans cocher de série. Touche une durée pour lancer.', 'No set needed. Tap a duration to start.') + '</p>';
+  h += '<b id="fl-ts-t">' + L('Timer libre', 'Free timer') + '</b>';
   h += '<div class="m3s-seg" role="group">' + FREE_T.slice(0, 3).map(chip).join('') + '</div><div class="m3s-seg" role="group">' + FREE_T.slice(3).map(chip).join('') + '</div>';
   return h + '<button class="fl-cf-no" data-a="fltclose">' + L('Fermer', 'Close') + '</button></div>';
 }
