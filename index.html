@@ -332,6 +332,9 @@ body .dn button.dn-go{width:100%;min-height:56px!important;border:0!important;bo
 body .dn button.dn-sec{min-height:58px!important;border:2px solid var(--m3-line)!important;border-radius:16px!important;background:var(--m3-card)!important;color:var(--m3-ink)!important;font-size:13px!important;font-weight:700!important;line-height:1.2;letter-spacing:0!important;text-transform:none!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px 8px!important}
 .dn-sec svg{width:20px;height:20px;fill:none;stroke:var(--m3-accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 body .dn button:active{transform:scale(.98)}
+body .dn button.dn-skip{background:none!important;border:0!important;min-height:44px!important;color:var(--m3-muted)!important;font-size:13px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;text-decoration:underline;text-underline-offset:3px}
+.dn-disc p{margin:4px 0 8px!important;font-size:12px;color:var(--m3-muted);text-align:center}
+body .dn button.dn-sec.dn-del{border-color:#d33!important;color:#d33!important}
 html.hud body .dn-hero,html.hud body .dn-stats>div,html.hud body .dn button.dn-go,html.hud body .dn button.dn-sec{border-radius:var(--h-r)!important}
 html.hud body .dn button.dn-go{background:var(--h-fill)!important;color:var(--h-on)!important}
 </style>
@@ -2726,6 +2729,10 @@ function vDone(){
     if(pd) h += '<div class="dn-row">' + (pd.fresh ? '' : '<button class="dn-sec" data-a="applytpl">' + DN_IC_UPD + '<span>' + L('Mettre à jour le modèle', 'Update the template') + '</span></button>') + '<button class="dn-sec" data-a="saveas">' + DN_IC_NEW + '<span>' + (pd.fresh ? L('Garder comme modèle', 'Keep as template') : L('Nouveau modèle', 'New template')) + '</span></button></div>';
   }
   if(!form) h += shBtn(r.id) + aiCopyBtn(r.id);
+  /* 03.12.2026 : ne pas garder la séance (test, séance ratée…). Confirmation avant de l'effacer du journal. */
+  if(!form) h += ui.confirm === 'dndiscard'
+    ? '<div class="dn-disc"><p>' + L('La séance sera effacée du journal. Impossible de revenir en arrière.', 'The session will be erased from your log. This can\'t be undone.') + '</p><div class="dn-row"><button class="dn-sec" data-a="noconfirm">' + L('Annuler', 'Cancel') + '</button><button class="dn-sec dn-del" data-a="dndiscard">' + L('Ne pas enregistrer', 'Don\'t save') + '</button></div></div>'
+    : '<button class="dn-skip" data-a="askdndiscard">' + L('Ne pas enregistrer la séance', 'Don\'t save this session') + '</button>';
   h += '</div></div>';
   return h;
 }
@@ -4569,6 +4576,12 @@ document.addEventListener('click', function(ev){
       ui.pending = null; if(ui.screen === 'done') goSaved(); break;
     case 'keeporig': var wasFresh = ui.pending && ui.pending.fresh; ui.pending = null; ui.saveAs = false; toast(wasFresh ? L('Séance enregistrée dans le journal', 'Session saved to your log') : L('Séance enregistrée · modèle inchangé', 'Session saved · template unchanged'));  if(ui.screen === 'done') goSaved(); break;
     case 'saveas': ui.saveAs = true; break;
+    case 'askdndiscard': ui.confirm = 'dndiscard'; break;
+    case 'dndiscard':
+      var dr = ui.last;
+      if(dr){ S.history = S.history.filter(function(x){ return x.id !== dr.id; }); }
+      ui.pending = null; ui.saveAs = false; ui.pendWarn = false; ui.last = null; ui.dn = null; ui.confirm = null;
+      save(); toast(L('Séance non enregistrée', 'Session not saved')); goSaved(); break;
     case 'donehome':
       /* 11.11.2026 : séance modifiée sans choix → on ramène d'abord sur l'encart ; un 2e appui garde le modèle tel quel */
       if(ui.pending && !ui.pending.redo && !ui.pendWarn){
