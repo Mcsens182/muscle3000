@@ -572,6 +572,46 @@ html.hud body button.ed7-t.w{background:transparent!important;color:var(--h-fill
 html.club body button.ed7-t.w{background:var(--c-mus)!important;color:var(--c-brown)!important}
 html.club body input.ed7-title,html.hud body input.ed7-title{background:transparent!important;border:0!important;box-shadow:none!important}
 </style>
+<style id="sx-v132">
+/* 04.12.2026 : détail d'une séance passée (écran sess) */
+.sx{display:flex;flex-direction:column;gap:12px;padding-bottom:120px}
+.sx-top{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+.sx-top button{border:0!important;background:transparent!important;padding:0!important;min-height:44px;font-weight:700;color:var(--m3-ink)!important;box-shadow:none!important}
+.sx-top span{display:flex;gap:4px}.sx-top span button{min-width:44px;font-size:26px;line-height:1}.sx-top button:disabled{opacity:.25}
+.sx-seg{margin:0}.sx-seg button{display:flex!important;flex-direction:column;align-items:center;gap:1px;min-height:48px;padding:6px 8px!important;flex:1;min-width:0}
+.sx-seg b{font-size:13px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}.sx-seg small{font-size:11px;color:var(--m3-muted);font-weight:600}
+.sx-head span{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--m3-muted)}
+.sx-head h1{font-size:32px;line-height:1.08;margin:6px 0 2px;font-weight:800;letter-spacing:-.02em;color:var(--m3-ink)}
+.sx-head p{margin:0;font-size:13px;color:var(--m3-muted);font-weight:600}
+.sx-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--m3-card);border:1px solid var(--m3-line);border-radius:18px;overflow:hidden}
+.sx-stats div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:12px 4px;border-left:1px solid var(--m3-line);text-align:center;min-width:0}
+.sx-stats div:first-child{border-left:0}.sx-stats b{font-size:17px;font-weight:800;font-variant-numeric:tabular-nums;color:var(--m3-ink);white-space:nowrap}
+.sx-stats small{font-size:9px;font-weight:800;letter-spacing:.08em;color:var(--m3-muted);line-height:1.2}
+.sx-pr{margin:-2px 2px 0;font-size:13px;font-weight:700;color:var(--m3-accent)}
+.sx-list{display:flex;flex-direction:column;gap:10px}
+.sx-ex{background:var(--m3-card);border:1px solid var(--m3-line);border-radius:18px;overflow:hidden}
+.sx-exh{display:flex!important;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 14px!important;border:0!important;border-radius:0!important;background:transparent!important;color:var(--m3-ink)!important;text-align:left;box-shadow:none!important}
+.sx-exh>span:not(.m4-thumb){flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}.sx-exh b{font-size:15px;font-weight:800;line-height:1.2}.sx-exh small{font-size:12px;color:var(--m3-muted);font-weight:600}
+.sx-exh .m4-thumb.m7-th{width:48px;height:48px}
+.sx-exh i{font-style:normal;font-size:20px;color:var(--m3-muted)}
+.sx-sets{border-top:1px solid var(--m3-line);padding:4px 14px 8px}
+.sx-r{display:grid;grid-template-columns:44px 1fr 64px;align-items:center;min-height:38px;border-top:1px dashed var(--m3-line);font-variant-numeric:tabular-nums}
+.sx-r:nth-child(2){border-top:0}
+.sx-rh{min-height:30px;border-top:0;font-size:10px;font-weight:800;letter-spacing:.1em;color:var(--m3-muted)}.sx-rh span:last-child{text-align:right}
+.sx-n{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:var(--m3-tint,rgba(0,0,0,.06));font-size:12px;font-weight:800;color:var(--m3-ink)}
+.sx-v{font-size:15px;font-weight:700;color:var(--m3-ink);display:flex;justify-content:flex-start;text-align:left;align-items:center;gap:8px;flex-wrap:wrap}
+.sx-v em{font-style:normal;font-size:11px;font-weight:800;color:var(--m3-accent)}
+.sx-rest{text-align:right;font-size:13px;font-weight:600;color:var(--m3-muted)}
+.sx-r.warm .sx-v{color:var(--m3-muted);font-weight:600}.sx-r.warm .sx-n{background:transparent;border:1px dashed var(--m3-line);color:var(--m3-muted)}
+.sx-note{margin:0;padding:0 14px 12px;font-size:13px;font-style:italic;color:var(--m3-muted)}
+.sx-hint{margin:0 2px;font-size:12px;color:var(--m3-muted);line-height:1.4}
+.sx .ai-copy,.sx .an-cmp{margin-top:0}.sx-redo{margin-top:4px}
+.sx .m3he-tools{margin-top:2px}
+html.hud .sx-stats,html.hud .sx-ex{border-radius:var(--h-r,6px);border-color:var(--h-fill)}html.hud .sx-n{border-radius:4px}
+html.hud .sx-pr,html.hud .sx-v em{color:var(--h-fill)}
+html.club .sx-stats,html.club .sx-ex{border:2px solid var(--c-brown)}html.club .sx-stats div{border-left-color:var(--c-brown)}html.club .sx-sets{border-top-color:var(--c-brown)}
+html.club .sx-pr,html.club .sx-v em{color:var(--c-or)}
+</style>
 <style id="an-v127">
 /* 04.12.2026 : analyser plusieurs séances + copie des dernières séances */
 .an-entry{display:flex!important;align-items:center;gap:12px;width:100%;min-height:60px;margin:12px 0 4px;padding:12px 16px!important;border-radius:18px!important;border:1px solid var(--m3-line)!important;background:var(--m3-card)!important;color:var(--m3-ink)!important;text-align:left}
@@ -4430,10 +4470,13 @@ function render(){
   if((ui.screen === 'ex' || ui.screen === 'ov') && !S.active) ui.screen = 'home';
   if(ui.screen === 'coach') ui.screen = 'home';
   if(ui.screen === 'ex' && S.active && !S.active.exercises.length) ui.screen = 'ov';
+  /* 04.12.2026 : l'ancienne feuille d'un jour (vDay) est remplacée par l'écran détail de la séance */
+  if(ui.daySheet && !ui.picker){ var dz = sxDay(ui.daySheet), dh = dz.filter(function(x){ return x.id === ui.hEdit; })[0] || dz[0]; ui.daySheet = null; if(dh) sxOpen(dh.id); }
   if(ui.screen === 'ex') html = exView() === 'focus' ? vFocus() : exView() === 'list' ? vEx() : vFlow();
   else if(ui.screen === 'lib') html = vLib();
   else if(ui.screen === 'ov') html = vOv();
   else if(ui.screen === 'hist') html = vHist();
+  else if(ui.screen === 'sess') html = vSess();
   else if(ui.screen === 'set') html = vSet();
   else if(ui.screen === 'prog') html = vProg();
   else if(ui.screen === 'glo'){ ui.screen = 'prog'; ui.progTab = 'ex'; html = vProg(); }
@@ -4787,8 +4830,10 @@ document.addEventListener('click', function(ev){
     case 'wgdel': if(ui.wSheet && ui.wSheet.i >= 0){ m3wList().splice(ui.wSheet.i, 1); save(); toast('Widget retiré'); } ui.wSheet = null; break;
     case 'wgsave': if(ui.wSheet && ui.wSheet.k){ var wl2 = m3wList(), wv = {k:ui.wSheet.k, z:ui.wSheet.z}; if(ui.wSheet.i >= 0){ var wo = wl2[ui.wSheet.i]; if(wo && wo.c != null){ wv.c = wo.c; wv.r = wo.r; } wl2[ui.wSheet.i] = wv; } else wl2.push(wv); save(); toast(ui.wSheet.i >= 0 ? 'Widget modifié' : 'Widget ajouté'); } ui.wSheet = null; break;
     case 'newsday': ui.newsDay = +el.getAttribute('data-i'); break;
-    case 'day': ui.daySheet = +el.getAttribute('data-k'); ui.sheet = null; break;
-    case 'hist': var hs = S.history.filter(function(x){ return x.id === el.getAttribute('data-id'); })[0]; if(hs){ ui.daySheet = dayKey(hs.date); ui.sheet = null; } break;
+    case 'day': var dl = sxDay(+el.getAttribute('data-k')); if(dl.length){ sxOpen(dl[0].id); window.scrollTo(0, 0); } break;
+    case 'hist': if(histById(el.getAttribute('data-id'))){ sxOpen(el.getAttribute('data-id')); window.scrollTo(0, 0); } break;
+    case 'sxgo': if(histById(el.getAttribute('data-id'))){ sxOpen(el.getAttribute('data-id')); window.scrollTo(0, 0); } break;
+    case 'sxback': if(ui.hEdit) finishHistEdit(); var sb = ui.sx || {}; ui.screen = sb.back && sb.back !== 'sess' ? sb.back : 'hist'; ui.sx = null; render(); window.scrollTo(0, sb.y || 0); return;
     case 'dayjump': ui.daySheet = +el.getAttribute('data-k'); var pn = document.querySelector('.sheet .pane'); render(); var pn2 = document.querySelector('.sheet .pane'); if(pn2) pn2.scrollTop = 0; return;
     case 'accent': if(!S.settings.accents) S.settings.accents = {}; S.settings.accents[S.settings.theme] = +el.getAttribute('data-i'); save(); break;
     case 'theme': var nt = el.getAttribute('data-t'); if(S.settings.theme === nt){ S.settings.inkAlt = !S.settings.inkAlt; } else { S.settings.theme = nt; S.settings.inkAlt = false; } save(); break;
@@ -5010,6 +5055,58 @@ function vEx(){
   return h;
 }
 
+/* 04.12.2026 : détail d'une séance passée en plein écran (ui.screen = 'sess', ui.sx = {id, back, y}).
+   On y arrive en touchant un jour du calendrier du Journal ou une séance de la liste. Plusieurs séances le même jour :
+   onglets en haut. Exercices dans l'ordre, chaque série avec charge × reps et le repos pris après elle. Purement factuel. */
+function sxOpen(id, back){
+  var r = histById(id); if(!r) return;
+  if(ui.hEdit && ui.hEdit !== id) finishHistEdit();
+  var keep = ui.screen === 'sess' && ui.sx;
+  ui.sx = {id:id, back:keep ? ui.sx.back : (back || (ui.screen === 'sess' ? 'hist' : ui.screen) || 'hist'), y:keep ? ui.sx.y : window.scrollY};
+  ui.screen = 'sess'; ui.daySheet = null; ui.sheet = null; ui.confirm = null; ui.openHist = null;
+}
+function sxDay(k){ return S.history.filter(function(x){ return dayKey(x.date) === k; }).sort(function(a, b){ return a.date - b.date; }); }
+function sxOrder(){ return S.history.slice().sort(function(a, b){ return a.date - b.date; }); }
+function sxHour(t){ var d = new Date(t); return pad2(d.getHours()) + ':' + pad2(d.getMinutes()); }
+function sxRest(sec){ return sec == null || !(sec > 0) ? '' : sec < 60 ? sec + ' s' : mmss(sec); }
+function vSess(){
+  var s = ui.sx && histById(ui.sx.id);
+  if(!s){ ui.screen = 'hist'; ui.sx = null; return vHist(); }
+  var d = new Date(s.date), day = sxDay(dayKey(s.date)), all = sxOrder(), pos = all.indexOf(s), pv = all[pos - 1], nx = all[pos + 1];
+  var backLbl = ui.sx.back === 'home' ? L('Accueil', 'Home') : ui.sx.back === 'ana' ? L('Analyse', 'Analysis') : L('Journal', 'Log');
+  var h = restBar() + '<div class="sx">';
+  h += '<div class="sx-top"><button data-a="sxback">← ' + backLbl + '</button><span>'
+    + '<button data-a="sxgo" data-id="' + (pv ? esc(pv.id) : '') + '"' + (pv ? '' : ' disabled') + ' aria-label="' + L('Séance précédente', 'Previous session') + (pv ? ' : ' + esc(trText(pv.name)) + ', ' + fmtDate(pv.date) : '') + '">‹</button>'
+    + '<button data-a="sxgo" data-id="' + (nx ? esc(nx.id) : '') + '"' + (nx ? '' : ' disabled') + ' aria-label="' + L('Séance suivante', 'Next session') + (nx ? ' : ' + esc(trText(nx.name)) + ', ' + fmtDate(nx.date) : '') + '">›</button></span></div>';
+  if(day.length > 1) h += '<div class="m3s-seg sx-seg" role="tablist" aria-label="' + L('Séances de ce jour', 'Sessions that day') + '">' + day.map(function(x){ var on = x === s; return '<button role="tab" data-a="sxgo" data-id="' + esc(x.id) + '" class="' + (on ? 'on' : '') + '" aria-selected="' + on + '"><b>' + esc(trText(x.name)) + '</b><small>' + sxHour(x.date) + '</small></button>'; }).join('') + '</div>';
+  var pl = progLabel(s);
+  h += '<header class="sx-head"><span>' + dayName(d.getDay()).toUpperCase() + ' ' + d.getDate() + ' ' + L(['JANV.','FÉVR.','MARS','AVR.','MAI','JUIN','JUIL.','AOÛT','SEPT.','OCT.','NOV.','DÉC.'], ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'])[d.getMonth()] + ' ' + d.getFullYear() + ' · ' + sxHour(s.date) + '</span><h1>' + esc(trText(s.name)) + '</h1>' + (pl ? '<p>' + esc(pl) + '</p>' : '') + '</header>';
+  if(ui.hEdit === s.id) return h + histEditor(s) + '</div>' + nav('hist');
+  var nW = 0, nWarm = 0, rs = [];
+  s.exercises.forEach(function(e){ e.sets.forEach(function(x){ if(x.warm) nWarm++; else nW++; if(x.rest > 0) rs.push(x.rest); }); });
+  var avg = rs.length ? Math.round(rs.reduce(function(a, b){ return a + b; }, 0) / rs.length) : null;
+  h += '<div class="sx-stats"><div><b>' + mmss(s.dur || 0) + '</b><small>' + L('DURÉE', 'LENGTH') + '</small></div><div><b>' + nW + '</b><small>' + L('SÉRIES', 'SETS') + (nWarm ? ' · +' + nWarm + ' W' : '') + '</small></div><div><b>' + fmtT(sessVol(s)) + '</b><small>' + L('VOLUME', 'VOLUME') + '</small></div><div><b>' + (avg != null ? sxRest(avg) : '—') + '</b><small>' + L('REPOS MOYEN', 'AVG REST') + '</small></div></div>';
+  if((s.prs || []).length) h += '<p class="sx-pr">★ ' + plural(s.prs.length, 'record') + ' · ' + s.prs.map(function(n){ return esc(exDisp(n)); }).join(', ') + '</p>';
+  h += '<div class="sx-list">';
+  s.exercises.forEach(function(e){
+    var k = 0, work = e.sets.filter(function(x){ return !x.warm; }), best = -1, bv = 0, pr = (s.prs || []).indexOf(e.name) >= 0;
+    e.sets.forEach(function(x, i){ if(x.warm) return; var v = score(e.name, x.w, x.r); if(v > bv){ bv = v; best = i; } });
+    var g = exGroup(e.name);
+    h += '<section class="sx-ex"><button class="sx-exh m7-row" data-a="fiche" data-n="' + esc(e.name) + '">' + m7Th(e.name) + '<span><b>' + esc(exDisp(e.name)) + '</b><small>' + (g && g !== 'Autre' ? esc(trText(g)) + ' · ' : '') + plural(work.length, L('série', 'set')) + '</small></span><i aria-hidden="true">›</i></button>';
+    h += '<div class="sx-sets"><div class="sx-r sx-rh"><span>' + L('SÉRIE', 'SET') + '</span><span>' + (exType(e.name) === 'w' ? uLblU() + ' × REPS' : exType(e.name) === 'time' ? L('DURÉE', 'TIME') : 'REPS') + '</span><span>' + L('REPOS', 'REST') + '</span></div>';
+    e.sets.forEach(function(x, i){
+      var tag = x.warm ? 'W' : ++k, top = pr && i === best;
+      h += '<div class="sx-r' + (x.warm ? ' warm' : '') + (top ? ' top' : '') + '"><span class="sx-n">' + tag + '</span><span class="sx-v">' + fmtS(e.name, x.w, x.r).replace('×', ' × ') + (top ? '<em>★ ' + L('record', 'record') + '</em>' : '') + '</span><span class="sx-rest">' + (sxRest(x.rest) || '—') + '</span></div>';
+    });
+    h += '</div>' + (e.note ? '<p class="sx-note">' + esc(e.note) + '</p>' : '') + '</section>';
+  });
+  h += '</div>';
+  if(!rs.length) h += '<p class="sx-hint">' + L('Les temps de repos sont enregistrés pour les séances faites avec le minuteur de l\'appli.', 'Rest times are saved for sessions done with the app\'s timer.') + '</p>';
+  h += shBtn(s.id) + aiCopyBtn(s.id) + anCmpBtn(s.id);
+  if(!S.active) h += '<button class="m3-primary m4-cta sx-redo" data-a="m6redo" data-id="' + esc(s.id) + '">' + L('REFAIRE CETTE SÉANCE', 'DO THIS SESSION AGAIN') + ' <span>→</span></button>';
+  h += histTools(s);
+  return h + '</div>' + nav('hist');
+}
 function vHist(){
   /* 03.12.2026 : le Journal se découpe en trois vues (Calendrier, Progrès, Records) au lieu d'un seul long défilement.
      Chaque total dit sur quelle période il porte. */
