@@ -3466,7 +3466,7 @@ var CHANGELOG = [
   {v:'1.22', d:'04.12.26', t:'Tes progrès sur la durée',
    summary:['Journal › Analyser plusieurs séances : choisis une séance (ex. Upper A) et une période, ou coche des jours sur un calendrier. Pour chaque exercice : progrès, plateau ou trop peu de données, avec la courbe de ta meilleure série.','Copier pour une IA propose maintenant cette séance seule ou les 4, 8 ou 12 dernières du même nom.'],
    sections:[
-    {t:'Journal', items:['Bouton « Analyser plusieurs séances » en haut du Journal, dans les trois vues.','Mode Même séance : la séance (la dernière faite par défaut), choisie dans une liste : ton programme actuel ouvert en haut, puis les autres programmes repliés (nombre de séances, date de la dernière), du plus récent au plus ancien, puis les séances sans programme. Une recherche apparaît à partir de 8 programmes et la période (1 mois, 3 mois, 6 mois, 1 an ou tout, ton dernier choix est gardé). Les séances de moins de 15 min sont décochées, un tap pour les remettre.','Les séances importées, ou dont le modèle a été supprimé ou réinstallé, sont rattachées à la séance du même nom. Une séance du même nom dans un autre programme est incluse et signalée, avec un bouton pour la retirer.','Mode Calendrier : chaque jour d\'entraînement affiche le nom court de sa séance. Un tap coche ou décoche le jour et montre son contenu dessous (séance, programme, exercices), avec « Cocher toutes les … du mois ».','Analyse : nombre de séances, volume moyen (3 premières contre 3 dernières), puis chaque exercice avec sa première et sa dernière meilleure série, le progrès, ou « Plateau » quand rien de mieux depuis 3 séances ou plus. Un exercice ajouté, remplacé ou retiré en cours de route affiche sur combien de séances il a été fait. Purement factuel.','« Comparer avec les précédentes » sous une séance ouverte du Journal.']},
+    {t:'Journal', items:['Bouton « Analyser plusieurs séances » en haut du Journal, dans les trois vues.','Mode Même séance : la séance (la dernière faite par défaut), choisie dans une liste : ton programme actuel ouvert en haut, puis les autres programmes repliés (nombre de séances, date de la dernière), du plus récent au plus ancien, puis les séances sans programme. Une recherche apparaît à partir de 8 programmes et la période (1 mois, 3 mois, 6 mois, 1 an ou tout, ton dernier choix est gardé). Les séances de moins de 15 min sont décochées, un tap pour les remettre.','Les séances importées, ou dont le modèle a été supprimé ou réinstallé, sont rattachées à la séance du même nom, variantes comprises (« Upper B (variante) », « Upper B - Zero To Hero », « Upper B copie »). Une séance du même nom dans un autre programme est incluse et signalée, avec un bouton pour la retirer.','Mode Calendrier : chaque jour d\'entraînement affiche le nom court de sa séance. Un tap coche ou décoche le jour et montre son contenu dessous (séance, programme, exercices), avec « Cocher toutes les … du mois ».','Analyse : nombre de séances, volume moyen (3 premières contre 3 dernières), puis chaque exercice avec sa première et sa dernière meilleure série, le progrès, ou « Plateau » quand rien de mieux depuis 3 séances ou plus. Un exercice ajouté, remplacé ou retiré en cours de route affiche sur combien de séances il a été fait. Purement factuel.','« Comparer avec les précédentes » sous une séance ouverte du Journal.']},
     {t:'Copier pour une IA', items:['Choix entre cette séance seule (le détail comme avant) et les 4, 8 ou 12 dernières séances du même nom. Le dernier choix est gardé.','Le texte de plusieurs séances est compact : le bilan de chaque exercice, puis une ligne par séance, et une demande d\'analyse des progrès et des plateaux.','« Voir l\'analyse de ces séances » ouvre le même bilan dans l\'appli.']}
    ]},
   {v:'1.21', d:'03.12.26', t:'Une série, un geste',
@@ -8246,7 +8246,7 @@ function anWMap(){
   if(AN_WM.s === s) return AN_WM.m;
   AN_KC = {};
   var m = {};
-  (act ? [act] : []).concat(realProgs()).forEach(function(p){ if(!p || p.demo || p.free) return; p.workouts.forEach(function(w){ var f = fold(w.name); if(f && !m[f]) m[f] = w.id; }); });
+  (act ? [act] : []).concat(realProgs()).forEach(function(p){ if(!p || p.demo || p.free) return; p.workouts.forEach(function(w){ var f = fold(w.name); if(f && !m[f]) m[f] = w.id; var b = anBase(w.name); if(b && !m['~' + b]) m['~' + b] = w.id; }); });
   AN_WM = {s:s, m:m}; return m;
 }
 var AN_KC = {};
@@ -8254,10 +8254,15 @@ function anKey(h){
   var m = anWMap(); if(AN_KC[h.id]) return AN_KC[h.id];
   var k;
   if(h.pid && prog(h.pid)) k = 'p:' + h.pid;
-  else { var f = fold(h.name), w = m[f]; k = w ? 'p:' + w : 'n:' + f; }
+  else { var f = fold(h.name), w = m[f] || m['~' + anBase(h.name)]; k = w ? 'p:' + w : 'n:' + f; }
   return (AN_KC[h.id] = k);
 }
-function anTwins(key){ var f = fold(anName(key)); return anKeys().filter(function(k){ return k !== key && fold(anName(k)) === f; }); }
+/* nom de base d'une séance : « Upper B (variante) », « Upper B - Zero To Hero », « Upper B copie » → « upper b » */
+function anBase(n){
+  var s = String(n || '').replace(/\([^)]*\)/g, ' ').split(/\s+[-–—·|:]\s+/)[0];
+  return fold(s).replace(/\b(variante|variant|copie|copy|bis|nouvelle|new)\b/g, ' ').replace(/\s+/g, ' ').trim() || fold(n);
+}
+function anTwins(key){ var f = anBase(anName(key)); return anKeys().filter(function(k){ return k !== key && anBase(anName(k)) === f; }); }
 function anSameKeys(){ var a = ui.an, inc = a.inc || {}; return [a.key].concat(anTwins(a.key).filter(function(k){ return inc[k] !== false; })); }
 function anLast(key){ var a = dnReal(); for(var i = a.length - 1; i >= 0; i--) if(anKey(a[i]) === key) return a[i]; return null; }
 function anName(key){
@@ -8560,8 +8565,8 @@ function vAnaRes(){
 /* ---------- copier pour une IA : cette séance ou les N dernières du même nom ---------- */
 function aiAskList(id){
   var rec = S.history.filter(function(h){ return h.id === id; })[0]; if(!rec || rec.demo) return [];
-  var k = anKey(rec), f = fold(anName(k));
-  return dnReal().filter(function(h){ return (anKey(h) === k || fold(anName(anKey(h))) === f) && h.date <= rec.date; });
+  var k = anKey(rec), f = anBase(anName(k));
+  return dnReal().filter(function(h){ return (anKey(h) === k || anBase(anName(anKey(h))) === f) && h.date <= rec.date; });
 }
 function aiAsk(id){
   var same = aiAskList(id);
