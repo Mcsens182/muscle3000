@@ -614,7 +614,7 @@ html.hud .an-rows{border-radius:var(--h-r,6px)}html.club .an-rows{border:2px sol
 html.hud .an-d.sel{background:var(--h-fill)!important;color:var(--h-on)!important}html.hud .an-d{border-radius:var(--h-r,6px)!important}html.hud .an-d.pv{outline-color:var(--h-fill)}
 html.club .an-d.sel{background:var(--c-or)!important;color:#FFF6E4!important}html.club .an-d.pv{outline-color:var(--c-brown)}
 .an-pv{background:var(--m3-card);border:1px solid var(--m3-line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:3px}
-.an-pv small{font-size:11px;color:var(--m3-muted);font-weight:700}.an-pv b{font-size:15px;font-weight:800}.an-pv p{margin:2px 0 4px;font-size:12px;color:var(--m3-muted);line-height:1.45}
+.an-pv small{font-size:11px;color:var(--m3-muted);font-weight:700}.an-pv .an-pvp{font-weight:600}.an-prog{margin:-2px 0 0;font-size:12px;color:var(--m3-muted)}.an-pv b{font-size:15px;font-weight:800}.an-pv p{margin:2px 0 4px;font-size:12px;color:var(--m3-muted);line-height:1.45}
 .an-pvb{display:flex;flex-direction:column;gap:2px}.an-pvb button{min-height:40px;border:0!important;background:transparent!important;padding:0!important;text-align:left;color:var(--m3-ink)!important;font-size:13px;font-weight:700;box-shadow:none!important}
 .an-pvb button+button{color:var(--m3-muted)!important;font-weight:600}
 html.hud .an-pv{border-radius:var(--h-r,6px)}html.club .an-pv{border:2px solid var(--c-brown)}
@@ -3408,7 +3408,7 @@ var CHANGELOG = [
   {v:'1.22', d:'04.12.26', t:'Tes progrès sur la durée',
    summary:['Journal › Analyser plusieurs séances : choisis une séance (ex. Upper A) et une période, ou coche des jours sur un calendrier. Pour chaque exercice : progrès, plateau ou trop peu de données, avec la courbe de ta meilleure série.','Copier pour une IA propose maintenant cette séance seule ou les 4, 8 ou 12 dernières du même nom.'],
    sections:[
-    {t:'Journal', items:['Bouton « Analyser plusieurs séances » en haut du Journal, dans les trois vues.','Mode Même séance : la séance (la dernière faite par défaut) et la période (1 mois, 3 mois, 6 mois, 1 an ou tout, ton dernier choix est gardé). Les séances de moins de 15 min sont décochées, un tap pour les remettre.','Mode Calendrier : chaque jour d\'entraînement affiche le nom court de sa séance. Un tap coche ou décoche le jour et montre son contenu dessous, avec « Cocher toutes les … du mois ».','Analyse : nombre de séances, volume moyen (3 premières contre 3 dernières), puis chaque exercice avec sa première et sa dernière meilleure série, le progrès, ou « Plateau » quand rien de mieux depuis 3 séances ou plus. Un exercice ajouté, remplacé ou retiré en cours de route affiche sur combien de séances il a été fait. Purement factuel.','« Comparer avec les précédentes » sous une séance ouverte du Journal.']},
+    {t:'Journal', items:['Bouton « Analyser plusieurs séances » en haut du Journal, dans les trois vues.','Mode Même séance : la séance, rangée par programme avec le programme rappelé dessous (la dernière faite par défaut) et la période (1 mois, 3 mois, 6 mois, 1 an ou tout, ton dernier choix est gardé). Les séances de moins de 15 min sont décochées, un tap pour les remettre.','Mode Calendrier : chaque jour d\'entraînement affiche le nom court de sa séance. Un tap coche ou décoche le jour et montre son contenu dessous (séance, programme, exercices), avec « Cocher toutes les … du mois ».','Analyse : nombre de séances, volume moyen (3 premières contre 3 dernières), puis chaque exercice avec sa première et sa dernière meilleure série, le progrès, ou « Plateau » quand rien de mieux depuis 3 séances ou plus. Un exercice ajouté, remplacé ou retiré en cours de route affiche sur combien de séances il a été fait. Purement factuel.','« Comparer avec les précédentes » sous une séance ouverte du Journal.']},
     {t:'Copier pour une IA', items:['Choix entre cette séance seule (le détail comme avant) et les 4, 8 ou 12 dernières séances du même nom. Le dernier choix est gardé.','Le texte de plusieurs séances est compact : le bilan de chaque exercice, puis une ligne par séance, et une demande d\'analyse des progrès et des plateaux.','« Voir l\'analyse de ces séances » ouvre le même bilan dans l\'appli.']}
    ]},
   {v:'1.21', d:'03.12.26', t:'Une série, un geste',
@@ -8128,6 +8128,10 @@ function anName(key){
   if(key && key.indexOf('p:') === 0){ var w = prog(key.slice(2)); if(w) return trText(w.name); }
   var h = anLast(key); return h ? trText(h.name) : '';
 }
+function anProg(key){
+  if(key && key.indexOf('p:') === 0){ var p = wkProg(key.slice(2)); if(p) return trText(p.name); }
+  var h = anLast(key); return h && h.pname ? h.pname : L('Hors programme', 'No program');
+}
 function anKeys(){ /* séances distinctes, la plus récente d'abord */
   var seen = {}, out = [], a = dnReal();
   for(var i = a.length - 1; i >= 0; i--){ var k = anKey(a[i]); if(!seen[k]){ seen[k] = 1; out.push(k); } }
@@ -8155,10 +8159,13 @@ function anOpen(o){
 }
 /* abréviation d'une séance pour le calendrier : la même que dans le calendrier du Journal (« Upper A » → UP A) */
 function anAbbr(){
-  var map = {}, used = {};
-  anKeys().slice().reverse().forEach(function(k){
-    var a = shortName(anName(k)) || '?';
-    if(used[a]){ used[a]++; a = a.slice(0, 5) + used[a]; } else used[a] = 1;
+  /* si deux séances donnent la même abréviation (« Séance A », « Séance libre »), on prend 4 lettres du 1er mot + 3 du dernier */
+  var ks = anKeys(), base = {}, cnt = {}, map = {}, used = {};
+  ks.forEach(function(k){ base[k] = shortName(anName(k)) || '?'; cnt[base[k]] = (cnt[base[k]] || 0) + 1; });
+  ks.slice().reverse().forEach(function(k){
+    var a = base[k];
+    if(cnt[a] > 1){ var w = (anName(k) || '?').trim().split(/\s+/); a = w[0].slice(0, 4) + (w.length > 1 ? ' ' + w[w.length - 1].slice(0, 3) : ''); }
+    if(used[a]){ used[a]++; a = a + used[a]; } else used[a] = 1;
     map[k] = a;
   });
   return map;
@@ -8303,7 +8310,13 @@ function vAnaPick(){
 function anPickSame(){
   var a = ui.an, h = '', keys = anKeys();
   if(keys.indexOf(a.key) < 0) a.key = keys[0];
-  h += '<label class="an-lbl" for="an-key">' + L('SÉANCE', 'SESSION') + '</label><select class="field an-sel" id="an-key" data-an="key">' + keys.map(function(k){ return '<option value="' + esc(k) + '"' + (k === a.key ? ' selected' : '') + '>' + esc(anName(k)) + '</option>'; }).join('') + '</select>';
+  /* 04.12.2026 : séances rangées par programme (le programme utilisé le plus récemment d'abord) */
+  var grp = [], gi = {};
+  keys.forEach(function(k){ var p = anProg(k); if(gi[p] == null){ gi[p] = grp.length; grp.push({p:p, ks:[]}); } grp[gi[p]].ks.push(k); });
+  h += '<label class="an-lbl" for="an-key">' + L('SÉANCE', 'SESSION') + '</label><select class="field an-sel" id="an-key" data-an="key">' + grp.map(function(g){
+    return '<optgroup label="' + esc(g.p) + '">' + g.ks.map(function(k){ return '<option value="' + esc(k) + '"' + (k === a.key ? ' selected' : '') + '>' + esc(anName(k)) + '</option>'; }).join('') + '</optgroup>';
+  }).join('') + '</select>';
+  h += '<p class="an-prog">' + L('Programme : ', 'Program: ') + esc(anProg(a.key)) + '</p>';
   h += '<span class="an-lbl">' + L('PÉRIODE', 'PERIOD') + '</span><div class="m3s-seg an-seg">' + AN_PER.map(function(p){ var on = anPer() === p[0]; return '<button data-a="anper" data-p="' + p[0] + '" class="' + (on ? 'on' : '') + '" aria-pressed="' + on + '">' + L(p[2], p[3]) + '</button>'; }).join('') + '</div>';
   var all = anSame(), on = all.filter(anOn);
   h += anGo(on.length);
@@ -8338,7 +8351,7 @@ function anPickCal(){
   if(a.pv != null && byDay[a.pv]){
     byDay[a.pv].forEach(function(x){
       var on = !!a.sel[x.id], k = anKey(x);
-      h += '<div class="an-pv"><small>' + esc(anDay(x.date)) + '</small><b>' + esc(trText(x.name)) + ' · ' + Math.max(1, Math.round((x.dur || 0) / 60)) + ' min</b><p>' + x.exercises.map(function(e){ return esc(exDisp(e.name)); }).join(' · ') + '</p>';
+      h += '<div class="an-pv"><small>' + esc(anDay(x.date)) + '</small><b>' + esc(trText(x.name)) + ' · ' + Math.max(1, Math.round((x.dur || 0) / 60)) + ' min</b><small class="an-pvp">' + esc(anProg(k)) + '</small><p>' + x.exercises.map(function(e){ return esc(exDisp(e.name)); }).join(' · ') + '</p>';
       h += '<div class="an-pvb"><button data-a="anpick" data-id="' + esc(x.id) + '">' + (on ? L('Retirer de la sélection', 'Remove from selection') : L('+ Ajouter à la sélection', '+ Add to selection')) + '</button><button data-a="anmonth" data-k="' + esc(k) + '">' + L('Cocher toutes les ', 'Tick every ') + esc(anName(k)) + L(' du mois', ' this month') + '</button></div></div>';
     });
   }
@@ -8346,7 +8359,7 @@ function anPickCal(){
   h += anGo(sel.length);
   if(sel.length){
     h += '<div class="an-lbl an-lblr"><span>' + sel.length + ' ' + (sel.length > 1 ? L('séances choisies', 'sessions picked') : L('séance choisie', 'session picked')) + '</span><button data-a="anclr">' + L('Tout retirer', 'Clear all') + '</button></div>';
-    h += '<div class="an-rows">' + sel.slice().reverse().map(function(x){ return '<div class="an-row on an-srow"><span><b>' + esc(anDay(x.date)) + '</b><small>' + esc(trText(x.name)) + '</small></span><button data-a="anpick" data-id="' + esc(x.id) + '" aria-label="' + L('Retirer', 'Remove') + '">×</button></div>'; }).join('') + '</div>';
+    h += '<div class="an-rows">' + sel.slice().reverse().map(function(x){ return '<div class="an-row on an-srow"><span><b>' + esc(anDay(x.date)) + '</b><small>' + esc(trText(x.name)) + ' · ' + esc(anProg(anKey(x))) + '</small></span><button data-a="anpick" data-id="' + esc(x.id) + '" aria-label="' + L('Retirer', 'Remove') + '">×</button></div>'; }).join('') + '</div>';
   }
   return h;
 }
