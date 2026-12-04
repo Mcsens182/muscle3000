@@ -647,6 +647,17 @@ html.hud .an-ex{border-radius:var(--h-r,6px)}html.club .an-ex{border:2px solid v
 #aic .aic-see{min-height:44px;border:0!important;background:transparent!important;color:var(--m3-ink)!important;font-weight:700;font-size:13px;text-decoration:underline;text-underline-offset:3px;box-shadow:none!important}
 html.hud #aic .sh-go{background:var(--h-fill)!important;color:var(--h-on)!important}html.hud #aic .aic-o.on{border-color:var(--h-fill)!important}
 html.club #aic .sh-go{background:var(--c-or)!important;color:#FFF6E4!important}html.club #aic .aic-o.on{border-color:var(--c-brown)!important}
+.an-kbtn{display:flex!important;align-items:center;gap:10px;width:100%;min-height:58px;padding:8px 16px!important;border:1px solid var(--m3-line)!important;border-radius:16px!important;background:var(--m3-card)!important;color:var(--m3-ink)!important;text-align:left;box-shadow:none!important}
+.an-kbtn span{flex:1;display:flex;flex-direction:column;gap:1px}.an-kbtn b{font-size:16px;font-weight:800}.an-kbtn small{font-size:12px;color:var(--m3-muted);font-weight:600}.an-kbtn i{font-style:normal;font-size:14px;color:var(--m3-muted)}
+.an-kbtn.open{border-color:var(--m3-ink)!important}
+.an-klist{display:flex;flex-direction:column;background:var(--m3-card);border:1px solid var(--m3-line);border-radius:16px;padding:6px 0;margin-top:-4px}
+.an-kg{font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--m3-muted);padding:12px 16px 4px}
+.an-ksub{font-size:12px;font-weight:800;color:var(--m3-ink);padding:8px 16px 2px 16px}
+.an-kopt.sub{padding-left:28px!important}
+.an-kopt{display:flex!important;justify-content:space-between;align-items:center;width:100%;min-height:46px;padding:0 16px!important;border:0!important;border-radius:0!important;background:transparent!important;color:var(--m3-ink)!important;font-size:15px;font-weight:600;text-align:left;box-shadow:none!important}
+.an-kopt.on{font-weight:800}.an-kopt i{font-style:normal;color:var(--m3-accent)}
+html.hud .an-kbtn,html.hud .an-klist{border-radius:var(--h-r,6px)!important}html.hud .an-kbtn.open{border-color:var(--h-fill)!important}html.hud .an-kopt i{color:var(--h-fill)}
+html.club .an-kbtn,html.club .an-klist{border:2px solid var(--c-brown)!important}html.club .an-kopt i{color:var(--c-or)}
 </style>
 </head><body>
 
@@ -3408,7 +3419,7 @@ var CHANGELOG = [
   {v:'1.22', d:'04.12.26', t:'Tes progrès sur la durée',
    summary:['Journal › Analyser plusieurs séances : choisis une séance (ex. Upper A) et une période, ou coche des jours sur un calendrier. Pour chaque exercice : progrès, plateau ou trop peu de données, avec la courbe de ta meilleure série.','Copier pour une IA propose maintenant cette séance seule ou les 4, 8 ou 12 dernières du même nom.'],
    sections:[
-    {t:'Journal', items:['Bouton « Analyser plusieurs séances » en haut du Journal, dans les trois vues.','Mode Même séance : la séance, rangée par programme avec le programme rappelé dessous (la dernière faite par défaut) et la période (1 mois, 3 mois, 6 mois, 1 an ou tout, ton dernier choix est gardé). Les séances de moins de 15 min sont décochées, un tap pour les remettre.','Mode Calendrier : chaque jour d\'entraînement affiche le nom court de sa séance. Un tap coche ou décoche le jour et montre son contenu dessous (séance, programme, exercices), avec « Cocher toutes les … du mois ».','Analyse : nombre de séances, volume moyen (3 premières contre 3 dernières), puis chaque exercice avec sa première et sa dernière meilleure série, le progrès, ou « Plateau » quand rien de mieux depuis 3 séances ou plus. Un exercice ajouté, remplacé ou retiré en cours de route affiche sur combien de séances il a été fait. Purement factuel.','« Comparer avec les précédentes » sous une séance ouverte du Journal.']},
+    {t:'Journal', items:['Bouton « Analyser plusieurs séances » en haut du Journal, dans les trois vues.','Mode Même séance : la séance (la dernière faite par défaut), choisie dans une liste avec ton programme actuel en haut, puis les autres programmes chacun sous son nom, puis les séances sans programme et la période (1 mois, 3 mois, 6 mois, 1 an ou tout, ton dernier choix est gardé). Les séances de moins de 15 min sont décochées, un tap pour les remettre.','Mode Calendrier : chaque jour d\'entraînement affiche le nom court de sa séance. Un tap coche ou décoche le jour et montre son contenu dessous (séance, programme, exercices), avec « Cocher toutes les … du mois ».','Analyse : nombre de séances, volume moyen (3 premières contre 3 dernières), puis chaque exercice avec sa première et sa dernière meilleure série, le progrès, ou « Plateau » quand rien de mieux depuis 3 séances ou plus. Un exercice ajouté, remplacé ou retiré en cours de route affiche sur combien de séances il a été fait. Purement factuel.','« Comparer avec les précédentes » sous une séance ouverte du Journal.']},
     {t:'Copier pour une IA', items:['Choix entre cette séance seule (le détail comme avant) et les 4, 8 ou 12 dernières séances du même nom. Le dernier choix est gardé.','Le texte de plusieurs séances est compact : le bilan de chaque exercice, puis une ligne par séance, et une demande d\'analyse des progrès et des plateaux.','« Voir l\'analyse de ces séances » ouvre le même bilan dans l\'appli.']}
    ]},
   {v:'1.21', d:'03.12.26', t:'Une série, un geste',
@@ -8310,13 +8321,28 @@ function vAnaPick(){
 function anPickSame(){
   var a = ui.an, h = '', keys = anKeys();
   if(keys.indexOf(a.key) < 0) a.key = keys[0];
-  /* 04.12.2026 : séances rangées par programme (le programme utilisé le plus récemment d'abord) */
-  var grp = [], gi = {};
-  keys.forEach(function(k){ var p = anProg(k); if(gi[p] == null){ gi[p] = grp.length; grp.push({p:p, ks:[]}); } grp[gi[p]].ks.push(k); });
-  h += '<label class="an-lbl" for="an-key">' + L('SÉANCE', 'SESSION') + '</label><select class="field an-sel" id="an-key" data-an="key">' + grp.map(function(g){
-    return '<optgroup label="' + esc(g.p) + '">' + g.ks.map(function(k){ return '<option value="' + esc(k) + '"' + (k === a.key ? ' selected' : '') + '>' + esc(anName(k)) + '</option>'; }).join('') + '</optgroup>';
-  }).join('') + '</select>';
-  h += '<p class="an-prog">' + L('Programme : ', 'Program: ') + esc(anProg(a.key)) + '</p>';
+  /* 04.12.2026 : choix de la séance dans une liste déroulante maison : programme actuel en haut,
+     puis « Autres programmes » rangés chacun sous leur nom, puis les séances sans programme */
+  var act = activeProg(), cur = [], oth = [], oi = {}, free = [];
+  keys.forEach(function(k){
+    var p = k.indexOf('p:') === 0 ? wkProg(k.slice(2)) : null;
+    if(p && act && p.id === act.id) cur.push(k);
+    else if(p && !p.free){ if(oi[p.id] == null){ oi[p.id] = oth.length; oth.push({n:trText(p.name), ks:[]}); } oth[oi[p.id]].ks.push(k); }
+    else free.push(k);
+  });
+  var opt = function(k, sub){ var on = k === a.key; return '<button class="an-kopt' + (sub === true ? ' sub' : '') + (on ? ' on' : '') + '" data-a="ankey" data-k="' + esc(k) + '" aria-pressed="' + on + '"><span>' + esc(anName(k)) + '</span>' + (on ? '<i aria-hidden="true">✓</i>' : '') + '</button>'; };
+  h += '<span class="an-lbl">' + L('SÉANCE', 'SESSION') + '</span>';
+  h += '<button class="an-kbtn' + (a.pk ? ' open' : '') + '" data-a="ankp" aria-expanded="' + !!a.pk + '"><span><b>' + esc(anName(a.key)) + '</b><small>' + esc(anProg(a.key)) + '</small></span><i aria-hidden="true">' + (a.pk ? '▴' : '▾') + '</i></button>';
+  if(a.pk){
+    h += '<div class="an-klist">';
+    if(cur.length) h += '<div class="an-kg">' + L('PROGRAMME ACTUEL · ', 'CURRENT PROGRAM · ') + esc(trText(act.name)).toUpperCase() + '</div>' + cur.map(opt).join('');
+    if(oth.length){
+      h += '<div class="an-kg">' + L('AUTRES PROGRAMMES', 'OTHER PROGRAMS') + '</div>';
+      oth.forEach(function(g){ h += '<div class="an-ksub">' + esc(g.n) + '</div>' + g.ks.map(function(k){ return opt(k, true); }).join(''); });
+    }
+    if(free.length) h += '<div class="an-kg">' + L('SANS PROGRAMME', 'NO PROGRAM') + '</div>' + free.map(opt).join('');
+    h += '</div>';
+  }
   h += '<span class="an-lbl">' + L('PÉRIODE', 'PERIOD') + '</span><div class="m3s-seg an-seg">' + AN_PER.map(function(p){ var on = anPer() === p[0]; return '<button data-a="anper" data-p="' + p[0] + '" class="' + (on ? 'on' : '') + '" aria-pressed="' + on + '">' + L(p[2], p[3]) + '</button>'; }).join('') + '</div>';
   var all = anSame(), on = all.filter(anOn);
   h += anGo(on.length);
@@ -8421,7 +8447,7 @@ document.addEventListener('change', function(ev){
 document.addEventListener('click', function(ev){
   var el = ev.target.closest && ev.target.closest('[data-a]'); if(!el) return;
   var act = el.getAttribute('data-a');
-  if(['anopen','ancmp','anclose','anback','anmode','anper','antog','anres','anmo','anday','anpick','anmonth','anclr','ancopy','aicopy','aicx','aicn','aicgo','aicsee'].indexOf(act) < 0) return;
+  if(['anopen','ancmp','ankp','ankey','anclose','anback','anmode','anper','antog','anres','anmo','anday','anpick','anmonth','anclr','ancopy','aicopy','aicx','aicn','aicgo','aicsee'].indexOf(act) < 0) return;
   ev.stopImmediatePropagation(); ev.preventDefault();
   var a = ui.an, id = el.getAttribute('data-id');
   if(act === 'aicopy'){ aiAsk(id); return; }
@@ -8444,6 +8470,8 @@ document.addEventListener('click', function(ev){
   if(!a) return;
   if(act === 'anclose'){ ui.screen = ui.anBack && ui.anBack !== 'ana' ? ui.anBack : 'hist'; ui.an = null; render(); window.scrollTo(0, 0); return; }
   if(act === 'anback'){ a.step = 'pick'; render(); window.scrollTo(0, 0); return; }
+  if(act === 'ankp'){ a.pk = !a.pk; render(); return; }
+  if(act === 'ankey'){ a.key = el.getAttribute('data-k'); a.tog = {}; a.pk = false; render(); return; }
   if(act === 'anmode'){ a.mode = el.getAttribute('data-m'); render(); return; }
   if(act === 'anper'){ S.settings.anPer = el.getAttribute('data-p'); a.tog = {}; save(); render(); return; }
   if(act === 'antog'){ var x = S.history.filter(function(h){ return h.id === id; })[0]; if(x) a.tog[id] = !anOn(x); render(); return; }
