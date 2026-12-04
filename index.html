@@ -572,6 +572,82 @@ html.hud body button.ed7-t.w{background:transparent!important;color:var(--h-fill
 html.club body button.ed7-t.w{background:var(--c-mus)!important;color:var(--c-brown)!important}
 html.club body input.ed7-title,html.hud body input.ed7-title{background:transparent!important;border:0!important;box-shadow:none!important}
 </style>
+<style id="an-v127">
+/* 04.12.2026 : analyser plusieurs séances + copie des dernières séances */
+.an-entry{display:flex!important;align-items:center;gap:12px;width:100%;min-height:60px;margin:12px 0 4px;padding:12px 16px!important;border-radius:18px!important;border:1px solid var(--m3-line)!important;background:var(--m3-card)!important;color:var(--m3-ink)!important;text-align:left}
+.an-entry svg{width:24px;height:24px;flex:none;fill:none;stroke:var(--m3-accent);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.an-entry span{flex:1;display:flex;flex-direction:column;gap:2px}.an-entry b{font-size:15px;font-weight:800}.an-entry small{font-size:12px;color:var(--m3-muted);font-weight:500}.an-entry i{font-style:normal;font-size:18px}
+html.hud .an-entry{border-radius:var(--h-r,6px)!important;border-color:var(--h-fill)!important}html.hud .an-entry svg{stroke:var(--h-fill)}
+html.club .an-entry{border:2px solid var(--c-brown)!important;border-radius:16px!important}html.club .an-entry svg{stroke:var(--c-or)}
+.an-cmp{display:flex!important;justify-content:center;align-items:center;gap:6px;width:100%;min-height:44px;margin-top:6px;border:0!important;background:transparent!important;color:var(--m3-ink)!important;font-size:13px;font-weight:700;text-decoration:underline;text-underline-offset:3px;box-shadow:none!important}
+.an{display:flex;flex-direction:column;gap:10px;padding-bottom:120px}
+.an-top>button{border:0!important;background:transparent!important;padding:0!important;min-height:44px;font-weight:700;color:var(--m3-ink)!important;box-shadow:none!important}
+.an-head span{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--m3-muted)}.an-head h1{font-size:28px;line-height:1.1;margin:4px 0 2px;font-weight:800;letter-spacing:-.02em}
+.an-lbl{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--m3-muted);margin-top:6px}
+.an-lblr{display:flex;justify-content:space-between;align-items:center}.an-lblr button{border:0!important;background:transparent!important;color:var(--m3-muted)!important;font-size:12px;font-weight:700;min-height:36px;padding:0!important;letter-spacing:0;box-shadow:none!important}
+.an-seg{margin:0}
+.an-sel{width:100%;min-height:48px;font-size:16px;font-weight:700}
+.an-go{width:100%;min-height:54px;margin-top:6px;border:0!important;border-radius:16px!important;background:var(--m3-ink)!important;color:var(--m3-card)!important;font-weight:800;font-size:15px}
+html.hud .an-go{background:var(--h-fill)!important;color:var(--h-on)!important;border-radius:var(--h-r,6px)!important}
+html.club .an-go{background:var(--c-or)!important;color:#FFF6E4!important;border:3px solid var(--c-brown)!important;box-shadow:3px 3px 0 var(--c-brown)!important}
+.an-rows{display:flex;flex-direction:column;background:var(--m3-card);border:1px solid var(--m3-line);border-radius:18px;overflow:hidden}
+.an-row{display:flex!important;align-items:center;gap:12px;width:100%;min-height:54px;padding:8px 14px!important;border:0!important;border-top:1px solid var(--m3-line)!important;border-radius:0!important;background:transparent!important;color:var(--m3-ink)!important;text-align:left;box-shadow:none!important}
+.an-row:first-child{border-top:0!important}
+.an-row span{flex:1;display:flex;flex-direction:column;gap:1px}.an-row b{font-size:14px;font-weight:700}.an-row small{font-size:12px;color:var(--m3-muted)}
+.an-row:not(.on) b{color:var(--m3-muted)}
+.an-ck{width:24px;height:24px;flex:none;border-radius:7px;border:2px solid var(--m3-line);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:14px;font-weight:900}
+.an-row.on .an-ck{background:var(--m3-ink);border-color:var(--m3-ink);color:var(--m3-card)}
+html.hud .an-row.on .an-ck{background:var(--h-fill);border-color:var(--h-fill);color:var(--h-on)}html.club .an-row.on .an-ck{background:var(--c-or);border-color:var(--c-brown);color:#FFF6E4}
+.an-srow button{min-width:44px;min-height:44px;border:0!important;background:transparent!important;color:var(--m3-muted)!important;font-size:20px;padding:0!important;box-shadow:none!important}
+html.hud .an-rows{border-radius:var(--h-r,6px)}html.club .an-rows{border:2px solid var(--c-brown)}
+.an-empty,.an-hint{color:var(--m3-muted);font-size:13px;margin:2px 0}
+.an-mo{display:flex;justify-content:space-between;align-items:center;margin-top:6px}.an-mo b{font-size:16px;font-weight:800}
+.an-mo button{min-width:44px;min-height:44px;border:0!important;background:transparent!important;color:var(--m3-ink)!important;font-size:24px;padding:0!important;box-shadow:none!important}.an-mo button.off{opacity:.25}
+.an-cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.an-cal em{font-style:normal;font-size:11px;font-weight:700;color:var(--m3-muted);padding:2px 0}
+.an-d{min-height:46px;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:13px;color:var(--m3-muted);border-radius:12px!important;padding:0!important;border:0!important;background:transparent!important;box-shadow:none!important}
+.an-d small{font-size:9px;font-weight:800;letter-spacing:.02em;line-height:1;white-space:nowrap;overflow:hidden;max-width:100%}
+.an-d.has{background:var(--m3-tint,rgba(0,0,0,.05))!important;color:var(--m3-ink)!important;font-weight:700}
+.an-d.sel{background:var(--m3-ink)!important;color:var(--m3-card)!important}
+.an-d.part{box-shadow:inset 0 0 0 2px var(--m3-ink)!important}
+.an-d.pv{outline:2px solid var(--m3-accent);outline-offset:1px}
+html.hud .an-d.sel{background:var(--h-fill)!important;color:var(--h-on)!important}html.hud .an-d{border-radius:var(--h-r,6px)!important}html.hud .an-d.pv{outline-color:var(--h-fill)}
+html.club .an-d.sel{background:var(--c-or)!important;color:#FFF6E4!important}html.club .an-d.pv{outline-color:var(--c-brown)}
+.an-pv{background:var(--m3-card);border:1px solid var(--m3-line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:3px}
+.an-pv small{font-size:11px;color:var(--m3-muted);font-weight:700}.an-pv b{font-size:15px;font-weight:800}.an-pv p{margin:2px 0 4px;font-size:12px;color:var(--m3-muted);line-height:1.45}
+.an-pvb{display:flex;flex-direction:column;gap:2px}.an-pvb button{min-height:40px;border:0!important;background:transparent!important;padding:0!important;text-align:left;color:var(--m3-ink)!important;font-size:13px;font-weight:700;box-shadow:none!important}
+.an-pvb button+button{color:var(--m3-muted)!important;font-weight:600}
+html.hud .an-pv{border-radius:var(--h-r,6px)}html.club .an-pv{border:2px solid var(--c-brown)}
+.an-kpi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.an-kpi div{background:var(--m3-card);border:1px solid var(--m3-line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:2px}
+.an-kpi small{font-size:10px;font-weight:800;letter-spacing:.12em;color:var(--m3-muted)}.an-kpi b{font-size:26px;font-weight:800;letter-spacing:-.02em}.an-kpi em{font-style:normal;font-size:12px;color:var(--m3-muted)}
+html.hud .an-kpi div{border-radius:var(--h-r,6px)}html.club .an-kpi div{border:2px solid var(--c-brown)}
+.an-ex{background:var(--m3-card);border:1px solid var(--m3-line);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.an-exh{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.an-exh b{font-size:15px;font-weight:800}
+.an-badge{flex:none;font-size:11px;font-weight:800;padding:3px 9px;border-radius:99px;background:var(--m3-tint,rgba(0,0,0,.06));color:var(--m3-muted);white-space:nowrap}
+.st-up .an-badge{background:color-mix(in srgb,#1f9d55 16%,transparent);color:#1f8a4c}
+.st-plat .an-badge{background:color-mix(in srgb,#d98a00 18%,transparent);color:#a86700}
+html.hud .st-up .an-badge{color:var(--h-fill);background:color-mix(in srgb,var(--h-fill) 16%,transparent)}
+.an-exm{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;font-weight:700}
+.an-spark{width:110px;height:28px;flex:none}.an-spark polyline{fill:none;stroke:var(--m3-accent);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+html.hud .an-spark polyline{stroke:var(--h-fill)}html.club .an-spark polyline{stroke:var(--c-or)}
+.st-few .an-spark polyline,.st-down .an-spark polyline{stroke:var(--m3-muted)}
+.an-ex p{margin:0;font-size:12px;color:var(--m3-muted);line-height:1.45}
+html.hud .an-ex{border-radius:var(--h-r,6px)}html.club .an-ex{border:2px solid var(--c-brown)}
+#aic{position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
+#aic .sh-in{width:min(480px,100vw);box-sizing:border-box;background:var(--m3-card,#fff);color:var(--m3-ink,#111);border-radius:26px 26px 0 0;padding:14px 18px calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px}
+#aic .sh-top{display:flex;justify-content:space-between;align-items:center}#aic .sh-top b{font-size:17px;font-weight:800}
+#aic .sh-top button{min-width:44px;min-height:44px;border:0!important;background:transparent!important;font-size:18px;color:inherit!important;padding:0!important;box-shadow:none!important}
+#aic .aic-opts{display:flex;flex-direction:column;gap:6px}
+#aic .aic-o{display:flex!important;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 12px!important;border:1px solid var(--m3-line)!important;border-radius:14px!important;background:transparent!important;color:inherit!important;text-align:left;box-shadow:none!important}
+#aic .aic-o.on{border:2px solid var(--m3-ink)!important}
+#aic .aic-o i{font-style:normal;font-size:18px;width:20px;text-align:center}
+#aic .aic-o span{display:flex;flex-direction:column;gap:1px}#aic .aic-o b{font-size:14px;font-weight:800}#aic .aic-o small{font-size:12px;color:var(--m3-muted)}
+#aic .sh-go{min-height:54px;border:0!important;border-radius:16px!important;background:var(--m3-ink,#111)!important;color:var(--m3-card,#fff)!important;font-weight:800;font-size:15px;letter-spacing:.04em}
+#aic .aic-see{min-height:44px;border:0!important;background:transparent!important;color:var(--m3-ink)!important;font-weight:700;font-size:13px;text-decoration:underline;text-underline-offset:3px;box-shadow:none!important}
+html.hud #aic .sh-go{background:var(--h-fill)!important;color:var(--h-on)!important}html.hud #aic .aic-o.on{border-color:var(--h-fill)!important}
+html.club #aic .sh-go{background:var(--c-or)!important;color:#FFF6E4!important}html.club #aic .aic-o.on{border-color:var(--c-brown)!important}
+</style>
 </head><body>
 
 <style>
@@ -3329,6 +3405,12 @@ function showShare(){
    anything added then removed the same day is left out. Hidden extras (double tap on a coloris,
    the shape button) stay out on purpose: they are meant to be found. */
 var CHANGELOG = [
+  {v:'1.22', d:'04.12.26', t:'Tes progrès sur la durée',
+   summary:['Journal › Analyser plusieurs séances : choisis une séance (ex. Upper A) et une période, ou coche des jours sur un calendrier. Pour chaque exercice : progrès, plateau ou trop peu de données, avec la courbe de ta meilleure série.','Copier pour une IA propose maintenant cette séance seule ou les 4, 8 ou 12 dernières du même nom.'],
+   sections:[
+    {t:'Journal', items:['Bouton « Analyser plusieurs séances » en haut du Journal, dans les trois vues.','Mode Même séance : la séance (la dernière faite par défaut) et la période (1 mois, 3 mois, 6 mois, 1 an ou tout, ton dernier choix est gardé). Les séances de moins de 15 min sont décochées, un tap pour les remettre.','Mode Calendrier : chaque jour d\'entraînement affiche le nom court de sa séance. Un tap coche ou décoche le jour et montre son contenu dessous, avec « Cocher toutes les … du mois ».','Analyse : nombre de séances, volume moyen (3 premières contre 3 dernières), puis chaque exercice avec sa première et sa dernière meilleure série, le progrès, ou « Plateau » quand rien de mieux depuis 3 séances ou plus. Un exercice ajouté, remplacé ou retiré en cours de route affiche sur combien de séances il a été fait. Purement factuel.','« Comparer avec les précédentes » sous une séance ouverte du Journal.']},
+    {t:'Copier pour une IA', items:['Choix entre cette séance seule (le détail comme avant) et les 4, 8 ou 12 dernières séances du même nom. Le dernier choix est gardé.','Le texte de plusieurs séances est compact : le bilan de chaque exercice, puis une ligne par séance, et une demande d\'analyse des progrès et des plateaux.','« Voir l\'analyse de ces séances » ouvre le même bilan dans l\'appli.']}
+   ]},
   {v:'1.21', d:'03.12.26', t:'Une série, un geste',
    summary:['Une seule horloge en haut de la séance, et des séries pré-remplies : la charge que tu valides descend sur les séries suivantes, et la règle « top set puis −10 % » est appliquée pour de vrai. Un tap sur le rond suffit.','Le repos de l\'exercice est annoncé une seule fois, le Journal se range en trois vues (Calendrier, Progrès, Records) et la carte des muscles passe à six groupes.'],
    sections:[
@@ -4338,6 +4420,7 @@ function render(){
   else if(ui.screen === 'prog') html = vProg();
   else if(ui.screen === 'glo'){ ui.screen = 'prog'; ui.progTab = 'ex'; html = vProg(); }
   else if(ui.screen === 'year') html = vYear();
+  else if(ui.screen === 'ana') html = vAna();
   else if(ui.screen === 'news') html = vNews();
   else if(ui.screen === 'done') html = vDone();
   else html = vHome();
@@ -4915,6 +4998,7 @@ function vHist(){
   var v = ui.histV === 'prog' || ui.histV === 'rec' ? ui.histV : 'cal';
   var h=restBar()+'<header class="m3-page-head"><span class="m3-eyebrow">'+L('JOURNAL','LOG')+'</span><h1>'+L('Ce que tu as','What you have')+'<br><em>'+L('accompli.','achieved.')+'</em></h1></header>';
   h+='<div class="m3s-seg jv-seg" role="tablist" aria-label="'+L('Vue du journal','Log view')+'">'+[['cal',L('Calendrier','Calendar')],['prog',L('Progrès','Progress')],['rec',L('Records','Records')]].map(function(o){ var on=v===o[0]; return '<button role="tab" data-a="histv" data-v="'+o[0]+'" class="'+(on?'on':'')+'" aria-selected="'+on+'">'+o[1]+'</button>'; }).join('')+'</div>';
+  h+=anEntry();
   if(v==='rec'){
     if(!S.history.length) return h+'<div class="m3-empty">'+L('Tes records apparaîtront ici après ta première séance.','Your records will show here after your first session.')+'</div>'+nav('hist');
     return h+m3RecSection()+nav('hist');
@@ -4935,7 +5019,7 @@ function vHist(){
   var hcur=null;
   list.slice().reverse().forEach(function(s){var wk0=weekStartOf(s.date); if(wk0!==hcur){hcur=wk0; h+='<div class="m3-hweek"><b>'+L('Semaine du ','Week of ')+fmtDate(wk0)+'</b><span>'+plural(hwk[wk0].n,L('séance','session'))+' · '+fmtT(hwk[wk0].v)+'</span></div>';}
     var open=ui.openHist===s.id; h+='<div class="m3-history-card"><button data-a="hist" data-id="'+esc(s.id)+'"><span><b>'+esc(trText(s.name))+'</b><small>'+progPrefix(s)+fmtDate(s.date)+' · '+mmss(s.dur)+'</small></span><strong>'+fmtT(sessVol(s))+'</strong></button>';
-    if(open){s.exercises.forEach(function(e){h+='<div class="m3-history-ex"><span>'+esc(exDisp(e.name))+'</span><b>'+e.sets.filter(function(x){return !x.warm;}).map(function(x){return fmtS(e.name,x.w,x.r);}).join(' · ')+'</b></div>';}); h+=shBtn(s.id)+aiCopyBtn(s.id);}
+    if(open){s.exercises.forEach(function(e){h+='<div class="m3-history-ex"><span>'+esc(exDisp(e.name))+'</span><b>'+e.sets.filter(function(x){return !x.warm;}).map(function(x){return fmtS(e.name,x.w,x.r);}).join(' · ')+'</b></div>';}); h+=shBtn(s.id)+aiCopyBtn(s.id)+anCmpBtn(s.id);}
     h+='</div>';});
   h+='</section>'; return h+nav('hist');
 }
@@ -6890,7 +6974,7 @@ function m6HistSheet(){
     var sets = e.sets.filter(function(t){ return !t.warm && t.r != null; }), nw = e.sets.filter(function(t){ return t.warm; }).length;
     h += '<div class="m3s-row m6-static m7-row">' + m7Th(e.name) + '<span>' + esc(exDisp(e.name)) + '<small>' + (nw ? nw + ' W · ' : '') + (sets.length ? sets.map(function(t){ return fmtS(e.name, t.w, t.r); }).join(' · ') : '—') + '</small></span></div>';
   });
-  h += '</div>' + shBtn(x.id) + aiCopyBtn(x.id);
+  h += '</div>' + shBtn(x.id) + aiCopyBtn(x.id) + anCmpBtn(x.id);
   var tw = x.pid ? prog(x.pid) : null, tp = x.pid ? wkProg(x.pid) : null;
   if(!S.active){
     h += '<p class="m6-hint">' + (tw ? L('Mêmes exercices, mêmes séries, charges proposées à partir de cette séance. Le modèle « ', 'Same exercises, same sets, weights suggested from this session. The “') + esc(trText(tw.name)) + L(' » ne change pas.', '” template does not change.') : L('Mêmes exercices, mêmes séries, charges proposées à partir de cette séance.', 'Same exercises, same sets, weights suggested from this session.')) + '</p>';
@@ -8031,7 +8115,347 @@ function aiCopy(id){
 document.addEventListener('click', function(ev){
   var el = ev.target.closest && ev.target.closest('[data-a="aicopy"]'); if(!el) return;
   ev.stopImmediatePropagation(); ev.preventDefault();
-  aiCopy(el.getAttribute('data-id'));
+  aiAsk(el.getAttribute('data-id'));
+}, true);
+
+/* ================= 04.12.2026 : ANALYSER PLUSIEURS SÉANCES + COPIE DES DERNIÈRES SÉANCES (SW v127) ================= */
+/* Une « même séance » se reconnaît à son modèle (pid) : un renommage ne casse pas le regroupement. Sans modèle, au nom.
+   Tout est factuel : progrès, plateaux, présence de chaque exercice. Pas de conseil. */
+var AN_PER = [['1m', 1, '1 mois', '1 month'], ['3m', 3, '3 mois', '3 months'], ['6m', 6, '6 mois', '6 months'], ['1y', 12, '1 an', '1 year'], ['all', 0, 'Tout', 'All']];
+function anKey(h){ return h.pid ? 'p:' + h.pid : 'n:' + h.name; }
+function anLast(key){ var a = dnReal(); for(var i = a.length - 1; i >= 0; i--) if(anKey(a[i]) === key) return a[i]; return null; }
+function anName(key){
+  if(key && key.indexOf('p:') === 0){ var w = prog(key.slice(2)); if(w) return trText(w.name); }
+  var h = anLast(key); return h ? trText(h.name) : '';
+}
+function anKeys(){ /* séances distinctes, la plus récente d'abord */
+  var seen = {}, out = [], a = dnReal();
+  for(var i = a.length - 1; i >= 0; i--){ var k = anKey(a[i]); if(!seen[k]){ seen[k] = 1; out.push(k); } }
+  return out;
+}
+function anShort(h){ return (h.dur || 0) > 0 && h.dur < 900; }
+function anPer(){ var p = S.settings.anPer; return AN_PER.some(function(x){ return x[0] === p; }) ? p : '3m'; }
+function anSince(){
+  var m = AN_PER.filter(function(x){ return x[0] === anPer(); })[0][1]; if(!m) return 0;
+  var d = new Date(); d.setHours(0, 0, 0, 0); d.setMonth(d.getMonth() - m); return d.getTime();
+}
+function anOn(h){ var t = ui.an.tog[h.id]; return t != null ? t : !anShort(h); }
+function anSame(){ var since = anSince(), k = ui.an.key; return dnReal().filter(function(h){ return anKey(h) === k && h.date >= since; }); }
+function anList(){
+  if(ui.an.mode === 'cal') return dnReal().filter(function(h){ return ui.an.sel[h.id]; });
+  return anSame().filter(anOn);
+}
+function anOpen(o){
+  o = o || {};
+  if(ui.screen !== 'ana') ui.anBack = ui.screen === 'year' ? 'hist' : ui.screen;
+  var keys = anKeys();
+  ui.an = {mode:o.mode || 'same', key:o.key || keys[0] || null, step:o.step || 'pick', sel:o.sel || {}, tog:{}, mo:0, pv:null};
+  ui.histSheet = null; ui.daySheet = null; ui.openHist = null;
+  ui.screen = 'ana'; render(); window.scrollTo(0, 0);
+}
+/* abréviation d'une séance pour le calendrier : la même que dans le calendrier du Journal (« Upper A » → UP A) */
+function anAbbr(){
+  var map = {}, used = {};
+  anKeys().slice().reverse().forEach(function(k){
+    var a = shortName(anName(k)) || '?';
+    if(used[a]){ used[a]++; a = a.slice(0, 5) + used[a]; } else used[a] = 1;
+    map[k] = a;
+  });
+  return map;
+}
+
+/* ---------- calculs ---------- */
+function anBest(name, sets){ var b = null; sets.forEach(function(s){ var v = score(name, s.w, s.r); if(v > 0 && (!b || v > b.v)) b = {w:s.w, r:s.r, v:v}; }); return b; }
+function anDelta(name, a, b){
+  var t = exType(name);
+  if(t === 'w'){
+    if((b.w || 0) !== (a.w || 0)) return (b.w > a.w ? '+' : '−') + kg(Math.abs(b.w - a.w)) + ' ' + uLbl();
+    if(b.r !== a.r) return (b.r > a.r ? '+' : '−') + Math.abs(b.r - a.r) + ' reps';
+    return '=';
+  }
+  if((b.w || 0) !== (a.w || 0)) return (b.w > a.w ? '+' : '−') + kg(Math.abs((b.w || 0) - (a.w || 0))) + ' ' + uLbl();
+  return (b.r > a.r ? '+' : b.r < a.r ? '−' : '') + (b.r === a.r ? '=' : Math.abs(b.r - a.r) + (t === 'time' ? ' s' : ' reps'));
+}
+function anCalc(list){
+  list = list.slice().sort(function(a, b){ return a.date - b.date; });
+  var n = list.length, r = {n:n, list:list, ex:[]};
+  if(!n) return r;
+  var k = Math.max(1, Math.min(3, Math.floor(n / 2))), va = 0, vb = 0;
+  list.slice(0, k).forEach(function(h){ va += sessVol(h); }); list.slice(-k).forEach(function(h){ vb += sessVol(h); });
+  r.volA = va / k; r.volB = vb / k; r.volK = k;
+  /* ordre : celui de la séance la plus récente, puis les exercices qui n'y sont plus */
+  var names = [];
+  for(var i = n - 1; i >= 0; i--) list[i].exercises.forEach(function(e){ if(names.indexOf(e.name) < 0) names.push(e.name); });
+  names.forEach(function(name){
+    var occ = [];
+    list.forEach(function(h, i){
+      var ws = []; h.exercises.forEach(function(e){ if(e.name === name) e.sets.forEach(function(s){ if(!s.warm && s.r != null) ws.push(s); }); });
+      var b = anBest(name, ws); if(b) occ.push({i:i, date:h.date, ws:ws, b:b});
+    });
+    if(!occ.length) return;
+    var run = -1, lastImp = 0, top = null;
+    occ.forEach(function(o, j){ if(o.b.v > run){ run = o.b.v; lastImp = j; top = o; } });
+    var x = {name:name, occ:occ, a:occ[0].b, b:occ[occ.length - 1].b, top:top, stall:occ.length - 1 - lastImp};
+    x.st = occ.length < 3 ? 'few' : x.stall >= 3 ? 'plat' : x.b.v > x.a.v ? 'up' : x.b.v < x.a.v ? 'down' : 'flat';
+    x.d = anDelta(name, x.a, x.b);
+    x.since = occ[0].i > 0 ? occ[0].date : null;
+    x.until = occ[occ.length - 1].i < n - 1 ? occ[occ.length - 1].date : null;
+    var lw = occ[occ.length - 1].ws.filter(function(s){ return s.lo; })[0];
+    x.tg = lw ? lw.lo + (lw.hi && lw.hi !== lw.lo ? '–' + lw.hi : '') : '';
+    r.ex.push(x);
+  });
+  return r;
+}
+function anPct(a, b){ if(!a) return ''; var p = Math.round((b - a) / a * 100); return (p > 0 ? '+' : p < 0 ? '−' : '') + Math.abs(p) + ' %'; }
+function anTitle(list){
+  var c = {}, ks = [];
+  list.forEach(function(h){ var k = anKey(h); if(!c[k]){ c[k] = 0; ks.push(k); } c[k]++; });
+  if(ks.length === 1) return anName(ks[0]);
+  return ks.map(function(k){ return anName(k) + ' ×' + c[k]; }).join(' · ');
+}
+function anStLabel(x){
+  return x.st === 'few' ? L('Trop peu de données', 'Not enough data')
+    : x.st === 'plat' ? L('Plateau', 'Plateau')
+    : x.st === 'up' ? x.d
+    : x.st === 'down' ? x.d
+    : L('Stable', 'Steady');
+}
+function anFacts(x, n){
+  var f = [];
+  if(x.st === 'plat') f.push(L('Meilleure série ', 'Best set ') + fmtS(x.name, x.top.b.w, x.top.b.r) + L(' le ', ' on ') + fmtDate(x.top.date) + L(', rien de mieux depuis ', ', nothing better for ') + plural(x.stall, L('séance', 'session')));
+  if(x.occ.length < n) f.push(x.occ.length + L(' séances sur ', ' of ') + n + (x.since ? L(' · depuis le ', ' · since ') + fmtDate(x.since) : '') + (x.until ? L(' · plus fait depuis le ', ' · not done since ') + fmtDate(x.until) : ''));
+  return f;
+}
+function anSpark(x){
+  if(x.occ.length < 2) return '';
+  var vs = x.occ.map(function(o){ return o.b.v; }), mn = Math.min.apply(null, vs), mx = Math.max.apply(null, vs), W = 120, H = 30;
+  var pts = vs.map(function(v, i){ return Math.round(i / (vs.length - 1) * W) + ',' + (mx === mn ? H / 2 : Math.round(H - 3 - (v - mn) / (mx - mn) * (H - 6))); }).join(' ');
+  return '<svg class="an-spark" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + pts + '"/></svg>';
+}
+
+/* ---------- texte pour l'IA ---------- */
+function anText(list){
+  var c = anCalc(list), L0 = c.list, n = c.n, out = [];
+  if(!n) return '';
+  var y = function(t){ var d = new Date(t); return fmtDate(t) + '.' + d.getFullYear(); };
+  out.push('MUSCLE 3000 — ' + L('Analyse de ', 'Review of ') + n + L(' séances', ' sessions') + ' · ' + anTitle(L0) + ' · ' + y(L0[0].date) + ' → ' + y(L0[n - 1].date));
+  var pn = L0[n - 1].pname || '';
+  if(pn) out.push(L('Programme : ', 'Program: ') + pn);
+  out.push(L('Dates : ', 'Dates: ') + L0.map(function(h){ return fmtDate(h.date) + (anTitle(L0) !== trText(h.name) && anKey(h) !== anKey(L0[0]) || anTitle(L0).indexOf(' ×') >= 0 ? ' (' + trText(h.name) + ')' : ''); }).join(', '));
+  if(n > 1) out.push(L('Volume moyen par séance : ', 'Average volume per session: ') + fmtT(c.volA) + ' → ' + fmtT(c.volB) + ' (' + anPct(c.volA, c.volB) + L(', ' + c.volK + ' premières vs ' + c.volK + ' dernières)', ', first ' + c.volK + ' vs last ' + c.volK + ')'));
+  out.push(L('Charges en ', 'Weights in ') + uLbl() + L('. Pour chaque exercice : bilan, puis les séries de travail de chaque séance (charge × reps).', '. For each exercise: summary, then the working sets of each session (weight × reps).'));
+  out.push('');
+  c.ex.forEach(function(x, i){
+    var g = exGroup(x.name);
+    out.push((i + 1) + '. ' + exDisp(x.name) + (g && g !== 'Autre' ? ' (' + trText(g) + ')' : '') + ' — ' + x.occ.length + '/' + n + L(' séances', ' sessions') + (x.tg ? L(' · cible ', ' · target ') + x.tg + (exType(x.name) === 'time' ? ' s' : ' reps') : ''));
+    var bil = fmtS(x.name, x.a.w, x.a.r) + ' → ' + fmtS(x.name, x.b.w, x.b.r);
+    if(x.st === 'plat') bil += L(' · plateau : meilleure série ', ' · plateau: best set ') + fmtS(x.name, x.top.b.w, x.top.b.r) + L(' le ', ' on ') + fmtDate(x.top.date) + L(', rien de mieux depuis ', ', nothing better for ') + plural(x.stall, L('séance', 'session'));
+    else if(x.st === 'few') bil += L(' · trop peu de séances pour une tendance', ' · too few sessions for a trend');
+    else if(x.st === 'up') bil += L(' · en progrès (', ' · improving (') + x.d + ')';
+    else if(x.st === 'down') bil += L(' · en baisse (', ' · down (') + x.d + ')';
+    else bil += L(' · stable', ' · steady');
+    if(x.since) bil += L(' · apparu le ', ' · added on ') + fmtDate(x.since);
+    if(x.until) bil += L(' · plus fait depuis le ', ' · not done since ') + fmtDate(x.until);
+    out.push('   ' + L('Bilan : ', 'Summary: ') + bil);
+    out.push('   ' + x.occ.map(function(o){ return fmtDate(o.date) + ' ' + o.ws.map(function(s){ return fmtS(x.name, s.w, s.r); }).join(', '); }).join(' | '));
+  });
+  out.push('');
+  out.push(L('Analyse ces séances dans leur ensemble : progression de chaque exercice, plateaux, causes probables (charge, volume, repos, ordre des exercices, régularité), puis des ajustements concrets (charges, reps, séries, repos) pour les prochaines semaines. Un exercice présent sur une partie des séances seulement a été ajouté, retiré ou remplacé en cours de route.',
+    'Review these sessions as a whole: progress on each exercise, plateaus, likely causes (load, volume, rest, exercise order, consistency), then concrete adjustments (weights, reps, sets, rest) for the coming weeks. An exercise present in only some sessions was added, removed or swapped along the way.'));
+  return out.join('\n');
+}
+function anClip(txt, msg){
+  var ok = function(){ toast(msg); };
+  var fail = function(){ toast(L('Copie impossible sur ce téléphone', 'Copy not possible on this phone')); };
+  var fallback = function(){
+    try{
+      var ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, txt.length); var done = document.execCommand('copy'); ta.remove();
+      if(done) ok(); else fail();
+    }catch(e){ fail(); }
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, fallback); else fallback();
+}
+
+/* ---------- écrans ---------- */
+function anEntry(){
+  if(dnReal().length < 2) return '';
+  return '<button class="an-entry" data-a="anopen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19h16M6 15l4-5 3 3 5-7"/></svg><span><b>' + L('Analyser plusieurs séances', 'Review several sessions') + '</b><small>' + L('Progrès et plateaux sur la durée', 'Progress and plateaus over time') + '</small></span><i aria-hidden="true">→</i></button>';
+}
+function anCmpBtn(id){
+  var h = S.history.filter(function(x){ return x.id === id; })[0]; if(!h || h.demo) return '';
+  var k = anKey(h), n = dnReal().filter(function(x){ return anKey(x) === k; }).length;
+  if(n < 2) return '';
+  return '<button class="an-cmp" data-a="ancmp" data-id="' + esc(id) + '">' + L('Comparer avec les précédentes', 'Compare with previous ones') + ' <span aria-hidden="true">→</span></button>';
+}
+function vAna(){
+  if(!ui.an) ui.an = {mode:'same', key:anKeys()[0] || null, step:'pick', sel:{}, tog:{}, mo:0, pv:null};
+  return restBar() + '<div class="an">' + (ui.an.step === 'res' ? vAnaRes() : vAnaPick()) + '</div>' + nav('hist');
+}
+function vAnaPick(){
+  var a = ui.an, h = '';
+  h += '<div class="an-top"><button data-a="anclose">← ' + L('Retour', 'Back') + '</button></div>';
+  h += '<header class="an-head"><span>' + L('JOURNAL', 'LOG') + '</span><h1>' + L('Analyser plusieurs séances', 'Review several sessions') + '</h1></header>';
+  if(!anKeys().length) return h + '<p class="an-empty">' + L('Termine quelques séances et tu pourras les analyser ici.', 'Finish a few sessions and you can review them here.') + '</p>';
+  h += '<div class="m3s-seg an-seg">' + [['same', L('Même séance', 'Same session')], ['cal', L('Calendrier', 'Calendar')]].map(function(o){ return '<button data-a="anmode" data-m="' + o[0] + '" class="' + (a.mode === o[0] ? 'on' : '') + '" aria-pressed="' + (a.mode === o[0]) + '">' + o[1] + '</button>'; }).join('') + '</div>';
+  return h + (a.mode === 'cal' ? anPickCal() : anPickSame());
+}
+function anPickSame(){
+  var a = ui.an, h = '', keys = anKeys();
+  if(keys.indexOf(a.key) < 0) a.key = keys[0];
+  h += '<label class="an-lbl" for="an-key">' + L('SÉANCE', 'SESSION') + '</label><select class="field an-sel" id="an-key" data-an="key">' + keys.map(function(k){ return '<option value="' + esc(k) + '"' + (k === a.key ? ' selected' : '') + '>' + esc(anName(k)) + '</option>'; }).join('') + '</select>';
+  h += '<span class="an-lbl">' + L('PÉRIODE', 'PERIOD') + '</span><div class="m3s-seg an-seg">' + AN_PER.map(function(p){ var on = anPer() === p[0]; return '<button data-a="anper" data-p="' + p[0] + '" class="' + (on ? 'on' : '') + '" aria-pressed="' + on + '">' + L(p[2], p[3]) + '</button>'; }).join('') + '</div>';
+  var all = anSame(), on = all.filter(anOn);
+  h += anGo(on.length);
+  h += '<div class="an-lbl">' + all.length + ' ' + (all.length > 1 ? L('séances trouvées', 'sessions found') : L('séance trouvée', 'session found')) + (all.length !== on.length ? ' · ' + on.length + L(' cochées', ' ticked') : '') + '</div>';
+  if(!all.length) h += '<p class="an-empty">' + L('Aucune séance de ce nom sur cette période.', 'No session with this name in this period.') + '</p>';
+  h += '<div class="an-rows">' + all.slice().reverse().map(function(x){
+    var c = anOn(x);
+    return '<button class="an-row' + (c ? ' on' : '') + '" data-a="antog" data-id="' + esc(x.id) + '" aria-pressed="' + c + '"><i class="an-ck" aria-hidden="true">' + (c ? '✓' : '') + '</i><span><b>' + esc(anDay(x.date)) + '</b><small>' + Math.max(1, Math.round((x.dur || 0) / 60)) + ' min · ' + fmtT(sessVol(x)) + (anShort(x) ? L(' · courte', ' · short') : '') + '</small></span></button>';
+  }).join('') + '</div>';
+  return h;
+}
+function anDay(t){ return new Date(t).toLocaleDateString(isEN() ? 'en-GB' : 'fr-FR', {weekday:'short', day:'numeric', month:'short'}); }
+function anGo(n){
+  return '<button class="an-go" data-a="anres">' + L('Voir l\'analyse', 'See the review') + ' (' + n + ')</button>';
+}
+function anPickCal(){
+  var a = ui.an, h = '', ab = anAbbr(), now = new Date(), b0 = new Date(now.getFullYear(), now.getMonth() + a.mo, 1), m1 = new Date(b0.getFullYear(), b0.getMonth() + 1, 1);
+  var MN = L(['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'], ['January','February','March','April','May','June','July','August','September','October','November','December'])[b0.getMonth()];
+  var byDay = {};
+  dnReal().forEach(function(x){ if(x.date >= b0.getTime() && x.date < m1.getTime()){ var d = new Date(x.date); d.setHours(0, 0, 0, 0); (byDay[d.getTime()] = byDay[d.getTime()] || []).push(x); } });
+  h += '<div class="an-mo"><button data-a="anmo" data-d="-1" aria-label="' + L('Mois précédent', 'Previous month') + '">‹</button><b>' + MN.charAt(0).toUpperCase() + MN.slice(1) + ' ' + b0.getFullYear() + '</b><button data-a="anmo" data-d="1" aria-label="' + L('Mois suivant', 'Next month') + '"' + (a.mo >= 0 ? ' class="off"' : '') + '>›</button></div>';
+  h += '<div class="an-cal">' + L(['L','M','M','J','V','S','D'], ['M','T','W','T','F','S','S']).map(function(x){ return '<em>' + x + '</em>'; }).join('');
+  var lead = (b0.getDay() + 6) % 7; for(var i = 0; i < lead; i++) h += '<span></span>';
+  for(var d = 1; d <= new Date(b0.getFullYear(), b0.getMonth() + 1, 0).getDate(); d++){
+    var t = new Date(b0.getFullYear(), b0.getMonth(), d).getTime(), ss = byDay[t];
+    if(!ss){ h += '<span class="an-d">' + d + '</span>'; continue; }
+    var ns = ss.filter(function(x){ return a.sel[x.id]; }).length, cls = ns === ss.length ? ' sel' : ns ? ' part' : '';
+    h += '<button class="an-d has' + cls + (a.pv === t ? ' pv' : '') + '" data-a="anday" data-t="' + t + '" aria-pressed="' + (ns > 0) + '">' + d + '<small>' + esc(ab[anKey(ss[0])] || '') + (ss.length > 1 ? ' +' + (ss.length - 1) : '') + '</small></button>';
+  }
+  h += '</div>';
+  h += '<p class="an-hint">' + L('Touche un jour pour le cocher ou le décocher. Son contenu s\'affiche dessous.', 'Tap a day to tick or untick it. Its content shows below.') + '</p>';
+  if(a.pv != null && byDay[a.pv]){
+    byDay[a.pv].forEach(function(x){
+      var on = !!a.sel[x.id], k = anKey(x);
+      h += '<div class="an-pv"><small>' + esc(anDay(x.date)) + '</small><b>' + esc(trText(x.name)) + ' · ' + Math.max(1, Math.round((x.dur || 0) / 60)) + ' min</b><p>' + x.exercises.map(function(e){ return esc(exDisp(e.name)); }).join(' · ') + '</p>';
+      h += '<div class="an-pvb"><button data-a="anpick" data-id="' + esc(x.id) + '">' + (on ? L('Retirer de la sélection', 'Remove from selection') : L('+ Ajouter à la sélection', '+ Add to selection')) + '</button><button data-a="anmonth" data-k="' + esc(k) + '">' + L('Cocher toutes les ', 'Tick every ') + esc(anName(k)) + L(' du mois', ' this month') + '</button></div></div>';
+    });
+  }
+  var sel = dnReal().filter(function(x){ return a.sel[x.id]; });
+  h += anGo(sel.length);
+  if(sel.length){
+    h += '<div class="an-lbl an-lblr"><span>' + sel.length + ' ' + (sel.length > 1 ? L('séances choisies', 'sessions picked') : L('séance choisie', 'session picked')) + '</span><button data-a="anclr">' + L('Tout retirer', 'Clear all') + '</button></div>';
+    h += '<div class="an-rows">' + sel.slice().reverse().map(function(x){ return '<div class="an-row on an-srow"><span><b>' + esc(anDay(x.date)) + '</b><small>' + esc(trText(x.name)) + '</small></span><button data-a="anpick" data-id="' + esc(x.id) + '" aria-label="' + L('Retirer', 'Remove') + '">×</button></div>'; }).join('') + '</div>';
+  }
+  return h;
+}
+function vAnaRes(){
+  var list = anList(), c = anCalc(list), h = '';
+  h += '<div class="an-top"><button data-a="anback">← ' + L('Choix des séances', 'Pick sessions') + '</button></div>';
+  if(c.n < 2) return h + '<p class="an-empty">' + L('Choisis au moins 2 séances.', 'Pick at least 2 sessions.') + '</p>';
+  var L0 = c.list;
+  h += '<header class="an-head"><span>' + fmtDate(L0[0].date) + '.' + new Date(L0[0].date).getFullYear() + ' → ' + fmtDate(L0[c.n - 1].date) + '.' + new Date(L0[c.n - 1].date).getFullYear() + '</span><h1>' + esc(anTitle(L0)) + '</h1></header>';
+  h += '<div class="an-kpi"><div><small>' + L('SÉANCES', 'SESSIONS') + '</small><b>' + c.n + '</b></div><div><small>' + L('VOLUME MOYEN', 'AVG VOLUME') + '</small><b>' + anPct(c.volA, c.volB) + '</b><em>' + fmtT(c.volA) + ' → ' + fmtT(c.volB) + '</em></div></div>';
+  h += aiCopyBtn('an:res').replace('data-a="aicopy"', 'data-a="ancopy"');
+  h += '<div class="an-lbl">' + L('PAR EXERCICE', 'BY EXERCISE') + '</div>';
+  c.ex.forEach(function(x){
+    var f = anFacts(x, c.n);
+    h += '<div class="an-ex st-' + x.st + '"><div class="an-exh"><b>' + esc(exDisp(x.name)) + '</b><span class="an-badge">' + esc(anStLabel(x)) + '</span></div>';
+    h += '<div class="an-exm"><span>' + esc(fmtS(x.name, x.a.w, x.a.r)) + ' → ' + esc(fmtS(x.name, x.b.w, x.b.r)) + '</span>' + anSpark(x) + '</div>';
+    f.forEach(function(t){ h += '<p>' + esc(t) + '</p>'; });
+    h += '</div>';
+  });
+  h += '<p class="an-hint">' + L('Meilleure série de chaque séance (1RM estimé pour les charges). Purement factuel.', 'Best set of each session (estimated 1RM for weights). Facts only.') + '</p>';
+  return h;
+}
+
+/* ---------- copier pour une IA : cette séance ou les N dernières du même nom ---------- */
+function aiAskList(id){
+  var rec = S.history.filter(function(h){ return h.id === id; })[0]; if(!rec || rec.demo) return [];
+  var k = anKey(rec);
+  return dnReal().filter(function(h){ return anKey(h) === k && h.date <= rec.date; });
+}
+function aiAsk(id){
+  var same = aiAskList(id);
+  if(same.length < 2){ aiCopy(id); return; }
+  var b = document.getElementById('aic'); if(b) b.remove();
+  b = document.createElement('div'); b.id = 'aic'; b.setAttribute('data-id', id);
+  document.body.appendChild(b); aiAskDraw();
+}
+function aiAskDraw(){
+  var b = document.getElementById('aic'); if(!b) return;
+  var id = b.getAttribute('data-id'), same = aiAskList(id), rec = same[same.length - 1], nm = anName(anKey(rec));
+  var opts = [1].concat([4, 8, 12].filter(function(n){ return n < same.length; })); if(same.length > 1 && opts.indexOf(same.length) < 0 && same.length <= 12) opts.push(same.length);
+  var cur = S.settings.aiN || 1; if(opts.indexOf(cur) < 0) cur = cur > 1 ? opts[opts.length - 1] : 1;
+  b.setAttribute('data-n', cur);
+  var h = '<div class="sh-in" role="dialog" aria-label="' + L('Copier pour une IA', 'Copy for an AI') + '"><div class="sh-top"><b>' + L('Copier pour une IA', 'Copy for an AI') + '</b><button data-a="aicx" aria-label="' + L('Fermer', 'Close') + '">✕</button></div>';
+  h += '<div class="aic-opts">' + opts.map(function(n){
+    var on = n === cur, sub = n === 1 ? L('Le détail série par série, avec les 3 fois d\'avant', 'Set by set, with the 3 previous times') : fmtDate(same[same.length - n].date) + ' → ' + fmtDate(rec.date) + L(' · progrès et plateaux', ' · progress and plateaus');
+    var lab = n === 1 ? L('Cette séance seule', 'This session only') : (n === same.length && n !== 4 && n !== 8 && n !== 12 ? L('Toutes les ', 'All ') + n + ' ' : L('Les ', 'The last ') + n + L(' dernières ', ' ')) + esc(nm);
+    return '<button class="aic-o' + (on ? ' on' : '') + '" data-a="aicn" data-n="' + n + '" aria-pressed="' + on + '"><i aria-hidden="true">' + (on ? '●' : '○') + '</i><span><b>' + lab + '</b><small>' + sub + '</small></span></button>';
+  }).join('') + '</div>';
+  h += '<button class="sh-go" data-a="aicgo">' + L('Copier', 'Copy') + '</button>';
+  if(cur > 1) h += '<button class="aic-see" data-a="aicsee">' + L('Voir l\'analyse de ces séances', 'See the review of these sessions') + ' →</button>';
+  b.innerHTML = trHTML(h + '</div>');
+}
+function aiAskClose(){ var b = document.getElementById('aic'); if(b) b.remove(); }
+
+document.addEventListener('change', function(ev){
+  var el = ev.target; if(!el || el.getAttribute('data-an') !== 'key') return;
+  ui.an.key = el.value; ui.an.tog = {}; render();
+}, true);
+document.addEventListener('click', function(ev){
+  var el = ev.target.closest && ev.target.closest('[data-a]'); if(!el) return;
+  var act = el.getAttribute('data-a');
+  if(['anopen','ancmp','anclose','anback','anmode','anper','antog','anres','anmo','anday','anpick','anmonth','anclr','ancopy','aicopy','aicx','aicn','aicgo','aicsee'].indexOf(act) < 0) return;
+  ev.stopImmediatePropagation(); ev.preventDefault();
+  var a = ui.an, id = el.getAttribute('data-id');
+  if(act === 'aicopy'){ aiAsk(id); return; }
+  if(act === 'aicx'){ aiAskClose(); return; }
+  if(act === 'aicn'){ S.settings.aiN = +el.getAttribute('data-n'); save(); aiAskDraw(); return; }
+  if(act === 'aicgo' || act === 'aicsee'){
+    var bx = document.getElementById('aic'), rid = bx.getAttribute('data-id'), n = +bx.getAttribute('data-n') || 1, same = aiAskList(rid);
+    if(act === 'aicgo'){
+      if(n <= 1) aiCopy(rid); else anClip(anText(same.slice(-n)), L(n + ' séances copiées · colle-les dans ton IA', n + ' sessions copied · paste them into your AI'));
+      aiAskClose(); return;
+    }
+    var sel = {}; same.slice(-n).forEach(function(h){ sel[h.id] = 1; });
+    aiAskClose(); anOpen({mode:'cal', sel:sel, step:'res'}); return;
+  }
+  if(act === 'anopen'){ anOpen(); return; }
+  if(act === 'ancmp'){
+    var rec = S.history.filter(function(h){ return h.id === id; })[0]; if(!rec) return;
+    anOpen({mode:'same', key:anKey(rec), step:'res'}); return;
+  }
+  if(!a) return;
+  if(act === 'anclose'){ ui.screen = ui.anBack && ui.anBack !== 'ana' ? ui.anBack : 'hist'; ui.an = null; render(); window.scrollTo(0, 0); return; }
+  if(act === 'anback'){ a.step = 'pick'; render(); window.scrollTo(0, 0); return; }
+  if(act === 'anmode'){ a.mode = el.getAttribute('data-m'); render(); return; }
+  if(act === 'anper'){ S.settings.anPer = el.getAttribute('data-p'); a.tog = {}; save(); render(); return; }
+  if(act === 'antog'){ var x = S.history.filter(function(h){ return h.id === id; })[0]; if(x) a.tog[id] = !anOn(x); render(); return; }
+  if(act === 'anres'){
+    var n2 = anList().length;
+    if(n2 < 2){ toast(L('Choisis au moins 2 séances', 'Pick at least 2 sessions')); return; }
+    a.step = 'res'; render(); window.scrollTo(0, 0); return;
+  }
+  if(act === 'anmo'){ var d = +el.getAttribute('data-d'); if(d > 0 && a.mo >= 0) return; a.mo += d; a.pv = null; render(); return; }
+  if(act === 'anday'){
+    var t = +el.getAttribute('data-t'), ss = dnReal().filter(function(h){ var q = new Date(h.date); q.setHours(0, 0, 0, 0); return q.getTime() === t; });
+    if(ss.length === 1){ if(a.sel[ss[0].id]) delete a.sel[ss[0].id]; else a.sel[ss[0].id] = 1; }
+    a.pv = t; render(); return;
+  }
+  if(act === 'anpick'){ if(a.sel[id]) delete a.sel[id]; else a.sel[id] = 1; render(); return; }
+  if(act === 'anmonth'){
+    var k = el.getAttribute('data-k'), now = new Date(), b0 = new Date(now.getFullYear(), now.getMonth() + a.mo, 1).getTime(), m1 = new Date(now.getFullYear(), now.getMonth() + a.mo + 1, 1).getTime();
+    dnReal().forEach(function(h){ if(anKey(h) === k && h.date >= b0 && h.date < m1) a.sel[h.id] = 1; });
+    render(); return;
+  }
+  if(act === 'anclr'){ a.sel = {}; render(); return; }
+  if(act === 'ancopy'){
+    var lst = anList(); if(lst.length < 2) return;
+    anClip(anText(lst), L(lst.length + ' séances copiées · colle-les dans ton IA', lst.length + ' sessions copied · paste them into your AI')); return;
+  }
 }, true);
 
 /* --- Bilan de l'année : chiffres purement factuels sur les séances réelles (hors démo) --- */
