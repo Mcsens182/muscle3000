@@ -8371,7 +8371,7 @@ function anStLabel(x){
 function anFacts(x, n){
   var f = [];
   if(x.st === 'plat') f.push(L('Meilleure série ', 'Best set ') + fmtS(x.name, x.top.b.w, x.top.b.r) + L(' le ', ' on ') + fmtDate(x.top.date) + L(', rien de mieux depuis ', ', nothing better for ') + plural(x.stall, L('séance', 'session')));
-  if(x.occ.length < n) f.push(x.occ.length + L(' séances sur ', ' of ') + n + (x.since ? L(' · depuis le ', ' · since ') + fmtDate(x.since) : '') + (x.until ? L(' · plus fait depuis le ', ' · not done since ') + fmtDate(x.until) : ''));
+  if(x.occ.length < n) f.push(x.occ.length + (x.occ.length > 1 ? L(' séances sur ', ' of ') : L(' séance sur ', ' of ')) + n + (x.since ? L(' · depuis le ', ' · since ') + fmtDate(x.since) : '') + (x.until ? L(' · plus fait depuis le ', ' · not done since ') + fmtDate(x.until) : ''));
   return f;
 }
 function anSpark(x){
