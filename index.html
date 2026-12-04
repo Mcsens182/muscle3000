@@ -3467,7 +3467,8 @@ var CHANGELOG = [
    summary:['Journal › Analyser plusieurs séances : choisis une séance (ex. Upper A) et une période, ou coche des jours sur un calendrier. Pour chaque exercice : progrès, plateau ou trop peu de données, avec la courbe de ta meilleure série.','Copier pour une IA propose maintenant cette séance seule ou les 4, 8 ou 12 dernières du même nom.'],
    sections:[
     {t:'Journal', items:['Bouton « Analyser plusieurs séances » en haut du Journal, dans les trois vues.','Mode Même séance : la séance (la dernière faite par défaut), choisie dans une liste : ton programme actuel ouvert en haut, puis les autres programmes repliés (nombre de séances, date de la dernière), du plus récent au plus ancien, puis les séances sans programme. Une recherche apparaît à partir de 8 programmes et la période (1 mois, 3 mois, 6 mois, 1 an ou tout, ton dernier choix est gardé). Les séances de moins de 15 min sont décochées, un tap pour les remettre.','Les séances importées, ou dont le modèle a été supprimé ou réinstallé, sont rattachées à la séance du même nom, variantes comprises (« Upper B (variante) », « Upper B - Zero To Hero », « Upper B copie »). Une séance du même nom dans un autre programme est incluse et signalée, avec un bouton pour la retirer.','Mode Calendrier : chaque jour d\'entraînement affiche le nom court de sa séance. Un tap coche ou décoche le jour et montre son contenu dessous (séance, programme, exercices), avec « Cocher toutes les … du mois ».','Analyse : nombre de séances, volume moyen (3 premières contre 3 dernières), puis chaque exercice avec sa première et sa dernière meilleure série, le progrès, ou « Plateau » quand rien de mieux depuis 3 séances ou plus. Un exercice ajouté, remplacé ou retiré en cours de route affiche sur combien de séances il a été fait. Purement factuel.','« Comparer avec les précédentes » sous une séance ouverte du Journal.']},
-    {t:'Copier pour une IA', items:['Choix entre cette séance seule (le détail comme avant) et les 4, 8 ou 12 dernières séances du même nom. Le dernier choix est gardé.','Le texte de plusieurs séances est compact : le bilan de chaque exercice, puis une ligne par séance, et une demande d\'analyse des progrès et des plateaux.','« Voir l\'analyse de ces séances » ouvre le même bilan dans l\'appli.']}
+    {t:'Copier pour une IA', items:['Choix entre cette séance seule (le détail comme avant) et les 4, 8 ou 12 dernières séances du même nom. Le dernier choix est gardé.','Le texte de plusieurs séances est compact : le bilan de chaque exercice, puis une ligne par séance, et une demande d\'analyse des progrès et des plateaux.','« Voir l\'analyse de ces séances » ouvre le même bilan dans l\'appli.']},
+    {t:'En séance', items:['Refaire une séance passée reprend ses exercices et son nombre de séries, mais la cible (fourchette de reps) et les temps de repos viennent maintenant du modèle, plus du chrono de la dernière fois. Une série en plus du modèle reprend la cible et le repos de la dernière série.']}
    ]},
   {v:'1.21', d:'03.12.26', t:'Une série, un geste',
    summary:['Une seule horloge en haut de la séance, et des séries pré-remplies : la charge que tu valides descend sur les séries suivantes, et la règle « top set puis −10 % » est appliquée pour de vrai. Un tap sur le rond suffit.','Le repos de l\'exercice est annoncé une seule fois, le Journal se range en trois vues (Calendrier, Progrès, Records) et la carte des muscles passe à six groupes.'],
@@ -7100,32 +7101,45 @@ function m6HistSheet(){
 }
 /* 16.11.2026 : refaire une séance passée à l'identique (exercices, ordre, séries, échauffements, remplacements).
    Si elle venait d'un modèle, on garde le lien (journal, notes, rotation) mais le modèle n'est jamais modifié sans le demander. */
+/* 04.12.2026 : « Refaire cette séance » reprend les exercices et le nombre de séries faits,
+   mais la cible (fourchette, mention) et les temps de repos viennent du modèle, jamais de ce qui a été chronométré. */
+function m6TplFor(name){
+  var b = anBase(name), act = progById(S.settings.activeProg), ps = (act ? [act] : []).concat(realProgs().filter(function(p){ return p !== act; }));
+  for(var i = 0; i < ps.length; i++) for(var j = 0; j < ps[i].workouts.length; j++){ var w = ps[i].workouts[j]; if(w.ex && anBase(w.name) === b) return w; }
+  return null;
+}
+function m6TplEx(name, w){
+  var act = progById(S.settings.activeProg), ps = (act ? [act] : []).concat(realProgs().filter(function(p){ return p !== act; }));
+  var ws = (w ? [w] : []); ps.forEach(function(p){ ws = ws.concat(p.workouts); });
+  for(var i = 0; i < ws.length; i++){ var ex = ws[i].ex || []; for(var k = 0; k < ex.length; k++){ var t = ex[k]; if(t.name === name || (t.v && t.v.indexOf(name) >= 0)) return t; } }
+  return null;
+}
 function m6StartHist(x){
   ssMigrate(); ui.staleOk = false;
   var w = x.pid ? prog(x.pid) : null, used = {};
   if(w && !w.ex) w = null;
+  if(!w) w = m6TplFor(x.name);
   function slot(name){
     if(!w) return -1;
     for(var i = 0; i < w.ex.length; i++){ var t = w.ex[i]; if(!used[i] && (t.name === name || (t.v && t.v.indexOf(name) >= 0))) return i; }
     return -1;
   }
-  var pid = w ? x.pid : null;
+  var pid = w ? (w.id || x.pid) : null;
   S.active = {pid:pid, name:x.name, redo:x.id, redoDate:x.date, start:Date.now(), idx:0, rest:null, exercises:x.exercises.map(function(e){
     var ti = slot(e.name); if(ti >= 0) used[ti] = 1;
-    var t = ti >= 0 ? w.ex[ti] : null;
+    var t = ti >= 0 ? w.ex[ti] : null, src = t || m6TplEx(e.name, w);
     var vars = t && t.v && t.v.length > 1 ? (t.v.indexOf(t.name) < 0 ? [t.name].concat(t.v) : t.v) : null;
-    var work = e.sets.filter(function(s){ return !s.warm; });
-    var tWork = t ? t.s.filter(function(s){ return !s.warm; }) : [];
-    var rest = (t && (tWork.length ? tWork[tWork.length - 1].rest : t.rest)) || (work[0] && work[0].rest) || e.rest || 90;
-    var rs = work.map(function(s){ return s.r || 8; }), flo = rs.length ? Math.min.apply(null, rs) : 8, fhi = rs.length ? Math.max.apply(null, rs) : 12;
-    if(fhi === flo) fhi = flo + 2;
-    var k = 0, ex = {tpl:ti >= 0 ? ti : null, name:e.name, variants:vars, rest:rest, cue:t ? (t.cue || '') : '', note:e.note || lastNote(vars || e.name, pid), sel:null, ss:t ? !!t.ss : false, sets:[]};
+    var tWork = src ? src.s.filter(function(s){ return !s.warm; }) : [], tWarm = src ? src.s.filter(function(s){ return s.warm; }) : [];
+    var lib = libFind(e.name), defRest = lib && lib.c ? 120 : 90;
+    var rest = (src && ((tWork.length ? tWork[tWork.length - 1].rest : 0) || src.rest)) || defRest;
+    var flo = lib && lib.c ? 6 : 8, fhi = lib && lib.c ? 10 : 12; /* exercice absent de tous les modèles : cible par défaut, pas les reps faites */
+    var k = 0, kw = 0, ex = {tpl:ti >= 0 ? ti : null, name:e.name, variants:vars, rest:rest, cue:src ? (src.cue || '') : '', note:e.note || lastNote(vars || e.name, pid), sel:null, ss:t ? !!t.ss : false, sets:[]};
     e.sets.forEach(function(s){
-      if(s.warm){ ex.sets.push({lo:s.lo || s.r || 8, hi:s.hi || s.r || 8, special:null, warm:true, rest:60, done:false, w:null, r:s.r || s.lo || 8}); return; }
-      var ts = tWork[k++];
-      ex.sets.push({lo:s.lo || (ts && ts.lo) || flo, hi:s.hi || (ts && ts.hi) || fhi, special:s.special || null, warm:false, rest:(ts && ts.rest) || rest, done:false, w:null, r:null});
+      if(s.warm){ var tw = tWarm[kw++]; ex.sets.push({lo:s.lo || s.r || 8, hi:s.hi || s.r || 8, special:null, warm:true, rest:(tw && tw.rest) || 60, done:false, w:null, r:s.r || s.lo || 8}); return; }
+      var ts = tWork[k], extra = !ts && tWork.length; if(extra) ts = tWork[tWork.length - 1]; k++;
+      ex.sets.push({lo:ts ? ts.lo : (s.lo || flo), hi:ts ? ts.hi : (s.hi || fhi), special:ts ? (extra ? null : ts.sp || null) : (s.special || null), warm:false, rest:(ts && ts.rest) || rest, done:false, w:null, r:null});
     });
-    if(!ex.sets.length) [0, 1, 2].forEach(function(){ ex.sets.push({lo:flo, hi:fhi, special:null, warm:false, rest:rest, done:false, w:null, r:null}); });
+    if(!ex.sets.length) (tWork.length ? tWork : [{lo:flo, hi:fhi}, {lo:flo, hi:fhi}, {lo:flo, hi:fhi}]).forEach(function(ts){ ex.sets.push({lo:ts.lo, hi:ts.hi, special:ts.sp || null, warm:false, rest:ts.rest || rest, done:false, w:null, r:null}); });
     fillSuggestions(ex); return ex;
   })};
   save(); ui.histSheet = null; ui.screen = 'ex'; ui.confirm = null; window.scrollTo(0, 0); askWake(); render();
