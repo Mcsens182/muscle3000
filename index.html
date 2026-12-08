@@ -2083,6 +2083,34 @@ input.field,select.field,.m3s-seg button{min-height:44px}
 #app > :nth-last-child(2):not(.nav){margin-bottom:0!important}
 </style>
 
+<style id="align-v136">
+/* 08.12.2026 : séries en colonnes, calées sur le × (alSets) ; chiffre en hausse en vert */
+html{--m3-up:#1E8A4A}
+html.dark,html.hud:not(.neg){--m3-up:#4ADE80}
+html.club{--m3-up:#4E7D1E}
+html.club.dark{--m3-up:#9FCF62}
+.m3a{display:inline-flex;align-items:baseline;justify-content:flex-end;font-variant-numeric:tabular-nums;white-space:nowrap}
+.m3a-left{justify-content:flex-start}
+.m3a-s{display:inline-flex;flex:none;align-items:baseline}
+.m3a-s+.m3a-s{margin-left:1.6ch}
+.m3a,.m3a .m3a-s{color:inherit!important;font-weight:inherit!important}
+.m3a i{font-style:normal;display:inline-block;color:inherit;font-weight:inherit;font-size:inherit}
+.m3a .w{width:var(--aw);text-align:right}
+.m3a .x{width:var(--ax);text-align:center;color:var(--m3-muted)}
+.m3a .r{width:var(--ar);text-align:left}
+.m3a i.up{color:var(--m3-up)!important}
+.m3a-list{overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.m3a-list::-webkit-scrollbar{display:none}
+.m3a-list>div{width:max-content;min-width:100%;box-sizing:border-box}
+.m3a-list>div>span:first-child{position:sticky;left:0;z-index:1;background:var(--m3-bg);padding-right:12px}
+.m3-history-ex{display:grid!important;grid-template-columns:minmax(72px,1fr) minmax(0,max-content);align-items:baseline}
+.m3-history-ex>span{min-width:0}
+.m3-history-ex>b{justify-self:end;max-width:100%}
+.m3-history-ex>b:has(.m3a-wide),.m7-row small:has(>.m3a-wide),.fx-end p:has(>.m3a-wide){overflow-x:auto;scrollbar-width:none;flex:0 1 auto;min-width:0}
+.m7-row small:has(>.m3a){display:block}
+.sx-v .m3a{margin-right:8px}
+</style>
+
 <script>
 (function(){
 'use strict';
@@ -3463,6 +3491,12 @@ function showShare(){
    anything added then removed the same day is left out. Hidden extras (double tap on a coloris,
    the shape button) stay out on purpose: they are meant to be found. */
 var CHANGELOG = [
+  {v:'1.23', d:'08.12.26', t:'Séries alignées',
+   summary:['Les séries s\'affichent en colonnes, calées sur le « × » : la série 1 d\'un jour tombe sous la série 1 du jour d\'avant.','Un chiffre en hausse par rapport à la même série de la séance précédente passe en vert.'],
+   sections:[
+    {t:'Partout dans l\'app', items:['Fiche exercice (Dernières séances), Journal, détail d\'une séance, séance passée ouverte depuis le calendrier et fin d\'un exercice : mêmes colonnes, alignées sur le « × ». Les échauffements restent à part.','Une série absente laisse sa colonne vide : les séries suivantes ne se décalent plus.','Charge, poids du corps avec ou sans lest, durée, kg ou lb : chaque type garde ses colonnes alignées.','À 6 séries et plus, la ligne défile sur le côté ; dans la fiche exercice, la date reste fixe.']},
+    {t:'Progrès', items:['La charge passe en vert quand elle monte ; à charge égale, ce sont les reps qui passent en vert quand elles montent. Rien n\'est signalé quand ça baisse.']}
+   ]},
   {v:'1.22', d:'04.12.26', t:'Tes progrès sur la durée',
    summary:['Journal › Analyser plusieurs séances : choisis une séance (ex. Upper A) et une période, ou coche des jours sur un calendrier. Pour chaque exercice : progrès, plateau ou trop peu de données, avec la courbe de ta meilleure série.','Copier pour une IA propose maintenant cette séance seule ou les 4, 8 ou 12 dernières du même nom.'],
    sections:[
@@ -3927,7 +3961,7 @@ function vFiche(name){
   h += '<section class="m3f-sec"><div class="m3s-lbl">' + L('PROGRESSION', 'PROGRESS') + '</div>' + m3fChart(past, name) + '</section>';
   var xt = exType(name);
   h += '<section class="m3f-stats"><div><small>' + (xt === 'w' ? L('1RM estimé', 'Est. 1RM') : xt === 'time' ? L('DURÉE MAX', 'TOP TIME') : L('REPS MAX', 'TOP REPS')) + '</small><b>' + (xt === 'w' ? (b.e ? Math.round(toU(b.e)) : '—') : (b.r != null ? b.r + (xt === 'time' ? ' s' : '') : '—')) + '</b></div><div><small>' + L('MEILLEURE SÉRIE', 'BEST SET') + '</small><b>' + (b.w != null ? fmtS(name, b.w, b.r) : '—') + '</b></div><div><small>' + (xt === 'w' ? L('VOLUME MAX', 'TOP VOLUME') : L('SÉANCES', 'SESSIONS')) + '</small><b>' + (xt === 'w' ? (vmax ? fmtT(vmax) : '—') : past.length) + '</b></div></section>';
-  h += '<section class="m3f-sec"><div class="m3s-lbl">' + L('DERNIÈRES SÉANCES', 'RECENT SESSIONS') + '</div>' + (past.length ? '<div class="m3f-list">' + past.slice(0, 6).map(function(p){ return '<div><span>' + fmtDate(p.date) + '</span><b>' + p.sets.map(function(x){ return fmtS(name, x.w, x.r); }).join(' · ') + '</b></div>'; }).join('') + '</div>' : '<p class="m3s-note">' + L('Pas encore d\'historique sur cet exercice.', 'No history on this exercise yet.') + '</p>') + '</section>';
+  h += '<section class="m3f-sec"><div class="m3s-lbl">' + L('DERNIÈRES SÉANCES', 'RECENT SESSIONS') + '</div>' + (past.length ? (function(){ var six = past.slice(0, 6), m = alMeta(six.map(function(p){ return {n:name, sets:p.sets}; })); return '<div class="m3f-list m3a-list' + (m.n > 5 ? ' m3a-scroll' : '') + '">' + six.map(function(p, i){ return '<div><span>' + fmtDate(p.date) + '</span><b>' + alSets(name, p.sets, past[i + 1] && past[i + 1].sets, m) + '</b></div>'; }).join('') + '</div>'; })() : '<p class="m3s-note">' + L('Pas encore d\'historique sur cet exercice.', 'No history on this exercise yet.') + '</p>') + '</section>';
   h += m3fSettings(name);
   var orph = orphanNames(name);
   if(orph.length){
@@ -5095,9 +5129,10 @@ function vSess(){
     var g = exGroup(e.name);
     h += '<section class="sx-ex"><button class="sx-exh m7-row" data-a="fiche" data-n="' + esc(e.name) + '">' + m7Th(e.name) + '<span><b>' + esc(exDisp(e.name)) + '</b><small>' + (g && g !== 'Autre' ? esc(trText(g)) + ' · ' : '') + plural(work.length, L('série', 'set')) + '</small></span><i aria-hidden="true">›</i></button>';
     h += '<div class="sx-sets"><div class="sx-r sx-rh"><span>' + L('SÉRIE', 'SET') + '</span><span>' + (exType(e.name) === 'w' ? uLblU() + ' × REPS' : exType(e.name) === 'time' ? L('DURÉE', 'TIME') : 'REPS') + '</span><span>' + L('REPOS', 'REST') + '</span></div>';
+    var sm = alMeta([{n:e.name, sets:e.sets}]), sm1 = {n:1, w:sm.w, r:sm.r, x:sm.x}, sp = alPrev(e.name, s.date);
     e.sets.forEach(function(x, i){
       var tag = x.warm ? 'W' : ++k, top = pr && i === best;
-      h += '<div class="sx-r' + (x.warm ? ' warm' : '') + (top ? ' top' : '') + '"><span class="sx-n">' + tag + '</span><span class="sx-v">' + fmtS(e.name, x.w, x.r).replace('×', ' × ') + (top ? '<em>★ ' + L('record', 'record') + '</em>' : '') + '</span><span class="sx-rest">' + (sxRest(x.rest) || '—') + '</span></div>';
+      h += '<div class="sx-r' + (x.warm ? ' warm' : '') + (top ? ' top' : '') + '"><span class="sx-n">' + tag + '</span><span class="sx-v">' + alSets(e.name, [x], x.warm ? null : [sp && sp[k - 1]], sm1, 'm3a-left') + (top ? '<em>★ ' + L('record', 'record') + '</em>' : '') + '</span><span class="sx-rest">' + (sxRest(x.rest) || '—') + '</span></div>';
     });
     h += '</div>' + (e.note ? '<p class="sx-note">' + esc(e.note) + '</p>' : '') + '</section>';
   });
@@ -5135,7 +5170,7 @@ function vHist(){
   var hcur=null;
   list.slice().reverse().forEach(function(s){var wk0=weekStartOf(s.date); if(wk0!==hcur){hcur=wk0; h+='<div class="m3-hweek"><b>'+L('Semaine du ','Week of ')+fmtDate(wk0)+'</b><span>'+plural(hwk[wk0].n,L('séance','session'))+' · '+fmtT(hwk[wk0].v)+'</span></div>';}
     var open=ui.openHist===s.id; h+='<div class="m3-history-card"><button data-a="hist" data-id="'+esc(s.id)+'"><span><b>'+esc(trText(s.name))+'</b><small>'+progPrefix(s)+fmtDate(s.date)+' · '+mmss(s.dur)+'</small></span><strong>'+fmtT(sessVol(s))+'</strong></button>';
-    if(open){s.exercises.forEach(function(e){h+='<div class="m3-history-ex"><span>'+esc(exDisp(e.name))+'</span><b>'+e.sets.filter(function(x){return !x.warm;}).map(function(x){return fmtS(e.name,x.w,x.r);}).join(' · ')+'</b></div>';}); h+=shBtn(s.id)+aiCopyBtn(s.id)+anCmpBtn(s.id);}
+    if(open){var hm=alMeta(s.exercises.map(function(e){return {n:e.name,sets:e.sets.filter(function(x){return !x.warm;})};})); s.exercises.forEach(function(e){h+='<div class="m3-history-ex"><span>'+esc(exDisp(e.name))+'</span><b>'+alSets(e.name,e.sets.filter(function(x){return !x.warm;}),alPrev(e.name,s.date),hm)+'</b></div>';}); h+=shBtn(s.id)+aiCopyBtn(s.id)+anCmpBtn(s.id);}
     h+='</div>';});
   h+='</section>'; return h+nav('hist');
 }
@@ -6317,7 +6352,7 @@ function vFocus(){
   ui.fixLast = false;
   if(sj == null){
     var ne = a.exercises[i + 1];
-    h += '<section class="fx-end"><span class="m3-eyebrow">' + L('EXERCICE TERMINÉ', 'EXERCISE DONE') + '</span><h1>' + esc(exDisp(ex.name)) + '</h1><p>' + ex.sets.filter(function(s){ return s.done && !s.warm; }).map(function(s){ return fmtS(ex.name, s.w, s.r); }).join(' · ') + '</p>';
+    h += '<section class="fx-end"><span class="m3-eyebrow">' + L('EXERCICE TERMINÉ', 'EXERCISE DONE') + '</span><h1>' + esc(exDisp(ex.name)) + '</h1><p>' + (function(){ var ds = ex.sets.filter(function(s){ return s.done && !s.warm; }); return alSets(ex.name, ds, alPrev(ex.name, Date.now() + 1), alMeta([{n:ex.name, sets:ds}]), 'm3a-left'); })() + '</p>';
     h += fxDots(ex, null);
     h += ne ? '<button class="fx-validate" data-a="nav" data-d="1">' + esc(exDisp(ne.name)).toUpperCase() + ' <span aria-hidden="true">→</span></button>' : (freeSession() ? '<button class="fx-validate" data-a="nav" data-d="1">' + L('AJOUTER UN EXERCICE', 'ADD AN EXERCISE') + '</button>' : '<button class="fx-validate" data-a="askfinish">' + L('TERMINER LA SÉANCE', 'FINISH SESSION') + ' <span aria-hidden="true">✓</span></button>');
     h += '<button class="fx-alt" data-a="addset">' + L('+ Une série de plus', '+ One more set') + '</button>';
@@ -6385,6 +6420,39 @@ function fmtS(name, w, r){
   if(t === 'w') return kg(w) + '×' + rr;
   if(t === 'time') return (w ? '+' + kg(w) + (' ' + uLbl() + ' · ') : '') + rr + ' s';
   return w ? '+' + kg(w) + '×' + rr : rr + ' reps';
+}
+/* 08.12.2026 : séries alignées en colonnes et calées sur le « × », d'une séance à l'autre et d'un exercice à l'autre.
+   La colonne k = la série k (échauffements à part). Un chiffre en hausse par rapport à la même série de la séance d'avant passe en vert :
+   la charge si elle monte, sinon les reps si elles montent à charge égale. À 6 séries et plus, la ligne défile sur le côté. */
+function alCell(name, s){
+  var t = exType(name), r = s.r == null ? '—' : String(s.r);
+  if(t === 'w') return {w:kg(s.w), x:'×', r:r};
+  if(t === 'time') return {w:s.w ? '+' + kg(s.w) : '', x:s.w ? '·' : '', r:r + ' s'};
+  return {w:s.w ? '+' + kg(s.w) : '', x:s.w ? '×' : '', r:r};
+}
+function alUp(s, p){
+  if(!s || !p || s.r == null || p.r == null) return '';
+  var sw = s.w || 0, pw = p.w || 0;
+  if(sw > pw + 1e-9) return 'w';
+  if(Math.abs(sw - pw) < 1e-9 && s.r > p.r) return 'r';
+  return '';
+}
+function alPrev(name, date){ var p = pastEntries(name); for(var i = 0; i < p.length; i++) if(p[i].date < date) return p[i].sets; return null; }
+/* rows : [{n:nom de l'exercice, sets:[...]}] → largeurs communes des colonnes */
+function alMeta(rows){
+  var m = {n:0, w:0, r:0, x:0};
+  rows.forEach(function(o){ m.n = Math.max(m.n, o.sets.length); o.sets.forEach(function(s){ var c = alCell(o.n, s); m.w = Math.max(m.w, c.w.length); m.r = Math.max(m.r, c.r.length); if(c.x) m.x = 1; }); });
+  return m;
+}
+function alSets(name, sets, prev, m, cls){
+  var h = '<span class="m3a' + (m.n > 5 ? ' m3a-wide' : '') + (cls ? ' ' + cls : '') + '" style="--aw:' + m.w + 'ch;--ar:' + m.r + 'ch;--ax:' + (m.x ? '1.15ch' : '0px') + '">';
+  for(var k = 0; k < m.n; k++){
+    var s = sets[k];
+    if(!s){ h += '<span class="m3a-s" aria-hidden="true"><i class="w"></i><i class="x"></i><i class="r"></i></span>'; continue; }
+    var c = alCell(name, s), up = alUp(s, prev && prev[k]);
+    h += '<span class="m3a-s"><i class="w' + (up === 'w' ? ' up' : '') + '">' + esc(c.w) + '</i><i class="x">' + c.x + '</i><i class="r' + (up === 'r' ? ' up' : '') + '">' + esc(c.r) + '</i></span>';
+  }
+  return h + '</span>';
 }
 function tgtTxt(name, w, lo, hi){
   var t = exType(name), rg = lo + (hi !== lo ? '–' + hi : '');
@@ -7086,9 +7154,10 @@ function m6HistSheet(){
   if(!x){ ui.histSheet = null; return ''; }
   var h = '<div class="pane m3-wsheet m6-sheet" role="dialog" aria-label="' + esc(m6Title(x)) + '"><div class="m3-ws-grip"></div><div class="m3-section-head"><span>' + m6Ago(x.date).toUpperCase() + ' · ' + mmss(x.dur) + '</span><button data-a="closesheet" class="m6-x" aria-label="' + L('Fermer', 'Close') + '">✕</button></div>';
   h += '<h2 class="m6-h">' + esc(m6Title(x)) + '</h2><div class="m3s-list">';
+  var am = alMeta(x.exercises.map(function(e){ return {n:e.name, sets:e.sets.filter(function(t){ return !t.warm && t.r != null; })}; }));
   x.exercises.forEach(function(e){
     var sets = e.sets.filter(function(t){ return !t.warm && t.r != null; }), nw = e.sets.filter(function(t){ return t.warm; }).length;
-    h += '<div class="m3s-row m6-static m7-row">' + m7Th(e.name) + '<span>' + esc(exDisp(e.name)) + '<small>' + (nw ? nw + ' W · ' : '') + (sets.length ? sets.map(function(t){ return fmtS(e.name, t.w, t.r); }).join(' · ') : '—') + '</small></span></div>';
+    h += '<div class="m3s-row m6-static m7-row">' + m7Th(e.name) + '<span>' + esc(exDisp(e.name)) + '<small>' + (nw ? nw + ' W' + (sets.length ? '' : ' · ') : '') + (sets.length ? alSets(e.name, sets, alPrev(e.name, x.date), am, 'm3a-left') : '—') + '</small></span></div>';
   });
   h += '</div>' + shBtn(x.id) + aiCopyBtn(x.id) + anCmpBtn(x.id);
   var tw = x.pid ? prog(x.pid) : null, tp = x.pid ? wkProg(x.pid) : null;
